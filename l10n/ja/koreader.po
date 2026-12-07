@@ -1,0 +1,1363 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: v1.0.15\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 08:43+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: Japanese\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Z-library"
+msgstr "Z-library"
+
+msgid "[[A plugin to search and download books from Z-library.]]"
+msgstr "[[Z-libraryから本を検索・ダウンロードするためのプラグイン。]]"
+
+msgid "Z-library search"
+msgstr "Z-library検索"
+
+msgid "My books"
+msgstr "マイブック"
+
+msgid "Z-library server URL not configured."
+msgstr "Z-libraryサーバーのURLが設定されていません。"
+
+msgid "Failed to fetch downloaded books (no response body)."
+msgstr "ダウンロード済み書籍の取得に失敗しました（応答本文がありません）。"
+
+msgid "Failed to parse downloaded books response."
+msgstr "ダウンロード済み書籍の応答の解析に失敗しました。"
+
+msgid "API returned an error for downloaded books."
+msgstr "ダウンロード済み書籍に対してAPIがエラーを返しました。"
+
+msgid "Failed to fetch favorite books (no response body)."
+msgstr "お気に入りの書籍の取得に失敗しました（応答本文がありません）。"
+
+msgid "Failed to parse favorite books response."
+msgstr "お気に入りの書籍の応答の解析に失敗しました。"
+
+msgid "API returned an error for favorite books."
+msgstr "お気に入りの書籍に対してAPIがエラーを返しました。"
+
+msgid "Failed to fetch booklists (no response body)."
+msgstr "ブックリストの取得に失敗しました（応答本文がありません）。"
+
+msgid "Failed to parse booklists response."
+msgstr "ブックリストの応答の解析に失敗しました。"
+
+msgid "API returned an error for booklists."
+msgstr "ブックリストに対してAPIがエラーを返しました。"
+
+msgid "Untitled"
+msgstr "無題"
+
+msgid "Failed to fetch booklist books (no response body)."
+msgstr "ブックリストの書籍の取得に失敗しました（応答本文がありません）。"
+
+msgid "Failed to parse booklist books response."
+msgstr "ブックリストの書籍の応答の解析に失敗しました。"
+
+msgid "API returned an error for booklist books."
+msgstr "ブックリストの書籍に対してAPIがエラーを返しました。"
+
+msgid "Failed to remove the book from downloaded (no response body)."
+msgstr "ダウンロード済みからの書籍の削除に失敗しました（応答がありません）。"
+
+msgid "Failed to parse the remove from downloaded response."
+msgstr "ダウンロード済みからの削除応答の解析に失敗しました。"
+
+msgid "API returned an error for remove from downloaded."
+msgstr "ダウンロード済みからの削除に対してAPIがエラーを返しました。"
+
+msgid "Failed to fetch unfavorite book (no response body)."
+msgstr "お気に入り解除の取得に失敗しました（応答本文がありません）。"
+
+msgid "Failed to parse unfavorite book response."
+msgstr "お気に入り解除の応答の解析に失敗しました。"
+
+msgid "API returned an error for unfavorite book."
+msgstr "お気に入り解除に対してAPIがエラーを返しました。"
+
+msgid "Failed to fetch download quota status (no response body)."
+msgstr "ダウンロード上限の状況の取得に失敗しました（応答本文がありません）。"
+
+msgid "Failed to parse download quota status response."
+msgstr "ダウンロード上限の状況の応答の解析に失敗しました。"
+
+msgid "API returned an error for download quota status."
+msgstr "ダウンロード上限の状況に対してAPIがエラーを返しました。"
+
+msgid "Failed to fetch favorite-book IDs (no response body)."
+msgstr "お気に入り書籍のIDの取得に失敗しました（応答本文がありません）。"
+
+msgid "Failed to parse favorite-book IDs."
+msgstr "お気に入り書籍のIDの解析に失敗しました。"
+
+msgid "API returned an error for favorite-book IDs."
+msgstr "お気に入り書籍のIDに対してAPIがエラーを返しました。"
+
+msgid "Failed to fetch favorite book (no response body)."
+msgstr "お気に入り書籍の取得に失敗しました（応答本文がありません）。"
+
+msgid "Failed to parse favorite book response."
+msgstr "お気に入り書籍の応答の解析に失敗しました。"
+
+msgid "API returned an error for favorite book."
+msgstr "お気に入り書籍に対してAPIがエラーを返しました。"
+
+msgid "Z-library refused the search. Z-library has changed something on its side; if a fix is out, Check for updates in Settings will find it."
+msgstr "Z-library が検索を拒否しました。Z-library 側で何かが変更されました。修正版が出ていれば、設定の「アップデートを確認」で見つかります。"
+
+msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
+msgstr "ログインが無効になったため、Z-library が検索を拒否しました。設定の「認証情報を設定」から再度ログインしてください。"
+
+msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
+msgstr "Z-libraryサーバーのアドレス（URL）が設定されていません。Z-libraryプラグインの設定で指定してください。"
+
+msgid "No response received from server - please try again"
+msgstr "サーバーから応答がありません - 再試行してください"
+
+msgid "Invalid response format from server"
+msgstr "サーバーからの応答の形式が不正です"
+
+msgid "Search API error"
+msgstr "検索APIエラー"
+
+msgid "Failed to fetch recommended books (no response body)."
+msgstr "おすすめの書籍の取得に失敗しました（応答がありません）。"
+
+msgid "Failed to parse recommended books response."
+msgstr "おすすめの書籍の応答の解析に失敗しました。"
+
+msgid "API returned an error for recommended books."
+msgstr "おすすめの書籍に対してAPIがエラーを返しました。"
+
+msgid "Failed to fetch most popular books (no response body)."
+msgstr "人気の書籍の取得に失敗しました（応答がありません）。"
+
+msgid "Failed to parse most popular books response."
+msgstr "人気の書籍の応答の解析に失敗しました。"
+
+msgid "API returned an error for most popular books."
+msgstr "人気の書籍に対してAPIがエラーを返しました。"
+
+msgid "Z-library server URL not configured or book identifiers missing."
+msgstr "Z-libraryのサーバーURLが設定されていないか、書籍識別子が不足しています。"
+
+msgid "Failed to fetch book details (no response body)."
+msgstr "書籍の詳細の取得に失敗しました（応答がありません）。"
+
+msgid "Failed to parse book details response."
+msgstr "書籍の詳細応答の解析に失敗しました。"
+
+msgid "API returned an error for book details."
+msgstr "書籍の詳細に対してAPIがエラーを返しました。"
+
+msgid "Failed to process book details."
+msgstr "書籍の詳細の処理に失敗しました。"
+
+msgid "Failed to fetch similar books (no response body)."
+msgstr "類似書籍の取得に失敗しました（応答本文がありません）。"
+
+msgid "Failed to parse similar books response."
+msgstr "類似書籍の応答の解析に失敗しました。"
+
+msgid "API returned an error for similar books."
+msgstr "類似書籍に対してAPIがエラーを返しました。"
+
+msgid "Book ID is required."
+msgstr "書籍IDが必要です。"
+
+msgid "Failed to fetch book comments (no response body)."
+msgstr "書籍のコメントの取得に失敗しました（応答本文がありません）。"
+
+msgid "Failed to parse book comments response."
+msgstr "書籍のコメントの応答の解析に失敗しました。"
+
+msgid "API returned an error for book comments."
+msgstr "書籍のコメントに対してAPIがエラーを返しました。"
+
+msgid "Could not find the server address"
+msgstr "サーバーアドレスが見つかりませんでした"
+
+msgid "This Z-library server is refusing automated access"
+msgstr "このZ-libraryサーバーは自動アクセスを拒否しています"
+
+msgid "Credentials rejected or invalid response"
+msgstr "認証情報が拒否されたか、応答が不正です"
+
+msgid "Download limit reached or file is an HTML page"
+msgstr "ダウンロード上限に達したか、ファイルがHTMLページです"
+
+msgid "Failed to open target file"
+msgstr "対象ファイルを開けませんでした"
+
+msgid "Unknown error"
+msgstr "不明なエラー"
+
+msgid "HTTP Error"
+msgstr "HTTPエラー"
+
+msgid "Download failed: the server sent an empty file"
+msgstr "ダウンロードに失敗しました：サーバーが空のファイルを送信しました"
+
+msgid "Failed to save downloaded file"
+msgstr "ダウンロードしたファイルの保存に失敗しました"
+
+msgid "Download HTTP Error"
+msgstr "ダウンロードHTTPエラー"
+
+msgid "Failed to fetch download link (no response body)."
+msgstr "ダウンロードリンクの取得に失敗しました（応答本文がありません）。"
+
+msgid "Failed to parse download link response."
+msgstr "ダウンロードリンクの応答の解析に失敗しました。"
+
+msgid "API returned an error for download link."
+msgstr "ダウンロードリンクに対してAPIがエラーを返しました。"
+
+msgid "Download limit reached. Please try again later or check your account."
+msgstr "ダウンロード上限に達しました。後でもう一度お試しいただくか、アカウントをご確認ください。"
+
+msgid "No download link provided in API response."
+msgstr "APIの応答にダウンロードリンクがありません。"
+
+msgid "Login failed"
+msgstr "ログインに失敗しました"
+
+msgid "Login failed: Empty response from server"
+msgstr "ログインに失敗しました：サーバーからの応答が空です"
+
+msgid "Login failed: Invalid response format"
+msgstr "ログインに失敗しました：応答の形式が不正です"
+
+msgid "Request timed out - please check your connection and try again"
+msgstr "リクエストがタイムアウトしました - 接続を確認して再試行してください"
+
+msgid "Network request failed"
+msgstr "ネットワークリクエストに失敗しました"
+
+msgid "The Z-library address may be wrong or no longer exist."
+msgstr "Z-libraryのアドレスが間違っているか、存在しなくなった可能性があります。"
+
+msgid "Network connection error - please check your internet connection and try again"
+msgstr "ネットワーク接続エラー - インターネット接続を確認して再試行してください"
+
+msgid "Too many redirects"
+msgstr "リダイレクトが多すぎます"
+
+msgid "Try a different Z-library server."
+msgstr "別のZ-libraryサーバーをお試しください。"
+
+msgid "Unknown Status"
+msgstr "不明なステータス"
+
+msgid "Request cancelled."
+msgstr "リクエストをキャンセルしました。"
+
+msgid "pages"
+msgstr "ページ"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Format"
+msgstr "形式"
+
+msgid "Download book"
+msgstr "書籍をダウンロード"
+
+msgid "More Similar Books"
+msgstr "類似書籍をもっと見る"
+
+msgid "Description"
+msgstr "内容紹介"
+
+msgid "Comments"
+msgstr "コメント"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Remove From Favorites"
+msgstr "お気に入りから削除"
+
+msgid "Add To Favorites"
+msgstr "お気に入りに追加"
+
+msgid "No Comments"
+msgstr "コメントなし"
+
+msgid "No description available"
+msgstr "説明はありません"
+
+msgid "Selection copied to clipboard."
+msgstr "選択範囲をクリップボードにコピーしました。"
+
+msgid "Cover"
+msgstr "表紙"
+
+msgid "Most popular"
+msgstr "人気順"
+
+msgid "Best match"
+msgstr "関連度順"
+
+msgid "Recently added"
+msgstr "追加日順"
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "Year"
+msgstr "出版年"
+
+msgid "File size"
+msgstr "ファイルサイズ"
+
+msgid "Default"
+msgstr "デフォルト"
+
+#, lua-format
+msgid "%ds"
+msgstr "%d秒"
+
+msgid "infinite"
+msgstr "無限"
+
+#, lua-format
+msgid "Block: %ds, Total: %s"
+msgstr "ブロック：%d秒、合計：%s"
+
+msgid "Operation failed, please retry."
+msgstr "操作に失敗しました。再試行してください。"
+
+msgid "Fetching domains..."
+msgstr "ドメインを取得中..."
+
+msgid "Successfully set base URL to: "
+msgstr "ベースURLを次に設定しました:"
+
+msgid "Failed to find a working base URL."
+msgstr "動作するベースURLが見つかりませんでした。"
+
+msgid "Queued"
+msgstr "待機中"
+
+msgid "Checking"
+msgstr "確認中"
+
+msgid "Set base URL"
+msgstr "ベースURLを設定"
+
+msgid "Invalid Base URL."
+msgstr "無効なベースURLです。"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Searching for working Z-library server..."
+msgstr "動作中のZ-libraryサーバーを検索しています..."
+
+msgid "Current Base URL:"
+msgstr "現在のベースURL:"
+
+msgid "Mirror site redirected to: "
+msgstr "ミラーサイトのリダイレクト先:"
+
+msgid "Auto-discover base URL"
+msgstr "ベースURLを自動検出"
+
+msgid "Network unavailable."
+msgstr "ネットワークが利用できません。"
+
+msgid "Discovery is already running..."
+msgstr "検出は既に実行中です..."
+
+msgid "Refresh Dynamic Domains"
+msgstr "動的ドメインを更新"
+
+msgid "Fetching book details..."
+msgstr "書籍の詳細を取得中..."
+
+msgid "Could not retrieve book details."
+msgstr "書籍の詳細を取得できませんでした。"
+
+msgid "This book's file type is unknown, so it cannot be downloaded."
+msgstr "この書籍のファイル形式が不明なため、ダウンロードできません。"
+
+msgid "Book details"
+msgstr "書籍の詳細"
+
+msgid "Book identifiers missing. Cannot download."
+msgstr "書籍の識別子がありません。ダウンロードできません。"
+
+#, lua-format
+msgid "Cannot create downloads directory: %s"
+msgstr "ダウンロードディレクトリを作成できません: %s"
+
+#, lua-format
+msgid "Couldn't create the folder for \"%s\". The book is in the download folder."
+msgstr "「%s」のフォルダを作成できませんでした。書籍はダウンロードフォルダにあります。"
+
+#, lua-format
+msgid "Moved to \"%s\"."
+msgstr "「%s」に移動しました。"
+
+#, lua-format
+msgid "Couldn't move the book into \"%s\". It's in the download folder."
+msgstr "書籍を「%s」に移動できませんでした。書籍はダウンロードフォルダにあります。"
+
+msgid "Could not open reader UI."
+msgstr "リーダーUIを開けませんでした。"
+
+msgid "Download failed: Unknown error"
+msgstr "ダウンロードに失敗しました：不明なエラー"
+
+msgid "Book download"
+msgstr "書籍ダウンロード"
+
+msgid "Retrying download… (tap to cancel)"
+msgstr "ダウンロードを再試行中…（タップしてキャンセル）"
+
+msgid "Download cancelled."
+msgstr "ダウンロードをキャンセルしました。"
+
+msgid "Unknown Author"
+msgstr "不明な著者"
+
+msgid "Author"
+msgstr "著者"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "A download is running. Restart KOReader once it has finished."
+msgstr "ダウンロード中です。完了してから KOReader を再起動してください。"
+
+msgid "Update failed: Could not determine where to install the plugin."
+msgstr "アップデートに失敗しました：プラグインのインストール先が不明です。"
+
+msgid "Update installation failed."
+msgstr "アップデートのインストールに失敗しました。"
+
+msgid "Installing update..."
+msgstr "アップデートをインストール中..."
+
+msgid "Update check failed: Could not determine plugin location."
+msgstr "アップデートの確認に失敗しました：プラグインの場所が不明です。"
+
+#, lua-format
+msgid "Unsupported plugin path for OTA update: %s. Only 'plugins/zlibrary.koplugin' is supported."
+msgstr "OTAアップデートに対応していないプラグインパス: %s。'plugins/zlibrary.koplugin'のみサポートされています。"
+
+msgid "Checking for updates..."
+msgstr "アップデートを確認中..."
+
+msgid "Failed to check for updates. Please check your internet connection."
+msgstr "アップデートの確認に失敗しました。インターネット接続を確認してください。"
+
+msgid "Could not find update information (invalid data format)."
+msgstr "アップデート情報が見つかりません（無効なデータ形式）。"
+
+msgid "Could not find update version information."
+msgstr "アップデートのバージョン情報が見つかりませんでした。"
+
+msgid "Could not understand the update version format."
+msgstr "アップデートのバージョン形式が不明です。"
+
+msgid "Could not find update files."
+msgstr "アップデートファイルが見つかりませんでした。"
+
+msgid "Could not find a download link for the update."
+msgstr "アップデートのダウンロードリンクが見つかりませんでした。"
+
+#, lua-format
+msgid "You are already on the latest version (%s) or newer."
+msgstr "すでに最新バージョン（%s）またはそれ以上を使用しています。"
+
+#, lua-format
+msgid "Could not determine your current version, but the latest is %s. If you recently updated, you might be up-to-date."
+msgstr "現在のバージョンが特定できませんが、最新は%sです。最近アップデートした場合は、すでに最新かもしれません。"
+
+#, lua-format
+msgid "New version available: %s (you have %s). Download and install?"
+msgstr "新しいバージョンが利用可能です：%s（現在のバージョン：%s）。ダウンロードしてインストールしますか？"
+
+msgid "an older version"
+msgstr "旧バージョン"
+
+msgid "You can keep reading and downloading: the new version starts the next time KOReader restarts."
+msgstr "読書やダウンロードはそのまま続けられます。新しいバージョンは次に KOReader を再起動したときに起動します。"
+
+msgid "Update available"
+msgstr "アップデートがあります"
+
+msgid "Update"
+msgstr "アップデート"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Downloading update..."
+msgstr "アップデートをダウンロード中..."
+
+msgid "Download failed. Please try again later."
+msgstr "ダウンロードに失敗しました。後でもう一度お試しください。"
+
+msgid "Finding similar books..."
+msgstr "類似書籍を検索中..."
+
+msgid "No similar books found"
+msgstr "類似書籍が見つかりません"
+
+msgid "Similar books"
+msgstr "類似書籍"
+
+msgid "Removing book from downloaded…"
+msgstr "ダウンロード済みから書籍を削除中…"
+
+msgid "Failed to remove book from downloaded"
+msgstr "ダウンロード済みからの書籍の削除に失敗しました"
+
+msgid "Remove from downloaded"
+msgstr "ダウンロード済みからの削除"
+
+msgid "Book removed from downloaded, please refresh"
+msgstr "ダウンロード済みから書籍を削除しました。更新してください。"
+
+msgid "API returned an error, please try again"
+msgstr "APIがエラーを返しました。再試行してください"
+
+msgid "Removing book from favorites…"
+msgstr "お気に入りから削除中…"
+
+msgid "Failed to remove book from favorites"
+msgstr "お気に入りからの削除に失敗しました"
+
+msgid "Unfavorite book"
+msgstr "お気に入りからの削除"
+
+msgid "Book removed from favorites, please refresh"
+msgstr "お気に入りから削除しました。更新してください"
+
+msgid "Adding book to favorites…"
+msgstr "お気に入りに追加中…"
+
+msgid "Failed to add book to favorites"
+msgstr "お気に入りへの追加に失敗しました"
+
+msgid "Favorite book"
+msgstr "お気に入り書籍"
+
+msgid "Book added to favorites, please refresh"
+msgstr "お気に入りに追加しました。更新してください"
+
+msgid "Failed to fetch book details"
+msgstr "書籍の詳細の取得に失敗しました"
+
+msgid "Loading comments..."
+msgstr "コメントを読み込み中..."
+
+msgid "Failed to load comments"
+msgstr "コメントの読み込みに失敗しました"
+
+msgid "No comments to display"
+msgstr "表示するコメントはありません"
+
+msgid "Fetching most popular books..."
+msgstr "人気の書籍を取得中..."
+
+msgid "Failed to fetch most popular books"
+msgstr "人気の書籍の取得に失敗しました"
+
+msgid "Most popular books"
+msgstr "人気の書籍"
+
+msgid "Recommended"
+msgstr "おすすめ"
+
+msgid "Fetching recommended books..."
+msgstr "おすすめの書籍を取得中..."
+
+msgid "Failed to fetch recommended books"
+msgstr "おすすめの書籍の取得に失敗しました"
+
+msgid "Recommended books"
+msgstr "おすすめの書籍"
+
+msgid "Z-library My Books"
+msgstr "Z-library マイブック"
+
+msgid "Favorites"
+msgstr "お気に入り"
+
+msgid "Getting your favorites..."
+msgstr "お気に入りを取得中..."
+
+msgid "Failed to fetch favorite books"
+msgstr "お気に入りの書籍の取得に失敗しました"
+
+msgid "Favorite books"
+msgstr "お気に入りの書籍"
+
+msgid "Downloaded"
+msgstr "ダウンロード済み"
+
+msgid "Getting your downloaded..."
+msgstr "ダウンロード済みを取得中..."
+
+msgid "Failed to fetch downloaded books"
+msgstr "ダウンロード済み書籍の取得に失敗しました"
+
+msgid "Downloaded books"
+msgstr "ダウンロード済み書籍"
+
+msgid "Booklists"
+msgstr "ブックリスト"
+
+msgid "Getting your booklists..."
+msgstr "ブックリストを取得中..."
+
+msgid "Failed to fetch booklists"
+msgstr "ブックリストの取得に失敗しました"
+
+msgid "You have no booklists yet"
+msgstr "ブックリストはまだありません"
+
+msgid "Getting booklist books..."
+msgstr "ブックリストの書籍を取得中..."
+
+msgid "Failed to fetch booklist books"
+msgstr "ブックリストの書籍の取得に失敗しました"
+
+msgid "Booklist books"
+msgstr "ブックリストの書籍"
+
+msgid "This booklist is empty"
+msgstr "このブックリストは空です"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Set credentials"
+msgstr "認証情報を設定"
+
+msgid "Login successful!"
+msgstr "ログインに成功しました！"
+
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "Download folder"
+msgstr "ダウンロードフォルダ"
+
+msgid "Ask to open after download"
+msgstr "ダウンロード後に開くか確認"
+
+msgid "Download categories"
+msgstr "ダウンロードカテゴリ"
+
+msgid "Author folders"
+msgstr "著者別フォルダ"
+
+msgid "Saves each downloaded book in a folder named after its author, inside the download folder or the chosen category."
+msgstr "ダウンロードした本を、ダウンロードフォルダまたは選択したカテゴリ内の、著者名のフォルダに保存します。"
+
+msgid "View settings"
+msgstr "表示設定"
+
+msgid "Search covers"
+msgstr "検索結果の表紙"
+
+msgid "Search items per page"
+msgstr "検索結果の件数/ページ"
+
+msgid "Browse covers"
+msgstr "閲覧時の表紙"
+
+msgid "Browse items per page"
+msgstr "閲覧時の件数/ページ"
+
+msgid "Search options"
+msgstr "検索オプション"
+
+msgid "Select search languages"
+msgstr "検索言語を選択"
+
+msgid "Select search formats"
+msgstr "検索フォーマットを選択"
+
+msgid "Select search order"
+msgstr "並び順を選択"
+
+msgid "Timeout settings"
+msgstr "タイムアウト設定"
+
+msgid "Check for updates"
+msgstr "アップデートを確認"
+
+msgid "Error: Plugin path not found. Cannot check for updates."
+msgstr "エラー：プラグインのパスが見つかりません。アップデートを確認できません。"
+
+msgid "Notify about updates"
+msgstr "アップデートを通知"
+
+msgid "After search results or a list appear, checks at most once a day whether a new version of the plugin is out, and offers it once."
+msgstr "検索結果やリストの表示後、1日に1回まで新しいバージョンのプラグインが出ているか確認し、1回だけ案内します。"
+
+msgid "Advanced"
+msgstr "詳細設定"
+
+msgid "Clear credentials"
+msgstr "認証情報をクリア"
+
+#, lua-format
+msgid "Credentials cleared, but %s still sets them. Edit that file to stop it."
+msgstr "認証情報はクリアされましたが、%sによって再び設定されます。これを防ぐにはそのファイルを編集してください。"
+
+msgid "Credentials cleared."
+msgstr "認証情報がクリアされました。"
+
+msgid "Clear user session"
+msgstr "ユーザーセッションをクリア"
+
+#, lua-format
+msgid "Session cleared, but %s still sets one. Edit that file to stop it."
+msgstr "セッションはクリアされましたが、%sによって再び設定されます。これを防ぐにはそのファイルを編集してください。"
+
+msgid "Session cleared. You will need to login again."
+msgstr "セッションがクリアされました。再度ログインが必要です。"
+
+msgid "Clear runtime cache"
+msgstr "ランタイムキャッシュをクリア"
+
+msgid "Runtime cache cleared."
+msgstr "ランタイムキャッシュがクリアされました。"
+
+msgid "Clear cover cache"
+msgstr "表紙キャッシュを消去"
+
+#, lua-format
+msgid "Cleared %s of cached covers."
+msgstr "キャッシュされた表紙 %s 分を削除しました。"
+
+msgid "No cached covers to remove."
+msgstr "削除する表紙キャッシュはありません。"
+
+msgid "Detailed logging"
+msgstr "詳細ログ"
+
+msgid "Writes everything the plugin does to crash.log, including what you search for. Without it only warnings and errors are logged."
+msgstr "プラグインの動作をすべて crash.log に書き込みます（検索内容も含む）。オフのときは警告とエラーのみ記録されます。"
+
+msgid "About"
+msgstr "このプラグインについて"
+
+msgid "Operation"
+msgstr "操作"
+
+msgid "No books match the selected search languages and formats"
+msgstr "選択した検索言語とフォーマットに一致する書籍はありません"
+
+msgid "No books found, please try again"
+msgstr "書籍が見つかりませんでした。もう一度お試しください。"
+
+#, lua-format
+msgid "Searching for \"%s\"..."
+msgstr "検索中: \"%s\"..."
+
+#, lua-format
+msgid "No results found for \"%s\"."
+msgstr "「%s」に該当する結果が見つかりませんでした。"
+
+#, lua-format
+msgid "Loading more results (Page %s)..."
+msgstr "さらに結果を読み込み中（%sページ）..."
+
+msgid "Failed to load more results"
+msgstr "追加結果の読み込みに失敗しました"
+
+msgid "No more results found."
+msgstr "これ以上の結果は見つかりませんでした。"
+
+msgid "Logging in..."
+msgstr "ログイン中..."
+
+msgid "Credentials saved, but they could not be checked right now."
+msgstr "認証情報は保存されましたが、現時点では確認できませんでした。"
+
+msgid "Please set both username and password first."
+msgstr "まずユーザー名とパスワードを設定してください。"
+
+msgid "Sign-in"
+msgstr "ログイン"
+
+#, lua-format
+msgid "Remove \"%s\" from your downloaded books?"
+msgstr "\"%s\" をダウンロード済みの書籍から削除しますか？"
+
+msgid "Unknown Title"
+msgstr "不明なタイトル"
+
+msgid "Remove"
+msgstr "削除"
+
+#, lua-format
+msgid "Download \"%s\"?"
+msgstr "\"%s\" をダウンロードしますか？"
+
+#, lua-format
+msgid "\"%s\" downloaded."
+msgstr "「%s」をダウンロードしました。"
+
+msgid "Book downloaded successfully. Open it now?"
+msgstr "書籍のダウンロードが完了しました。今すぐ開きますか？"
+
+msgid "Turn off Wi-Fi after closing this dialog"
+msgstr "このダイアログを閉じた後にWi-Fiをオフにする"
+
+#, lua-format
+msgid "Move to: %s"
+msgstr "移動先: %s"
+
+msgid "Open book"
+msgstr "書籍を開く"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "No similar books found, please try again. Sometimes this requires a couple of retries."
+msgstr "類似書籍が見つかりませんでした。再試行してください。数回の再試行が必要な場合があります。"
+
+msgid "Z-library Similar Books"
+msgstr "Z-library 類似書籍"
+
+msgid "Book Details"
+msgstr "書籍の詳細"
+
+msgid "Please enter a name."
+msgstr "名前を入力してください。"
+
+msgid "A category with that name already exists."
+msgstr "その名前のカテゴリは既に存在します。"
+
+msgid "That category no longer exists."
+msgstr "そのカテゴリは既に存在しません。"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Rename sub-category"
+msgstr "サブカテゴリ名を変更"
+
+#, lua-format
+msgid "Remove the sub-category \"%s\"? Books already filed there stay where they are."
+msgstr "サブカテゴリ「%s」を削除しますか？すでに振り分けられた書籍はそのまま残ります。"
+
+msgid "Add sub-category…"
+msgstr "サブカテゴリを追加…"
+
+msgid "New sub-category"
+msgstr "新しいサブカテゴリ"
+
+msgid "Rename category…"
+msgstr "カテゴリ名を変更…"
+
+msgid "Rename category"
+msgstr "カテゴリ名を変更"
+
+msgid "Remove category"
+msgstr "カテゴリを削除"
+
+#, lua-format
+msgid "Remove the category \"%s\" and its sub-categories? Books already filed there stay where they are."
+msgstr "カテゴリ「%s」とそのサブカテゴリを削除しますか？すでに振り分けられた書籍はそのまま残ります。"
+
+msgid "Add category…"
+msgstr "カテゴリを追加…"
+
+msgid "New category"
+msgstr "新しいカテゴリ"
+
+msgid "Please enter a category name."
+msgstr "カテゴリ名を入力してください。"
+
+msgid "Category"
+msgstr "カテゴリ"
+
+msgid "Category name"
+msgstr "カテゴリ名"
+
+msgid "Sub-category (optional)"
+msgstr "サブカテゴリ（任意）"
+
+msgid "Sub-category name"
+msgstr "サブカテゴリ名"
+
+msgid "Create"
+msgstr "作成"
+
+msgid "Keep in download folder"
+msgstr "ダウンロードフォルダに保存"
+
+msgid "New category…"
+msgstr "新しいカテゴリ…"
+
+msgid "Move to"
+msgstr "移動先"
+
+#, lua-format
+msgid "%s (tap to cancel)"
+msgstr "%s（タップしてキャンセル）"
+
+msgid "Downloading… (tap to cancel)"
+msgstr "ダウンロード中…（タップしてキャンセル）"
+
+msgid "Z-library plugin"
+msgstr "Z-library プラグイン"
+
+msgid "(version unknown)"
+msgstr "(バージョン不明)"
+
+msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
+msgstr "このプラグインは空き時間に保守しています。Z-library は予告なく変更され、今年はログイン方式を二度も差し替える必要がありました。検索・ログイン・ダウンロードを動き続けさせるには、継続的な作業が必要です。"
+
+msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
+msgstr "このプラグインを気に入り、これからも使い続けたいと思われましたら、コーヒー一杯分のご支援が助けになります:"
+
+msgid "Show QR code"
+msgstr "QRコードを表示"
+
+#, lua-format
+msgid "Version %s is installed and starts the next time KOReader restarts."
+msgstr "バージョン %s がインストールされました。次に KOReader を再起動したときに起動します。"
+
+#, lua-format
+msgid "Until then, you keep using %s."
+msgstr "それまでは %s を引き続き使用します。"
+
+msgid "Restart now"
+msgstr "今すぐ再起動"
+
+msgid "Update installed"
+msgstr "更新をインストールしました"
+
+msgid "Restart to update"
+msgstr "再起動して更新"
+
+msgid "Request timed out"
+msgstr "リクエストがタイムアウトしました"
+
+msgid "Network connection error"
+msgstr "ネットワーク接続エラー"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a timeout%s. Would you like to retry?"
+msgstr "「%s」はタイムアウト%sのため完了できませんでした。再試行しますか？"
+
+#, lua-format
+msgid "Could not complete \"%s\" because the server address could not be found. Would you like to retry?"
+msgstr "「%s」はサーバーアドレスが見つからないため完了できませんでした。再試行しますか？"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a network error. Would you like to retry?"
+msgstr "「%s」はネットワークエラーのため完了できませんでした。再試行しますか？"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a temporary issue. Would you like to retry?"
+msgstr "「%s」は一時的な問題のため完了できませんでした。再試行しますか？"
+
+msgid "Retry"
+msgstr "再試行"
+
+#, lua-format
+msgid "%d items selected for %s."
+msgstr "%dに対して%s件が選択されました。"
+
+#, lua-format
+msgid "Filter cleared for %s."
+msgstr "%sのフィルターがクリアされました。"
+
+msgid "Filter"
+msgstr "フィルター"
+
+msgid "Show all"
+msgstr "すべて表示"
+
+msgid "Recent searches"
+msgstr "最近の検索"
+
+msgid "Hold a search to remove it"
+msgstr "長押しで検索を削除"
+
+msgid "Clear search history"
+msgstr "検索履歴を消去"
+
+msgid "Clear your search history?"
+msgstr "検索履歴を消去しますか？"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "Set languages"
+msgstr "言語を設定"
+
+#, lua-format
+msgid "Language: %s"
+msgstr "言語: %s"
+
+#, lua-format
+msgid "Languages (%d)"
+msgstr "言語 (%d)"
+
+msgid "Set formats"
+msgstr "形式を設定"
+
+#, lua-format
+msgid "Format: %s"
+msgstr "形式: %s"
+
+#, lua-format
+msgid "Formats (%d)"
+msgstr "形式 (%d)"
+
+msgid "Please enter a search term."
+msgstr "検索語を入力してください。"
+
+msgid "Content: Articles"
+msgstr "種類: 論文"
+
+msgid "Content: Books"
+msgstr "種類: 書籍"
+
+msgid "Search Z-library"
+msgstr "Z-libraryを検索"
+
+msgid "Sort by"
+msgstr "並び替え"
+
+msgid "Formats: books only"
+msgstr "形式: 書籍のみ"
+
+msgid "Search Results"
+msgstr "検索結果"
+
+msgid "Articles"
+msgstr "論文"
+
+#, lua-format
+msgid "Retrying search for \"%s\"..."
+msgstr "再検索中: \"%s\"..."
+
+msgid "Book search"
+msgstr "書籍検索"
+
+msgid "Select Z-library Download Directory"
+msgstr "Z-libraryのダウンロードディレクトリを選択"
+
+#, lua-format
+msgid "Download directory set to: %s"
+msgstr "ダウンロードディレクトリが設定されました: %s"
+
+msgid "No directory selected."
+msgstr "ディレクトリが選択されていません。"
+
+msgid "Set"
+msgstr "設定"
+
+msgid "Setting saved successfully!"
+msgstr "設定が正常に保存されました！"
+
+msgid "Setting cleared."
+msgstr "設定がクリアされました。"
+
+msgid "Clear your stored username and password?"
+msgstr "保存されているユーザー名とパスワードをクリアしますか？"
+
+#, lua-format
+msgid "Block timeout: %s"
+msgstr "ブロックタイムアウト：%s"
+
+#, lua-format
+msgid "Total timeout: %s"
+msgstr "合計タイムアウト：%s"
+
+#, lua-format
+msgid "Set %s block timeout (seconds)"
+msgstr "%sブロックタイムアウトを設定（秒）"
+
+msgid "Please enter a valid number (minimum 1 second)"
+msgstr "有効な数値を入力してください（最小1秒）"
+
+#, lua-format
+msgid "Set %s total timeout (seconds, -1 for infinite)"
+msgstr "%s合計タイムアウトを設定（秒、-1で無限）"
+
+msgid "Please enter a valid number (minimum 1 second or -1 for infinite)"
+msgstr "有効な数値を入力してください（最小1秒または-1で無限）"
+
+msgid "Reset to defaults"
+msgstr "デフォルトにリセット"
+
+#, lua-format
+msgid "Reset %s timeouts to default values?"
+msgstr "%sタイムアウトをデフォルト値にリセットしますか？"
+
+msgid "Timeout settings reset to defaults"
+msgstr "タイムアウト設定をデフォルトにリセットしました"
+
+msgid "Reset"
+msgstr "リセット"
+
+#, lua-format
+msgid "%s Timeout Settings"
+msgstr "%sタイムアウト設定"
+
+msgid "Login timeouts"
+msgstr "ログインタイムアウト"
+
+msgid "Search timeouts"
+msgstr "検索タイムアウト"
+
+msgid "Book details timeouts"
+msgstr "書籍詳細タイムアウト"
+
+msgid "Recommended books timeouts"
+msgstr "おすすめ書籍タイムアウト"
+
+msgid "Popular books timeouts"
+msgstr "人気書籍タイムアウト"
+
+msgid "Popular books"
+msgstr "人気書籍"
+
+msgid "Download timeouts"
+msgstr "ダウンロードタイムアウト"
+
+msgid "Cover download timeouts"
+msgstr "カバーダウンロードタイムアウト"
+
+msgid "Cover download"
+msgstr "カバーダウンロード"
+
+msgid "Reset all timeouts to defaults"
+msgstr "すべてのタイムアウトをデフォルトにリセット"
+
+msgid "Reset all timeout settings to default values?"
+msgstr "すべてのタイムアウト設定をデフォルト値にリセットしますか？"
+
+msgid "All timeout settings reset to defaults"
+msgstr "すべてのタイムアウト設定をデフォルトにリセットしました"
+
+msgid "Reset All"
+msgstr "すべてリセット"
+
+msgid "Timeout Settings"
+msgstr "タイムアウト設定"
+
+msgid "Email Address"
+msgstr "メールアドレス"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Enter password"
+msgstr "パスワードを入力"
+
+msgid "Set and verify"
+msgstr "設定して確認"
+
+msgid "Please fill in all fields"
+msgstr "すべての項目を入力してください"
+
+#~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
+#~ msgstr "現在、Z-library が検索を拒否しています。これはプラグインではなく Z-library 側の問題です。リスト、「人気順」、ダウンロードは引き続き利用できます。"
+
+#~ msgid "Update installed successfully. Please restart KOReader for changes to take effect."
+#~ msgstr "アップデートが正常にインストールされました。変更を有効にするにはKOReaderを再起動してください。"
+
+#~ msgid "Set download directory"
+#~ msgstr "ダウンロードディレクトリを設定"
+
+#~ msgid "Identify as a web browser"
+#~ msgstr "ウェブブラウザとして名乗る"
+
+#~ msgid "Sends a browser's User-Agent instead of the plugin's own. Only worth trying if a server refuses the plugin itself."
+#~ msgstr "プラグイン自身のものではなく、ブラウザの User-Agent を送信します。サーバーがプラグイン自体を拒否する場合にのみ試す価値があります。"
+
+#~ msgid "Rating"
+#~ msgstr "評価"
+
+#~ msgid "Login failed: Invalid session data"
+#~ msgstr "ログインに失敗しました：セッションデータが不正です"
+
+#~ msgid "Verify credentials"
+#~ msgstr "認証情報を確認"
+
+#~ msgid "Developer options"
+#~ msgstr "開発者オプション"
+
+#~ msgid "Feature not implemented"
+#~ msgstr "この機能は未実装です"
+
+#~ msgid "Download this book?"
+#~ msgstr "この書籍をダウンロードしますか？"
+
+#, lua-format
+#~ msgid "\"%s\" downloaded successfully. Open it now?"
+#~ msgstr "\"%s\" のダウンロードが完了しました。今すぐ開きますか？"
+
+#, lua-format
+#~ msgid "Block timeout: %s seconds"
+#~ msgstr "ブロックタイムアウト：%s秒"
+
+#~ msgid "seconds"
+#~ msgstr "秒"
+
+#, lua-format
+#~ msgid "%s failed due to a timeout%s. Would you like to retry?"
+#~ msgstr "%sがタイムアウト%sのため失敗しました。再試行しますか？"
+
+#, lua-format
+#~ msgid "%s failed because the server address could not be found. Would you like to retry?"
+#~ msgstr "%sはサーバーアドレスが見つからなかったため失敗しました。再試行しますか？"
+
+#, lua-format
+#~ msgid "%s failed due to a network error. Would you like to retry?"
+#~ msgstr "%sがネットワークエラーのため失敗しました。再試行しますか？"
+
+#, lua-format
+#~ msgid "%s failed due to a temporary issue. Would you like to retry?"
+#~ msgstr "%sが一時的な問題のため失敗しました。再試行しますか？"
+
+#~ msgid "Login"
+#~ msgstr "ログイン"
+
+#~ msgid "Retrying search for \""
+#~ msgstr "再検索中: \""
+
+#~ msgid "Searching for \""
+#~ msgstr "検索中: \""
+
+#~ msgid "No results found for \""
+#~ msgstr "\" に該当する結果が見つかりませんでした"
+
+#~ msgid "Downloading…"
+#~ msgstr "ダウンロード中…"
+
+#~ msgid "Full Title"
+#~ msgstr "完全なタイトル"
+
+#~ msgid "Language"
+#~ msgstr "言語"
+
+#, lua-format
+#~ msgid "Format: %s (tap to download)"
+#~ msgstr "フォーマット: %s（タップしてダウンロード）"
+
+#, lua-format
+#~ msgid "Format: %s (Download not available)"
+#~ msgstr "フォーマット: %s（ダウンロード不可）"
+
+#~ msgid "Download Book (Unknown Format)"
+#~ msgstr "書籍をダウンロード（不明な形式）"
+
+#~ msgid "Size"
+#~ msgstr "サイズ"
+
+#~ msgid "Pages"
+#~ msgstr "ページ数"
+
+#~ msgid "Publisher"
+#~ msgstr "出版社"
+
+#~ msgid "Series"
+#~ msgstr "シリーズ"
+
+#~ msgid "Set email"
+#~ msgstr "メールアドレスを設定"
+
+#~ msgid "Set password"
+#~ msgstr "パスワードを設定"
+
+#~ msgid "Z-library Recommended Books"
+#~ msgstr "Z-libraryのおすすめ書籍"
+
+#~ msgid "Z-library Most Popular Books"
+#~ msgstr "Z-libraryの人気書籍"
+
+#~ msgid "Fetch most recommended book from Z-library?"
+#~ msgstr "Z-libraryから最もおすすめの書籍を取得しますか？"
+
+#~ msgid "OK"
+#~ msgstr "OK"
+
+#~ msgid "Fetch most popular books from Z-library?"
+#~ msgstr "Z-libraryから人気の書籍を取得しますか？"
+
+#~ msgid "Network not available. Please connect and try again."
+#~ msgstr "ネットワークが利用できません。接続して再試行してください。"
+
+#~ msgid "Successfully found and set base URL to: "
+#~ msgstr "ベースURLの検出と設定に成功しました: "
+
+#~ msgid "Error during auto-discovery: "
+#~ msgstr "自動検出中にエラーが発生しました: "
+
+#~ msgid "Could not find a working Z-library server. Please check your internet connection or set the base URL manually."
+#~ msgstr "動作するZ-libraryサーバーが見つかりませんでした。インターネット接続を確認するか、ベースURLを手動で設定してください。"
+
+#~ msgid "No internet connection detected."
+#~ msgstr "インターネット接続が検出されません。"
+
+#~ msgid "No internet connection detected. Please connect to the internet and try again."
+#~ msgstr "インターネット接続が検出されません。接続して再試行してください。"
+
+#~ msgid "No download link available for this book."
+#~ msgstr "この書籍にはダウンロードリンクがありません。"
+
+#~ msgid "No recommended books found, please try again. Sometimes this requires a couple of retries."
+#~ msgstr "おすすめの書籍が見つかりませんでした。再試行が必要な場合があります。"
+
+#~ msgid "No most popular books found. The list was empty, please try again."
+#~ msgstr "人気の書籍が見つかりませんでした。リストが空でした。再試行してください。"
+
+#~ msgid "Search failed"
+#~ msgstr "検索に失敗しました"
+
+#~ msgid "Search failed due to a temporary issue (HTTP 400). Would you like to retry?"
+#~ msgstr "一時的な問題により検索に失敗しました（HTTP 400）。再試行しますか？"
+
+#~ msgid "Z-library most popular"
+#~ msgstr "Z-libraryの人気書籍"
+
+#~ msgid "Z-library recommended"
+#~ msgstr "Z-libraryのおすすめ"
+
+#~ msgid "Failed to retrieve user session after login."
+#~ msgstr "ログイン後にユーザーセッションの取得に失敗しました。"
+
+#~ msgid "Full Author"
+#~ msgstr "完全な著者名"
+
+#~ msgid "Description (tap to view)"
+#~ msgstr "説明（タップして表示）"
+
+#~ msgid "Set username"
+#~ msgstr "ユーザー名を設定"
+
+#~ msgid "Downloading..."
+#~ msgstr "ダウンロード中..."

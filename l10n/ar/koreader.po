@@ -1,0 +1,1363 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: v1.0.15\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 08:43+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: Arabic\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+msgid "Z-library"
+msgstr "Z-library"
+
+msgid "[[A plugin to search and download books from Z-library.]]"
+msgstr "[[مكون إضافي للبحث عن الكتب وتنزيلها من Z-library.]]"
+
+msgid "Z-library search"
+msgstr "البحث في Z-library"
+
+msgid "My books"
+msgstr "كتبي"
+
+msgid "Z-library server URL not configured."
+msgstr "عنوان URL لخادم Z-library غير مكون."
+
+msgid "Failed to fetch downloaded books (no response body)."
+msgstr "فشل جلب الكتب المُنزَّلة (لا يوجد محتوى استجابة)."
+
+msgid "Failed to parse downloaded books response."
+msgstr "فشل تحليل استجابة الكتب المُنزَّلة."
+
+msgid "API returned an error for downloaded books."
+msgstr "أرجع API خطأ للكتب المُنزَّلة."
+
+msgid "Failed to fetch favorite books (no response body)."
+msgstr "فشل جلب الكتب المفضلة (لا يوجد محتوى استجابة)."
+
+msgid "Failed to parse favorite books response."
+msgstr "فشل تحليل استجابة الكتب المفضلة."
+
+msgid "API returned an error for favorite books."
+msgstr "أرجع API خطأ للكتب المفضلة."
+
+msgid "Failed to fetch booklists (no response body)."
+msgstr "فشل جلب قوائم الكتب (لا يوجد محتوى استجابة)."
+
+msgid "Failed to parse booklists response."
+msgstr "فشل تحليل استجابة قوائم الكتب."
+
+msgid "API returned an error for booklists."
+msgstr "أرجع API خطأ لقوائم الكتب."
+
+msgid "Untitled"
+msgstr "بلا عنوان"
+
+msgid "Failed to fetch booklist books (no response body)."
+msgstr "فشل جلب كتب القائمة (لا يوجد محتوى استجابة)."
+
+msgid "Failed to parse booklist books response."
+msgstr "فشل تحليل استجابة كتب القائمة."
+
+msgid "API returned an error for booklist books."
+msgstr "أرجع API خطأ لكتب القائمة."
+
+msgid "Failed to remove the book from downloaded (no response body)."
+msgstr "فشل إزالة الكتاب من التنزيلات (لا يوجد نص استجابة)."
+
+msgid "Failed to parse the remove from downloaded response."
+msgstr "فشل تحليل استجابة الإزالة من التنزيلات."
+
+msgid "API returned an error for remove from downloaded."
+msgstr "أرجع API خطأ للإزالة من التنزيلات."
+
+msgid "Failed to fetch unfavorite book (no response body)."
+msgstr "فشل جلب إزالة الكتاب من المفضلة (لا يوجد محتوى استجابة)."
+
+msgid "Failed to parse unfavorite book response."
+msgstr "فشل تحليل استجابة إزالة الكتاب من المفضلة."
+
+msgid "API returned an error for unfavorite book."
+msgstr "أرجع API خطأ لإزالة الكتاب من المفضلة."
+
+msgid "Failed to fetch download quota status (no response body)."
+msgstr "فشل جلب حالة حصة التنزيل (لا يوجد محتوى استجابة)."
+
+msgid "Failed to parse download quota status response."
+msgstr "فشل تحليل استجابة حالة حصة التنزيل."
+
+msgid "API returned an error for download quota status."
+msgstr "أرجع API خطأ لحالة حصة التنزيل."
+
+msgid "Failed to fetch favorite-book IDs (no response body)."
+msgstr "فشل جلب معرّفات الكتب المفضلة (لا يوجد محتوى استجابة)."
+
+msgid "Failed to parse favorite-book IDs."
+msgstr "فشل تحليل معرّفات الكتب المفضلة."
+
+msgid "API returned an error for favorite-book IDs."
+msgstr "أرجع API خطأ لمعرّفات الكتب المفضلة."
+
+msgid "Failed to fetch favorite book (no response body)."
+msgstr "فشل جلب الكتاب المفضل (لا يوجد محتوى استجابة)."
+
+msgid "Failed to parse favorite book response."
+msgstr "فشل تحليل استجابة الكتاب المفضل."
+
+msgid "API returned an error for favorite book."
+msgstr "أرجع API خطأ للكتاب المفضل."
+
+msgid "Z-library refused the search. Z-library has changed something on its side; if a fix is out, Check for updates in Settings will find it."
+msgstr "رفضت Z-library البحث. غيّرت Z-library شيئًا من جهتها؛ إذا صدر إصلاح، فسيعثر عليه «التحقق من التحديثات» في الإعدادات."
+
+msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
+msgstr "رفضت Z-library البحث لأن تسجيل دخولك لم يعد يعمل. سجّل الدخول مجددًا عبر «تعيين بيانات الاعتماد» في الإعدادات."
+
+msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
+msgstr "لم يتم تعيين عنوان خادم Z-library (URL). يرجى ضبطه في إعدادات مكون Z-library الإضافي."
+
+msgid "No response received from server - please try again"
+msgstr "لم يتم تلقي استجابة من الخادم - يرجى إعادة المحاولة"
+
+msgid "Invalid response format from server"
+msgstr "صيغة استجابة غير صالحة من الخادم"
+
+msgid "Search API error"
+msgstr "خطأ في API البحث"
+
+msgid "Failed to fetch recommended books (no response body)."
+msgstr "فشل جلب الكتب الموصى بها (لا يوجد نص استجابة)."
+
+msgid "Failed to parse recommended books response."
+msgstr "فشل تحليل استجابة الكتب الموصى بها."
+
+msgid "API returned an error for recommended books."
+msgstr "أرجع API خطأ للكتب الموصى بها."
+
+msgid "Failed to fetch most popular books (no response body)."
+msgstr "فشل جلب الكتب الأكثر شعبية (لا يوجد نص استجابة)."
+
+msgid "Failed to parse most popular books response."
+msgstr "فشل تحليل استجابة الكتب الأكثر شعبية."
+
+msgid "API returned an error for most popular books."
+msgstr "أرجع API خطأ للكتب الأكثر شعبية."
+
+msgid "Z-library server URL not configured or book identifiers missing."
+msgstr "عنوان URL لخادم Z-library غير مكون أو معرفات الكتب مفقودة."
+
+msgid "Failed to fetch book details (no response body)."
+msgstr "فشل جلب تفاصيل الكتاب (لا يوجد نص استجابة)."
+
+msgid "Failed to parse book details response."
+msgstr "فشل تحليل استجابة تفاصيل الكتاب."
+
+msgid "API returned an error for book details."
+msgstr "أرجع API خطأ لتفاصيل الكتاب."
+
+msgid "Failed to process book details."
+msgstr "فشل معالجة تفاصيل الكتاب."
+
+msgid "Failed to fetch similar books (no response body)."
+msgstr "فشل جلب الكتب المشابهة (لا يوجد محتوى استجابة)."
+
+msgid "Failed to parse similar books response."
+msgstr "فشل تحليل استجابة الكتب المشابهة."
+
+msgid "API returned an error for similar books."
+msgstr "أرجع API خطأ للكتب المشابهة."
+
+msgid "Book ID is required."
+msgstr "معرّف الكتاب مطلوب."
+
+msgid "Failed to fetch book comments (no response body)."
+msgstr "فشل جلب تعليقات الكتاب (لا يوجد محتوى استجابة)."
+
+msgid "Failed to parse book comments response."
+msgstr "فشل تحليل استجابة تعليقات الكتاب."
+
+msgid "API returned an error for book comments."
+msgstr "أرجع API خطأ لتعليقات الكتاب."
+
+msgid "Could not find the server address"
+msgstr "تعذر العثور على عنوان الخادم"
+
+msgid "This Z-library server is refusing automated access"
+msgstr "خادم Z-library هذا يرفض الوصول الآلي"
+
+msgid "Credentials rejected or invalid response"
+msgstr "تم رفض بيانات الاعتماد أو استجابة غير صالحة"
+
+msgid "Download limit reached or file is an HTML page"
+msgstr "تم بلوغ حد التنزيل أو الملف صفحة HTML"
+
+msgid "Failed to open target file"
+msgstr "فشل فتح الملف الهدف"
+
+msgid "Unknown error"
+msgstr "خطأ غير معروف"
+
+msgid "HTTP Error"
+msgstr "خطأ HTTP"
+
+msgid "Download failed: the server sent an empty file"
+msgstr "فشل التنزيل: أرسل الخادم ملفًا فارغًا"
+
+msgid "Failed to save downloaded file"
+msgstr "فشل حفظ الملف المنزَّل"
+
+msgid "Download HTTP Error"
+msgstr "خطأ HTTP في التنزيل"
+
+msgid "Failed to fetch download link (no response body)."
+msgstr "فشل جلب رابط التنزيل (لا يوجد محتوى استجابة)."
+
+msgid "Failed to parse download link response."
+msgstr "فشل تحليل استجابة رابط التنزيل."
+
+msgid "API returned an error for download link."
+msgstr "أرجع API خطأ لرابط التنزيل."
+
+msgid "Download limit reached. Please try again later or check your account."
+msgstr "تم الوصول إلى حد التنزيل. يرجى المحاولة مرة أخرى لاحقًا أو التحقق من حسابك."
+
+msgid "No download link provided in API response."
+msgstr "لم يُقدَّم رابط تنزيل في استجابة API."
+
+msgid "Login failed"
+msgstr "فشل تسجيل الدخول"
+
+msgid "Login failed: Empty response from server"
+msgstr "فشل تسجيل الدخول: استجابة فارغة من الخادم"
+
+msgid "Login failed: Invalid response format"
+msgstr "فشل تسجيل الدخول: صيغة استجابة غير صالحة"
+
+msgid "Request timed out - please check your connection and try again"
+msgstr "انتهت مهلة الطلب - يرجى التحقق من اتصالك وإعادة المحاولة"
+
+msgid "Network request failed"
+msgstr "فشل طلب الشبكة"
+
+msgid "The Z-library address may be wrong or no longer exist."
+msgstr "قد يكون عنوان Z-library خاطئًا أو لم يعد موجودًا."
+
+msgid "Network connection error - please check your internet connection and try again"
+msgstr "خطأ في اتصال الشبكة - يرجى التحقق من اتصال الإنترنت وإعادة المحاولة"
+
+msgid "Too many redirects"
+msgstr "عمليات إعادة توجيه كثيرة جدًا"
+
+msgid "Try a different Z-library server."
+msgstr "جرّب خادم Z-library آخر."
+
+msgid "Unknown Status"
+msgstr "حالة غير معروفة"
+
+msgid "Request cancelled."
+msgstr "تم إلغاء الطلب."
+
+msgid "pages"
+msgstr "صفحات"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "Format"
+msgstr "الصيغة"
+
+msgid "Download book"
+msgstr "تنزيل الكتاب"
+
+msgid "More Similar Books"
+msgstr "مزيد من الكتب المشابهة"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Comments"
+msgstr "التعليقات"
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Remove From Favorites"
+msgstr "إزالة من المفضلة"
+
+msgid "Add To Favorites"
+msgstr "إضافة إلى المفضلة"
+
+msgid "No Comments"
+msgstr "لا توجد تعليقات"
+
+msgid "No description available"
+msgstr "لا يوجد وصف"
+
+msgid "Selection copied to clipboard."
+msgstr "تم نسخ التحديد إلى الحافظة."
+
+msgid "Cover"
+msgstr "الغلاف"
+
+msgid "Most popular"
+msgstr "الأكثر شعبية"
+
+msgid "Best match"
+msgstr "الأكثر مطابقة"
+
+msgid "Recently added"
+msgstr "المضاف حديثًا"
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "Year"
+msgstr "السنة"
+
+msgid "File size"
+msgstr "حجم الملف"
+
+msgid "Default"
+msgstr "الافتراضي"
+
+#, lua-format
+msgid "%ds"
+msgstr "%d ثانية"
+
+msgid "infinite"
+msgstr "لا نهائي"
+
+#, lua-format
+msgid "Block: %ds, Total: %s"
+msgstr "الكتلة: %d ثانية، المجموع: %s"
+
+msgid "Operation failed, please retry."
+msgstr "فشلت العملية، يرجى إعادة المحاولة."
+
+msgid "Fetching domains..."
+msgstr "جارٍ جلب النطاقات..."
+
+msgid "Successfully set base URL to: "
+msgstr "تم تعيين عنوان URL الأساسي إلى:"
+
+msgid "Failed to find a working base URL."
+msgstr "فشل العثور على عنوان URL أساسي متاح."
+
+msgid "Queued"
+msgstr "في قائمة الانتظار"
+
+msgid "Checking"
+msgstr "جارٍ التحقق"
+
+msgid "Set base URL"
+msgstr "تعيين عنوان URL الأساسي"
+
+msgid "Invalid Base URL."
+msgstr "عنوان URL الأساسي غير صالح."
+
+msgid "Failed"
+msgstr "فشل"
+
+msgid "Searching for working Z-library server..."
+msgstr "جارٍ البحث عن خادم Z-library متاح..."
+
+msgid "Current Base URL:"
+msgstr "عنوان URL الأساسي الحالي:"
+
+msgid "Mirror site redirected to: "
+msgstr "أعاد الموقع المرآة التوجيه إلى:"
+
+msgid "Auto-discover base URL"
+msgstr "الاكتشاف التلقائي لعنوان URL الأساسي"
+
+msgid "Network unavailable."
+msgstr "الشبكة غير متاحة."
+
+msgid "Discovery is already running..."
+msgstr "الاكتشاف قيد التشغيل بالفعل..."
+
+msgid "Refresh Dynamic Domains"
+msgstr "تحديث النطاقات الديناميكية"
+
+msgid "Fetching book details..."
+msgstr "جلب تفاصيل الكتاب..."
+
+msgid "Could not retrieve book details."
+msgstr "تعذر استرداد تفاصيل الكتاب."
+
+msgid "This book's file type is unknown, so it cannot be downloaded."
+msgstr "صيغة ملف هذا الكتاب غير معروفة، لذا يتعذر تنزيله."
+
+msgid "Book details"
+msgstr "تفاصيل الكتاب"
+
+msgid "Book identifiers missing. Cannot download."
+msgstr "معرّفات الكتاب مفقودة. تعذر التنزيل."
+
+#, lua-format
+msgid "Cannot create downloads directory: %s"
+msgstr "لا يمكن إنشاء دليل التنزيلات: %s"
+
+#, lua-format
+msgid "Couldn't create the folder for \"%s\". The book is in the download folder."
+msgstr "تعذّر إنشاء المجلد لـ \"%s\". الكتاب موجود في مجلد التنزيل."
+
+#, lua-format
+msgid "Moved to \"%s\"."
+msgstr "تم النقل إلى \"%s\"."
+
+#, lua-format
+msgid "Couldn't move the book into \"%s\". It's in the download folder."
+msgstr "تعذّر نقل الكتاب إلى \"%s\". إنه موجود في مجلد التنزيل."
+
+msgid "Could not open reader UI."
+msgstr "تعذر فتح واجهة المستخدم للقارئ."
+
+msgid "Download failed: Unknown error"
+msgstr "فشل التنزيل: خطأ غير معروف"
+
+msgid "Book download"
+msgstr "تنزيل الكتاب"
+
+msgid "Retrying download… (tap to cancel)"
+msgstr "إعادة محاولة التنزيل… (اضغط للإلغاء)"
+
+msgid "Download cancelled."
+msgstr "تم إلغاء التنزيل."
+
+msgid "Unknown Author"
+msgstr "مؤلف غير معروف"
+
+msgid "Author"
+msgstr "المؤلف"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "A download is running. Restart KOReader once it has finished."
+msgstr "يجري تنزيل الآن. أعد تشغيل KOReader بعد انتهائه."
+
+msgid "Update failed: Could not determine where to install the plugin."
+msgstr "فشل التحديث: تعذر تحديد مكان تثبيت المكون الإضافي."
+
+msgid "Update installation failed."
+msgstr "فشل تثبيت التحديث."
+
+msgid "Installing update..."
+msgstr "جارٍ تثبيت التحديث..."
+
+msgid "Update check failed: Could not determine plugin location."
+msgstr "فشل التحقق من التحديث: تعذر تحديد موقع المكون الإضافي."
+
+#, lua-format
+msgid "Unsupported plugin path for OTA update: %s. Only 'plugins/zlibrary.koplugin' is supported."
+msgstr "مسار المكون الإضافي غير مدعوم لتحديث OTA: %s. فقط 'plugins/zlibrary.koplugin' مدعوم."
+
+msgid "Checking for updates..."
+msgstr "التحقق من التحديثات..."
+
+msgid "Failed to check for updates. Please check your internet connection."
+msgstr "فشل التحقق من التحديثات. يرجى التحقق من اتصالك بالإنترنت."
+
+msgid "Could not find update information (invalid data format)."
+msgstr "تعذر العثور على معلومات التحديث (تنسيق بيانات غير صالح)."
+
+msgid "Could not find update version information."
+msgstr "تعذر العثور على معلومات إصدار التحديث."
+
+msgid "Could not understand the update version format."
+msgstr "تعذر فهم تنسيق إصدار التحديث."
+
+msgid "Could not find update files."
+msgstr "تعذر العثور على ملفات التحديث."
+
+msgid "Could not find a download link for the update."
+msgstr "تعذر العثور على رابط تنزيل للتحديث."
+
+#, lua-format
+msgid "You are already on the latest version (%s) or newer."
+msgstr "أنت بالفعل على أحدث إصدار (%s) أو أحدث."
+
+#, lua-format
+msgid "Could not determine your current version, but the latest is %s. If you recently updated, you might be up-to-date."
+msgstr "تعذر تحديد إصدارك الحالي، لكن الأحدث هو %s. إذا قمت بالتحديث مؤخرًا، فقد تكون محدثًا."
+
+#, lua-format
+msgid "New version available: %s (you have %s). Download and install?"
+msgstr "إصدار جديد متاح: %s (لديك %s). تنزيل وتثبيت؟"
+
+msgid "an older version"
+msgstr "إصدار أقدم"
+
+msgid "You can keep reading and downloading: the new version starts the next time KOReader restarts."
+msgstr "يمكنك متابعة القراءة والتنزيل: يبدأ الإصدار الجديد عند إعادة تشغيل KOReader في المرة القادمة."
+
+msgid "Update available"
+msgstr "تحديث متاح"
+
+msgid "Update"
+msgstr "تحديث"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Downloading update..."
+msgstr "جارٍ تنزيل التحديث..."
+
+msgid "Download failed. Please try again later."
+msgstr "فشل التنزيل. يرجى المحاولة مرة أخرى لاحقًا."
+
+msgid "Finding similar books..."
+msgstr "جارٍ البحث عن كتب مشابهة..."
+
+msgid "No similar books found"
+msgstr "لم يتم العثور على كتب مشابهة"
+
+msgid "Similar books"
+msgstr "كتب مشابهة"
+
+msgid "Removing book from downloaded…"
+msgstr "جارٍ إزالة الكتاب من التنزيلات…"
+
+msgid "Failed to remove book from downloaded"
+msgstr "فشل إزالة الكتاب من التنزيلات"
+
+msgid "Remove from downloaded"
+msgstr "الإزالة من التنزيلات"
+
+msgid "Book removed from downloaded, please refresh"
+msgstr "تمت إزالة الكتاب من التنزيلات، يرجى التحديث"
+
+msgid "API returned an error, please try again"
+msgstr "أرجع API خطأ، يرجى إعادة المحاولة"
+
+msgid "Removing book from favorites…"
+msgstr "جارٍ إزالة الكتاب من المفضلة…"
+
+msgid "Failed to remove book from favorites"
+msgstr "فشلت إزالة الكتاب من المفضلة"
+
+msgid "Unfavorite book"
+msgstr "إزالة الكتاب من المفضلة"
+
+msgid "Book removed from favorites, please refresh"
+msgstr "تمت إزالة الكتاب من المفضلة، يرجى التحديث"
+
+msgid "Adding book to favorites…"
+msgstr "جارٍ إضافة الكتاب إلى المفضلة…"
+
+msgid "Failed to add book to favorites"
+msgstr "فشلت إضافة الكتاب إلى المفضلة"
+
+msgid "Favorite book"
+msgstr "كتاب مفضل"
+
+msgid "Book added to favorites, please refresh"
+msgstr "تمت إضافة الكتاب إلى المفضلة، يرجى التحديث"
+
+msgid "Failed to fetch book details"
+msgstr "فشل جلب تفاصيل الكتاب"
+
+msgid "Loading comments..."
+msgstr "جارٍ تحميل التعليقات..."
+
+msgid "Failed to load comments"
+msgstr "فشل تحميل التعليقات"
+
+msgid "No comments to display"
+msgstr "لا توجد تعليقات لعرضها"
+
+msgid "Fetching most popular books..."
+msgstr "جلب الكتب الأكثر شعبية..."
+
+msgid "Failed to fetch most popular books"
+msgstr "فشل جلب الكتب الأكثر شعبية"
+
+msgid "Most popular books"
+msgstr "الكتب الأكثر شعبية"
+
+msgid "Recommended"
+msgstr "موصى به"
+
+msgid "Fetching recommended books..."
+msgstr "جلب الكتب الموصى بها..."
+
+msgid "Failed to fetch recommended books"
+msgstr "فشل جلب الكتب الموصى بها"
+
+msgid "Recommended books"
+msgstr "الكتب الموصى بها"
+
+msgid "Z-library My Books"
+msgstr "كتبي في Z-library"
+
+msgid "Favorites"
+msgstr "المفضلة"
+
+msgid "Getting your favorites..."
+msgstr "جارٍ جلب مفضلتك..."
+
+msgid "Failed to fetch favorite books"
+msgstr "فشل جلب الكتب المفضلة"
+
+msgid "Favorite books"
+msgstr "الكتب المفضلة"
+
+msgid "Downloaded"
+msgstr "المُنزَّلة"
+
+msgid "Getting your downloaded..."
+msgstr "جارٍ جلب تنزيلاتك..."
+
+msgid "Failed to fetch downloaded books"
+msgstr "فشل جلب الكتب المُنزَّلة"
+
+msgid "Downloaded books"
+msgstr "الكتب المُنزَّلة"
+
+msgid "Booklists"
+msgstr "قوائم الكتب"
+
+msgid "Getting your booklists..."
+msgstr "جارٍ جلب قوائم كتبك..."
+
+msgid "Failed to fetch booklists"
+msgstr "فشل جلب قوائم الكتب"
+
+msgid "You have no booklists yet"
+msgstr "ليست لديك قوائم كتب بعد"
+
+msgid "Getting booklist books..."
+msgstr "جارٍ جلب كتب القائمة..."
+
+msgid "Failed to fetch booklist books"
+msgstr "فشل جلب كتب القائمة"
+
+msgid "Booklist books"
+msgstr "كتب القائمة"
+
+msgid "This booklist is empty"
+msgstr "قائمة الكتب هذه فارغة"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Set credentials"
+msgstr "تعيين بيانات الاعتماد"
+
+msgid "Login successful!"
+msgstr "تم تسجيل الدخول بنجاح!"
+
+msgid "Downloads"
+msgstr "التنزيلات"
+
+msgid "Download folder"
+msgstr "مجلد التنزيل"
+
+msgid "Ask to open after download"
+msgstr "السؤال عن الفتح بعد التنزيل"
+
+msgid "Download categories"
+msgstr "فئات التنزيل"
+
+msgid "Author folders"
+msgstr "مجلدات المؤلفين"
+
+msgid "Saves each downloaded book in a folder named after its author, inside the download folder or the chosen category."
+msgstr "يحفظ كل كتاب يتم تنزيله في مجلد باسم مؤلفه، داخل مجلد التنزيل أو الفئة المختارة."
+
+msgid "View settings"
+msgstr "إعدادات العرض"
+
+msgid "Search covers"
+msgstr "أغلفة البحث"
+
+msgid "Search items per page"
+msgstr "عناصر البحث/الصفحة"
+
+msgid "Browse covers"
+msgstr "أغلفة التصفح"
+
+msgid "Browse items per page"
+msgstr "عناصر التصفح/الصفحة"
+
+msgid "Search options"
+msgstr "خيارات البحث"
+
+msgid "Select search languages"
+msgstr "تحديد لغات البحث"
+
+msgid "Select search formats"
+msgstr "تحديد تنسيقات البحث"
+
+msgid "Select search order"
+msgstr "اختر ترتيب البحث"
+
+msgid "Timeout settings"
+msgstr "إعدادات المهلة الزمنية"
+
+msgid "Check for updates"
+msgstr "التحقق من التحديثات"
+
+msgid "Error: Plugin path not found. Cannot check for updates."
+msgstr "خطأ: لم يتم العثور على مسار المكون الإضافي. لا يمكن التحقق من التحديثات."
+
+msgid "Notify about updates"
+msgstr "الإشعار بالتحديثات"
+
+msgid "After search results or a list appear, checks at most once a day whether a new version of the plugin is out, and offers it once."
+msgstr "بعد ظهور نتائج البحث أو قائمة، يتحقق مرة واحدة يوميًا على الأكثر من صدور إصدار جديد من المكون الإضافي، ويعرضه مرة واحدة."
+
+msgid "Advanced"
+msgstr "إعدادات متقدمة"
+
+msgid "Clear credentials"
+msgstr "مسح بيانات الاعتماد"
+
+#, lua-format
+msgid "Credentials cleared, but %s still sets them. Edit that file to stop it."
+msgstr "تم مسح بيانات الاعتماد، لكن %s لا يزال يعيّنها. عدّل ذلك الملف لإيقاف ذلك."
+
+msgid "Credentials cleared."
+msgstr "تم مسح بيانات الاعتماد."
+
+msgid "Clear user session"
+msgstr "مسح جلسة المستخدم"
+
+#, lua-format
+msgid "Session cleared, but %s still sets one. Edit that file to stop it."
+msgstr "تم مسح الجلسة، لكن %s لا يزال يعيّنها. عدّل ذلك الملف لإيقاف ذلك."
+
+msgid "Session cleared. You will need to login again."
+msgstr "تم مسح الجلسة. ستحتاج إلى تسجيل الدخول مجددًا."
+
+msgid "Clear runtime cache"
+msgstr "مسح ذاكرة التخزين المؤقت"
+
+msgid "Runtime cache cleared."
+msgstr "تم مسح ذاكرة التخزين المؤقت."
+
+msgid "Clear cover cache"
+msgstr "مسح ذاكرة الأغلفة المؤقتة"
+
+#, lua-format
+msgid "Cleared %s of cached covers."
+msgstr "تم مسح %s من الأغلفة المخزنة مؤقتاً."
+
+msgid "No cached covers to remove."
+msgstr "لا توجد أغلفة مخزنة مؤقتاً لمسحها."
+
+msgid "Detailed logging"
+msgstr "سجل مفصل"
+
+msgid "Writes everything the plugin does to crash.log, including what you search for. Without it only warnings and errors are logged."
+msgstr "يكتب كل ما تفعله الإضافة في crash.log، بما في ذلك ما تبحث عنه. بدونه تُسجَّل التحذيرات والأخطاء فقط."
+
+msgid "About"
+msgstr "حول"
+
+msgid "Operation"
+msgstr "العملية"
+
+msgid "No books match the selected search languages and formats"
+msgstr "لا توجد كتب تطابق لغات وتنسيقات البحث المحددة"
+
+msgid "No books found, please try again"
+msgstr "لم يتم العثور على كتب، يرجى المحاولة مرة أخرى"
+
+#, lua-format
+msgid "Searching for \"%s\"..."
+msgstr "البحث عن \"%s\"..."
+
+#, lua-format
+msgid "No results found for \"%s\"."
+msgstr "لا توجد نتائج لـ \"%s\"."
+
+#, lua-format
+msgid "Loading more results (Page %s)..."
+msgstr "جارٍ تحميل المزيد من النتائج (الصفحة %s)..."
+
+msgid "Failed to load more results"
+msgstr "فشل تحميل المزيد من النتائج"
+
+msgid "No more results found."
+msgstr "لم يتم العثور على المزيد من النتائج."
+
+msgid "Logging in..."
+msgstr "تسجيل الدخول..."
+
+msgid "Credentials saved, but they could not be checked right now."
+msgstr "تم حفظ بيانات الاعتماد، لكن تعذر التحقق منها الآن."
+
+msgid "Please set both username and password first."
+msgstr "الرجاء تعيين اسم المستخدم وكلمة المرور أولاً."
+
+msgid "Sign-in"
+msgstr "تسجيل الدخول"
+
+#, lua-format
+msgid "Remove \"%s\" from your downloaded books?"
+msgstr "إزالة \"%s\" من كتبك المنزَّلة؟"
+
+msgid "Unknown Title"
+msgstr "عنوان غير معروف"
+
+msgid "Remove"
+msgstr "إزالة"
+
+#, lua-format
+msgid "Download \"%s\"?"
+msgstr "تنزيل \"%s\"؟"
+
+#, lua-format
+msgid "\"%s\" downloaded."
+msgstr "تم تنزيل \"%s\"."
+
+msgid "Book downloaded successfully. Open it now?"
+msgstr "تم تنزيل الكتاب بنجاح. هل تريد فتحه الآن؟"
+
+msgid "Turn off Wi-Fi after closing this dialog"
+msgstr "إيقاف تشغيل Wi-Fi بعد إغلاق هذا الحوار"
+
+#, lua-format
+msgid "Move to: %s"
+msgstr "نقل إلى: %s"
+
+msgid "Open book"
+msgstr "فتح الكتاب"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "No similar books found, please try again. Sometimes this requires a couple of retries."
+msgstr "لم يتم العثور على كتب مشابهة، يرجى إعادة المحاولة. أحيانًا يتطلب ذلك عدة محاولات."
+
+msgid "Z-library Similar Books"
+msgstr "كتب Z-library المشابهة"
+
+msgid "Book Details"
+msgstr "تفاصيل الكتاب"
+
+msgid "Please enter a name."
+msgstr "يرجى إدخال اسم."
+
+msgid "A category with that name already exists."
+msgstr "توجد فئة بهذا الاسم بالفعل."
+
+msgid "That category no longer exists."
+msgstr "لم تعد هذه الفئة موجودة."
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Rename"
+msgstr "إعادة تسمية"
+
+msgid "Rename sub-category"
+msgstr "إعادة تسمية الفئة الفرعية"
+
+#, lua-format
+msgid "Remove the sub-category \"%s\"? Books already filed there stay where they are."
+msgstr "إزالة الفئة الفرعية \"%s\"؟ الكتب المحفوظة فيها ستبقى في مكانها."
+
+msgid "Add sub-category…"
+msgstr "إضافة فئة فرعية…"
+
+msgid "New sub-category"
+msgstr "فئة فرعية جديدة"
+
+msgid "Rename category…"
+msgstr "إعادة تسمية الفئة…"
+
+msgid "Rename category"
+msgstr "إعادة تسمية الفئة"
+
+msgid "Remove category"
+msgstr "إزالة الفئة"
+
+#, lua-format
+msgid "Remove the category \"%s\" and its sub-categories? Books already filed there stay where they are."
+msgstr "إزالة الفئة \"%s\" وفئاتها الفرعية؟ الكتب المحفوظة فيها ستبقى في مكانها."
+
+msgid "Add category…"
+msgstr "إضافة فئة…"
+
+msgid "New category"
+msgstr "فئة جديدة"
+
+msgid "Please enter a category name."
+msgstr "يرجى إدخال اسم للفئة."
+
+msgid "Category"
+msgstr "الفئة"
+
+msgid "Category name"
+msgstr "اسم الفئة"
+
+msgid "Sub-category (optional)"
+msgstr "فئة فرعية (اختياري)"
+
+msgid "Sub-category name"
+msgstr "اسم الفئة الفرعية"
+
+msgid "Create"
+msgstr "إنشاء"
+
+msgid "Keep in download folder"
+msgstr "الإبقاء في مجلد التنزيل"
+
+msgid "New category…"
+msgstr "فئة جديدة…"
+
+msgid "Move to"
+msgstr "نقل إلى"
+
+#, lua-format
+msgid "%s (tap to cancel)"
+msgstr "%s (اضغط للإلغاء)"
+
+msgid "Downloading… (tap to cancel)"
+msgstr "جارٍ التنزيل… (اضغط للإلغاء)"
+
+msgid "Z-library plugin"
+msgstr "إضافة Z-library"
+
+msgid "(version unknown)"
+msgstr "(إصدار غير معروف)"
+
+msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
+msgstr "أتولى صيانة هذه الإضافة في وقت فراغي. تتغير Z-library دون سابق إنذار: فقد اضطررت هذا العام إلى تغيير طريقة تسجيل الدخول مرتين. إبقاء البحث وتسجيل الدخول والتنزيلات تعمل هو عمل مستمر."
+
+msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
+msgstr "إذا أعجبتك الإضافة وأردت أن تستمر في العمل، فثمن فنجان قهوة يساعد:"
+
+msgid "Show QR code"
+msgstr "عرض رمز QR"
+
+#, lua-format
+msgid "Version %s is installed and starts the next time KOReader restarts."
+msgstr "تم تثبيت الإصدار %s ويبدأ عند إعادة تشغيل KOReader في المرة القادمة."
+
+#, lua-format
+msgid "Until then, you keep using %s."
+msgstr "حتى ذلك الحين، تواصل استخدام %s."
+
+msgid "Restart now"
+msgstr "إعادة التشغيل الآن"
+
+msgid "Update installed"
+msgstr "تم تثبيت التحديث"
+
+msgid "Restart to update"
+msgstr "أعد التشغيل للتحديث"
+
+msgid "Request timed out"
+msgstr "انتهت مهلة الطلب"
+
+msgid "Network connection error"
+msgstr "خطأ في اتصال الشبكة"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a timeout%s. Would you like to retry?"
+msgstr "تعذر إكمال \"%s\" بسبب انتهاء المهلة الزمنية%s. هل تريد المحاولة مرة أخرى؟"
+
+#, lua-format
+msgid "Could not complete \"%s\" because the server address could not be found. Would you like to retry?"
+msgstr "تعذر إكمال \"%s\" بسبب عدم العثور على عنوان الخادم. هل تريد المحاولة مرة أخرى؟"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a network error. Would you like to retry?"
+msgstr "تعذر إكمال \"%s\" بسبب خطأ في الشبكة. هل تريد المحاولة مرة أخرى؟"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a temporary issue. Would you like to retry?"
+msgstr "تعذر إكمال \"%s\" بسبب مشكلة مؤقتة. هل تريد المحاولة مرة أخرى؟"
+
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+#, lua-format
+msgid "%d items selected for %s."
+msgstr "تم تحديد %d عنصر لـ %s."
+
+#, lua-format
+msgid "Filter cleared for %s."
+msgstr "تم مسح الفلتر لـ %s."
+
+msgid "Filter"
+msgstr "فلترة"
+
+msgid "Show all"
+msgstr "عرض الكل"
+
+msgid "Recent searches"
+msgstr "عمليات البحث الأخيرة"
+
+msgid "Hold a search to remove it"
+msgstr "اضغط مطولاً على بحث لإزالته"
+
+msgid "Clear search history"
+msgstr "مسح سجل البحث"
+
+msgid "Clear your search history?"
+msgstr "هل تريد مسح سجل البحث؟"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Set languages"
+msgstr "تعيين اللغات"
+
+#, lua-format
+msgid "Language: %s"
+msgstr "اللغة: %s"
+
+#, lua-format
+msgid "Languages (%d)"
+msgstr "اللغات (%d)"
+
+msgid "Set formats"
+msgstr "تعيين التنسيقات"
+
+#, lua-format
+msgid "Format: %s"
+msgstr "التنسيق: %s"
+
+#, lua-format
+msgid "Formats (%d)"
+msgstr "التنسيقات (%d)"
+
+msgid "Please enter a search term."
+msgstr "الرجاء إدخال مصطلح بحث."
+
+msgid "Content: Articles"
+msgstr "المحتوى: مقالات"
+
+msgid "Content: Books"
+msgstr "المحتوى: كتب"
+
+msgid "Search Z-library"
+msgstr "البحث في Z-library"
+
+msgid "Sort by"
+msgstr "الترتيب حسب"
+
+msgid "Formats: books only"
+msgstr "الصيغ: للكتب فقط"
+
+msgid "Search Results"
+msgstr "نتائج البحث"
+
+msgid "Articles"
+msgstr "مقالات"
+
+#, lua-format
+msgid "Retrying search for \"%s\"..."
+msgstr "إعادة محاولة البحث عن \"%s\"..."
+
+msgid "Book search"
+msgstr "البحث عن الكتب"
+
+msgid "Select Z-library Download Directory"
+msgstr "تحديد دليل تنزيل Z-library"
+
+#, lua-format
+msgid "Download directory set to: %s"
+msgstr "تم تعيين دليل التنزيل إلى: %s"
+
+msgid "No directory selected."
+msgstr "لم يتم تحديد دليل."
+
+msgid "Set"
+msgstr "تعيين"
+
+msgid "Setting saved successfully!"
+msgstr "تم حفظ الإعداد بنجاح!"
+
+msgid "Setting cleared."
+msgstr "تم مسح الإعداد."
+
+msgid "Clear your stored username and password?"
+msgstr "مسح اسم المستخدم وكلمة المرور المخزَّنَين؟"
+
+#, lua-format
+msgid "Block timeout: %s"
+msgstr "مهلة الكتلة: %s"
+
+#, lua-format
+msgid "Total timeout: %s"
+msgstr "المهلة الإجمالية: %s"
+
+#, lua-format
+msgid "Set %s block timeout (seconds)"
+msgstr "تعيين مهلة كتلة %s (ثواني)"
+
+msgid "Please enter a valid number (minimum 1 second)"
+msgstr "يرجى إدخال رقم صحيح (الحد الأدنى ثانية واحدة)"
+
+#, lua-format
+msgid "Set %s total timeout (seconds, -1 for infinite)"
+msgstr "تعيين المهلة الإجمالية %s (ثواني، -1 للا نهائي)"
+
+msgid "Please enter a valid number (minimum 1 second or -1 for infinite)"
+msgstr "يرجى إدخال رقم صحيح (الحد الأدنى ثانية واحدة أو -1 للا نهائي)"
+
+msgid "Reset to defaults"
+msgstr "إعادة تعيين إلى الافتراضي"
+
+#, lua-format
+msgid "Reset %s timeouts to default values?"
+msgstr "إعادة تعيين مهل %s إلى القيم الافتراضية؟"
+
+msgid "Timeout settings reset to defaults"
+msgstr "تم إعادة تعيين إعدادات المهلة الزمنية إلى الافتراضية"
+
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+#, lua-format
+msgid "%s Timeout Settings"
+msgstr "إعدادات مهلة %s"
+
+msgid "Login timeouts"
+msgstr "مهل تسجيل الدخول"
+
+msgid "Search timeouts"
+msgstr "مهل البحث"
+
+msgid "Book details timeouts"
+msgstr "مهل تفاصيل الكتاب"
+
+msgid "Recommended books timeouts"
+msgstr "مهل الكتب الموصى بها"
+
+msgid "Popular books timeouts"
+msgstr "مهل الكتب الشائعة"
+
+msgid "Popular books"
+msgstr "الكتب الشائعة"
+
+msgid "Download timeouts"
+msgstr "مهل التنزيل"
+
+msgid "Cover download timeouts"
+msgstr "مهل تنزيل الغلاف"
+
+msgid "Cover download"
+msgstr "تنزيل الغلاف"
+
+msgid "Reset all timeouts to defaults"
+msgstr "إعادة تعيين جميع المهل إلى الافتراضية"
+
+msgid "Reset all timeout settings to default values?"
+msgstr "إعادة تعيين جميع إعدادات المهلة الزمنية إلى القيم الافتراضية؟"
+
+msgid "All timeout settings reset to defaults"
+msgstr "تم إعادة تعيين جميع إعدادات المهلة الزمنية إلى الافتراضية"
+
+msgid "Reset All"
+msgstr "إعادة تعيين الكل"
+
+msgid "Timeout Settings"
+msgstr "إعدادات المهلة الزمنية"
+
+msgid "Email Address"
+msgstr "البريد الإلكتروني"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Enter password"
+msgstr "أدخل كلمة المرور"
+
+msgid "Set and verify"
+msgstr "تعيين وتحقّق"
+
+msgid "Please fill in all fields"
+msgstr "يرجى ملء جميع الحقول"
+
+#~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
+#~ msgstr "يرفض Z-library عمليات البحث حاليًا. المشكلة من جهة Z-library وليست من الإضافة: قوائمك و«الأكثر شعبية» والتنزيلات لا تزال تعمل."
+
+#~ msgid "Update installed successfully. Please restart KOReader for changes to take effect."
+#~ msgstr "تم تثبيت التحديث بنجاح. يرجى إعادة تشغيل KOReader لتطبيق التغييرات."
+
+#~ msgid "Set download directory"
+#~ msgstr "تعيين دليل التنزيل"
+
+#~ msgid "Identify as a web browser"
+#~ msgstr "التعريف كمتصفح ويب"
+
+#~ msgid "Sends a browser's User-Agent instead of the plugin's own. Only worth trying if a server refuses the plugin itself."
+#~ msgstr "يرسل User-Agent الخاص بمتصفح بدلاً من الخاص بالإضافة. لا يستحق المحاولة إلا إذا كان الخادم يرفض الإضافة نفسها."
+
+#~ msgid "Rating"
+#~ msgstr "التقييم"
+
+#~ msgid "Login failed: Invalid session data"
+#~ msgstr "فشل تسجيل الدخول: بيانات جلسة غير صالحة"
+
+#~ msgid "Verify credentials"
+#~ msgstr "التحقق من بيانات الاعتماد"
+
+#~ msgid "Developer options"
+#~ msgstr "خيارات المطور"
+
+#~ msgid "Feature not implemented"
+#~ msgstr "الميزة غير متوفرة"
+
+#~ msgid "Download this book?"
+#~ msgstr "تنزيل هذا الكتاب؟"
+
+#, lua-format
+#~ msgid "\"%s\" downloaded successfully. Open it now?"
+#~ msgstr "تم تنزيل \"%s\" بنجاح. هل تريد فتحه الآن؟"
+
+#, lua-format
+#~ msgid "Block timeout: %s seconds"
+#~ msgstr "مهلة الكتلة: %s ثانية"
+
+#~ msgid "seconds"
+#~ msgstr "ثواني"
+
+#, lua-format
+#~ msgid "%s failed due to a timeout%s. Would you like to retry?"
+#~ msgstr "فشل %s بسبب انتهاء المهلة الزمنية%s. هل تريد المحاولة مرة أخرى؟"
+
+#, lua-format
+#~ msgid "%s failed because the server address could not be found. Would you like to retry?"
+#~ msgstr "فشل %s بسبب تعذر العثور على عنوان الخادم. هل تريد المحاولة مرة أخرى؟"
+
+#, lua-format
+#~ msgid "%s failed due to a network error. Would you like to retry?"
+#~ msgstr "فشل %s بسبب خطأ في الشبكة. هل تريد المحاولة مرة أخرى؟"
+
+#, lua-format
+#~ msgid "%s failed due to a temporary issue. Would you like to retry?"
+#~ msgstr "فشل %s بسبب مشكلة مؤقتة. هل تريد المحاولة مرة أخرى؟"
+
+#~ msgid "Login"
+#~ msgstr "تسجيل الدخول"
+
+#~ msgid "Retrying search for \""
+#~ msgstr "إعادة محاولة البحث عن \""
+
+#~ msgid "Searching for \""
+#~ msgstr "البحث عن \""
+
+#~ msgid "No results found for \""
+#~ msgstr "لا توجد نتائج لـ \""
+
+#~ msgid "Downloading…"
+#~ msgstr "جارٍ التنزيل..."
+
+#~ msgid "Full Title"
+#~ msgstr "العنوان الكامل"
+
+#~ msgid "Language"
+#~ msgstr "اللغة"
+
+#, lua-format
+#~ msgid "Format: %s (tap to download)"
+#~ msgstr "التنسيق: %s (اضغط للتنزيل)"
+
+#, lua-format
+#~ msgid "Format: %s (Download not available)"
+#~ msgstr "التنسيق: %s (التنزيل غير متاح)"
+
+#~ msgid "Download Book (Unknown Format)"
+#~ msgstr "تنزيل كتاب (تنسيق غير معروف)"
+
+#~ msgid "Size"
+#~ msgstr "الحجم"
+
+#~ msgid "Pages"
+#~ msgstr "الصفحات"
+
+#~ msgid "Publisher"
+#~ msgstr "الناشر"
+
+#~ msgid "Series"
+#~ msgstr "السلسلة"
+
+#~ msgid "Set email"
+#~ msgstr "تعيين البريد الإلكتروني"
+
+#~ msgid "Set password"
+#~ msgstr "تعيين كلمة المرور"
+
+#~ msgid "Z-library Recommended Books"
+#~ msgstr "الكتب الموصى بها في Z-library"
+
+#~ msgid "Z-library Most Popular Books"
+#~ msgstr "الكتب الأكثر شعبية في Z-library"
+
+#~ msgid "Fetch most recommended book from Z-library?"
+#~ msgstr "جلب الكتاب الأكثر توصية من Z-library؟"
+
+#~ msgid "OK"
+#~ msgstr "موافق"
+
+#~ msgid "Fetch most popular books from Z-library?"
+#~ msgstr "جلب الكتب الأكثر شعبية من Z-library؟"
+
+#~ msgid "Network not available. Please connect and try again."
+#~ msgstr "الشبكة غير متاحة. يرجى الاتصال والمحاولة مرة أخرى."
+
+#~ msgid "Successfully found and set base URL to: "
+#~ msgstr "تم العثور على عنوان URL الأساسي وتعيينه بنجاح إلى: "
+
+#~ msgid "Error during auto-discovery: "
+#~ msgstr "خطأ أثناء الاكتشاف التلقائي: "
+
+#~ msgid "Could not find a working Z-library server. Please check your internet connection or set the base URL manually."
+#~ msgstr "تعذر العثور على خادم Z-library متاح. يرجى التحقق من اتصال الإنترنت أو تعيين عنوان URL الأساسي يدويًا."
+
+#~ msgid "No internet connection detected."
+#~ msgstr "لم يتم الكشف عن اتصال بالإنترنت."
+
+#~ msgid "No internet connection detected. Please connect to the internet and try again."
+#~ msgstr "لم يتم الكشف عن اتصال بالإنترنت. يرجى الاتصال بالإنترنت والمحاولة مرة أخرى."
+
+#~ msgid "No download link available for this book."
+#~ msgstr "لا يوجد رابط تنزيل متاح لهذا الكتاب."
+
+#~ msgid "No recommended books found, please try again. Sometimes this requires a couple of retries."
+#~ msgstr "لم يتم العثور على كتب موصى بها، يرجى المحاولة مرة أخرى. أحيانًا يتطلب هذا بضع محاولات."
+
+#~ msgid "No most popular books found. The list was empty, please try again."
+#~ msgstr "لم يتم العثور على كتب أكثر شعبية. القائمة كانت فارغة، يرجى المحاولة مرة أخرى."
+
+#~ msgid "Search failed"
+#~ msgstr "فشل البحث"
+
+#~ msgid "Search failed due to a temporary issue (HTTP 400). Would you like to retry?"
+#~ msgstr "فشل البحث بسبب مشكلة مؤقتة (HTTP 400). هل ترغب في إعادة المحاولة؟"
+
+#~ msgid "Z-library most popular"
+#~ msgstr "الأكثر شعبية في Z-library"
+
+#~ msgid "Z-library recommended"
+#~ msgstr "الموصى به في Z-library"
+
+#~ msgid "Failed to retrieve user session after login."
+#~ msgstr "فشل استرداد جلسة المستخدم بعد تسجيل الدخول."
+
+#~ msgid "Full Author"
+#~ msgstr "المؤلف الكامل"
+
+#~ msgid "Description (tap to view)"
+#~ msgstr "الوصف (اضغط للمشاهدة)"
+
+#~ msgid "Set username"
+#~ msgstr "تعيين اسم المستخدم"
+
+#~ msgid "Downloading..."
+#~ msgstr "جارٍ التنزيل..."

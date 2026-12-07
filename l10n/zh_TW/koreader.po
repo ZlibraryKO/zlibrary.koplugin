@@ -1,0 +1,1363 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: v1.0.15\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 08:43+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Chinese <zh@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Z-library"
+msgstr "Z-圖書館"
+
+msgid "[[A plugin to search and download books from Z-library.]]"
+msgstr "[[一個用於從Z-圖書館搜索和下載書籍的插件。]]"
+
+msgid "Z-library search"
+msgstr "Z-圖書館搜索"
+
+msgid "My books"
+msgstr "我的書籍"
+
+msgid "Z-library server URL not configured."
+msgstr "未配置Z-圖書館服務器網址。"
+
+msgid "Failed to fetch downloaded books (no response body)."
+msgstr "獲取已下載書籍失敗（無響應內容）。"
+
+msgid "Failed to parse downloaded books response."
+msgstr "解析已下載書籍響應失敗。"
+
+msgid "API returned an error for downloaded books."
+msgstr "API返回已下載書籍錯誤。"
+
+msgid "Failed to fetch favorite books (no response body)."
+msgstr "獲取收藏書籍失敗（無響應內容）。"
+
+msgid "Failed to parse favorite books response."
+msgstr "解析收藏書籍響應失敗。"
+
+msgid "API returned an error for favorite books."
+msgstr "API返回收藏書籍錯誤。"
+
+msgid "Failed to fetch booklists (no response body)."
+msgstr "獲取書單失敗（無響應內容）。"
+
+msgid "Failed to parse booklists response."
+msgstr "解析書單響應失敗。"
+
+msgid "API returned an error for booklists."
+msgstr "API返回書單錯誤。"
+
+msgid "Untitled"
+msgstr "無標題"
+
+msgid "Failed to fetch booklist books (no response body)."
+msgstr "獲取書單中的書籍失敗（無響應內容）。"
+
+msgid "Failed to parse booklist books response."
+msgstr "解析書單書籍響應失敗。"
+
+msgid "API returned an error for booklist books."
+msgstr "API返回書單書籍錯誤。"
+
+msgid "Failed to remove the book from downloaded (no response body)."
+msgstr "從已下載移除書籍失敗(無響應內容)。"
+
+msgid "Failed to parse the remove from downloaded response."
+msgstr "解析從已下載移除的響應失敗。"
+
+msgid "API returned an error for remove from downloaded."
+msgstr "API返回從已下載移除錯誤。"
+
+msgid "Failed to fetch unfavorite book (no response body)."
+msgstr "取消收藏失敗（無響應內容）。"
+
+msgid "Failed to parse unfavorite book response."
+msgstr "解析取消收藏響應失敗。"
+
+msgid "API returned an error for unfavorite book."
+msgstr "API返回取消收藏錯誤。"
+
+msgid "Failed to fetch download quota status (no response body)."
+msgstr "獲取下載配額狀態失敗（無響應內容）。"
+
+msgid "Failed to parse download quota status response."
+msgstr "解析下載配額狀態響應失敗。"
+
+msgid "API returned an error for download quota status."
+msgstr "API返回下載配額狀態錯誤。"
+
+msgid "Failed to fetch favorite-book IDs (no response body)."
+msgstr "獲取收藏書籍ID失敗（無響應內容）。"
+
+msgid "Failed to parse favorite-book IDs."
+msgstr "解析收藏書籍ID失敗。"
+
+msgid "API returned an error for favorite-book IDs."
+msgstr "API返回收藏書籍ID錯誤。"
+
+msgid "Failed to fetch favorite book (no response body)."
+msgstr "加入收藏失敗（無響應內容）。"
+
+msgid "Failed to parse favorite book response."
+msgstr "解析加入收藏響應失敗。"
+
+msgid "API returned an error for favorite book."
+msgstr "API返回加入收藏錯誤。"
+
+msgid "Z-library refused the search. Z-library has changed something on its side; if a fix is out, Check for updates in Settings will find it."
+msgstr "Z-library 拒絕了搜尋。Z-library 在其伺服器端做了變更；如果有修正版本，設置中的「檢查更新」會找到它。"
+
+msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
+msgstr "你的登入已失效，Z-library 拒絕了搜尋。請在設置中透過「設置憑證」重新登入。"
+
+msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
+msgstr "未設置 Z-library 伺服器地址（URL）。請在 Z-library 插件設置中配置。"
+
+msgid "No response received from server - please try again"
+msgstr "未收到伺服器響應 - 請重試"
+
+msgid "Invalid response format from server"
+msgstr "伺服器響應格式無效"
+
+msgid "Search API error"
+msgstr "搜索 API 錯誤"
+
+msgid "Failed to fetch recommended books (no response body)."
+msgstr "獲取推薦書籍失敗(無響應內容)。"
+
+msgid "Failed to parse recommended books response."
+msgstr "解析推薦書籍響應失敗。"
+
+msgid "API returned an error for recommended books."
+msgstr "API返回推薦書籍錯誤。"
+
+msgid "Failed to fetch most popular books (no response body)."
+msgstr "獲取熱門書籍失敗(無響應內容)。"
+
+msgid "Failed to parse most popular books response."
+msgstr "解析熱門書籍響應失敗。"
+
+msgid "API returned an error for most popular books."
+msgstr "API返回熱門書籍錯誤。"
+
+msgid "Z-library server URL not configured or book identifiers missing."
+msgstr "未配置Z-圖書館服務器網址或缺少書籍標識符。"
+
+msgid "Failed to fetch book details (no response body)."
+msgstr "獲取書籍詳情失敗(無響應內容)。"
+
+msgid "Failed to parse book details response."
+msgstr "解析書籍詳情響應失敗。"
+
+msgid "API returned an error for book details."
+msgstr "API返回書籍詳情錯誤。"
+
+msgid "Failed to process book details."
+msgstr "處理書籍詳情失敗。"
+
+msgid "Failed to fetch similar books (no response body)."
+msgstr "獲取相似書籍失敗（無響應內容）。"
+
+msgid "Failed to parse similar books response."
+msgstr "解析相似書籍響應失敗。"
+
+msgid "API returned an error for similar books."
+msgstr "API返回相似書籍錯誤。"
+
+msgid "Book ID is required."
+msgstr "需要書籍ID。"
+
+msgid "Failed to fetch book comments (no response body)."
+msgstr "獲取書籍評論失敗（無響應內容）。"
+
+msgid "Failed to parse book comments response."
+msgstr "解析書籍評論響應失敗。"
+
+msgid "API returned an error for book comments."
+msgstr "API返回書籍評論錯誤。"
+
+msgid "Could not find the server address"
+msgstr "找不到伺服器位址"
+
+msgid "This Z-library server is refusing automated access"
+msgstr "此 Z-library 伺服器拒絕自動存取"
+
+msgid "Credentials rejected or invalid response"
+msgstr "憑證被拒絕或響應無效"
+
+msgid "Download limit reached or file is an HTML page"
+msgstr "已達下載上限或文件為 HTML 頁面"
+
+msgid "Failed to open target file"
+msgstr "打開目標文件失敗"
+
+msgid "Unknown error"
+msgstr "未知錯誤"
+
+msgid "HTTP Error"
+msgstr "HTTP 錯誤"
+
+msgid "Download failed: the server sent an empty file"
+msgstr "下載失敗：伺服器傳送了空檔案"
+
+msgid "Failed to save downloaded file"
+msgstr "保存下載文件失敗"
+
+msgid "Download HTTP Error"
+msgstr "下載 HTTP 錯誤"
+
+msgid "Failed to fetch download link (no response body)."
+msgstr "獲取下載鏈接失敗（無響應內容）。"
+
+msgid "Failed to parse download link response."
+msgstr "解析下載鏈接響應失敗。"
+
+msgid "API returned an error for download link."
+msgstr "API返回下載鏈接錯誤。"
+
+msgid "Download limit reached. Please try again later or check your account."
+msgstr "達到下載限制。請稍後重試或檢查您的帳戶。"
+
+msgid "No download link provided in API response."
+msgstr "API響應中未提供下載鏈接。"
+
+msgid "Login failed"
+msgstr "登錄失敗"
+
+msgid "Login failed: Empty response from server"
+msgstr "登錄失敗：伺服器返回空響應"
+
+msgid "Login failed: Invalid response format"
+msgstr "登錄失敗：響應格式無效"
+
+msgid "Request timed out - please check your connection and try again"
+msgstr "請求逾時 - 請檢查網絡連接後重試"
+
+msgid "Network request failed"
+msgstr "網絡請求失敗"
+
+msgid "The Z-library address may be wrong or no longer exist."
+msgstr "Z-library 位址可能有誤或已不存在。"
+
+msgid "Network connection error - please check your internet connection and try again"
+msgstr "網絡連接錯誤 - 請檢查網絡連接後重試"
+
+msgid "Too many redirects"
+msgstr "重新導向次數過多"
+
+msgid "Try a different Z-library server."
+msgstr "請嘗試其他 Z-library 伺服器。"
+
+msgid "Unknown Status"
+msgstr "未知狀態"
+
+msgid "Request cancelled."
+msgstr "請求已取消。"
+
+msgid "pages"
+msgstr "頁"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Download"
+msgstr "下載"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Download book"
+msgstr "下載書籍"
+
+msgid "More Similar Books"
+msgstr "更多相似書籍"
+
+msgid "Description"
+msgstr "簡介"
+
+msgid "Comments"
+msgstr "評論"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Remove From Favorites"
+msgstr "取消收藏"
+
+msgid "Add To Favorites"
+msgstr "加入收藏"
+
+msgid "No Comments"
+msgstr "無評論"
+
+msgid "No description available"
+msgstr "無可用簡介"
+
+msgid "Selection copied to clipboard."
+msgstr "已複製所選內容到剪貼板。"
+
+msgid "Cover"
+msgstr "封面"
+
+msgid "Most popular"
+msgstr "最熱門"
+
+msgid "Best match"
+msgstr "最佳匹配"
+
+msgid "Recently added"
+msgstr "最近添加"
+
+msgid "Title"
+msgstr "標題"
+
+msgid "Year"
+msgstr "年份"
+
+msgid "File size"
+msgstr "文件大小"
+
+msgid "Default"
+msgstr "預設"
+
+#, lua-format
+msgid "%ds"
+msgstr "%d秒"
+
+msgid "infinite"
+msgstr "無限"
+
+#, lua-format
+msgid "Block: %ds, Total: %s"
+msgstr "區塊：%d秒，總計：%s"
+
+msgid "Operation failed, please retry."
+msgstr "操作失敗，請重試。"
+
+msgid "Fetching domains..."
+msgstr "正在獲取域名..."
+
+msgid "Successfully set base URL to: "
+msgstr "已成功將基礎網址設置為:"
+
+msgid "Failed to find a working base URL."
+msgstr "無法找到可用的基礎 URL。"
+
+msgid "Queued"
+msgstr "已排隊"
+
+msgid "Checking"
+msgstr "檢查中"
+
+msgid "Set base URL"
+msgstr "設置基礎網址"
+
+msgid "Invalid Base URL."
+msgstr "無效的基礎網址。"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Searching for working Z-library server..."
+msgstr "正在尋找可用的 Z-library 伺服器..."
+
+msgid "Current Base URL:"
+msgstr "當前基礎網址:"
+
+msgid "Mirror site redirected to: "
+msgstr "鏡像站點重定向至:"
+
+msgid "Auto-discover base URL"
+msgstr "自動發現基礎 URL"
+
+msgid "Network unavailable."
+msgstr "網絡不可用。"
+
+msgid "Discovery is already running..."
+msgstr "探測已在進行中..."
+
+msgid "Refresh Dynamic Domains"
+msgstr "刷新動態域名"
+
+msgid "Fetching book details..."
+msgstr "正在獲取書籍詳情..."
+
+msgid "Could not retrieve book details."
+msgstr "無法獲取書籍詳情。"
+
+msgid "This book's file type is unknown, so it cannot be downloaded."
+msgstr "此書籍的文件格式未知，無法下載。"
+
+msgid "Book details"
+msgstr "書籍詳情"
+
+msgid "Book identifiers missing. Cannot download."
+msgstr "缺少書籍標識，無法下載。"
+
+#, lua-format
+msgid "Cannot create downloads directory: %s"
+msgstr "無法創建下載目錄: %s"
+
+#, lua-format
+msgid "Couldn't create the folder for \"%s\". The book is in the download folder."
+msgstr "無法為「%s」建立資料夾。書籍保留在下載資料夾中。"
+
+#, lua-format
+msgid "Moved to \"%s\"."
+msgstr "已移動到「%s」。"
+
+#, lua-format
+msgid "Couldn't move the book into \"%s\". It's in the download folder."
+msgstr "無法將書籍移動到「%s」。書籍保留在下載資料夾中。"
+
+msgid "Could not open reader UI."
+msgstr "無法打開閱讀器界面。"
+
+msgid "Download failed: Unknown error"
+msgstr "下載失敗：未知錯誤"
+
+msgid "Book download"
+msgstr "書籍下載"
+
+msgid "Retrying download… (tap to cancel)"
+msgstr "正在重試下載… (點擊取消)"
+
+msgid "Download cancelled."
+msgstr "下載已取消。"
+
+msgid "Unknown Author"
+msgstr "未知作者"
+
+msgid "Author"
+msgstr "作者"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "A download is running. Restart KOReader once it has finished."
+msgstr "正在下載。請在下載完成後重新啟動 KOReader。"
+
+msgid "Update failed: Could not determine where to install the plugin."
+msgstr "更新失敗：無法確定插件安裝位置。"
+
+msgid "Update installation failed."
+msgstr "更新安裝失敗。"
+
+msgid "Installing update..."
+msgstr "正在安裝更新..."
+
+msgid "Update check failed: Could not determine plugin location."
+msgstr "更新檢查失敗：無法確定插件位置。"
+
+#, lua-format
+msgid "Unsupported plugin path for OTA update: %s. Only 'plugins/zlibrary.koplugin' is supported."
+msgstr "不支援的 OTA 更新插件路徑：%s。僅支援 'plugins/zlibrary.koplugin'。"
+
+msgid "Checking for updates..."
+msgstr "正在檢查更新..."
+
+msgid "Failed to check for updates. Please check your internet connection."
+msgstr "檢查更新失敗。請檢查您的網絡連接。"
+
+msgid "Could not find update information (invalid data format)."
+msgstr "找不到更新信息(無效的數據格式)。"
+
+msgid "Could not find update version information."
+msgstr "找不到更新版本信息。"
+
+msgid "Could not understand the update version format."
+msgstr "無法理解更新版本格式。"
+
+msgid "Could not find update files."
+msgstr "找不到更新文件。"
+
+msgid "Could not find a download link for the update."
+msgstr "找不到更新的下載鏈接。"
+
+#, lua-format
+msgid "You are already on the latest version (%s) or newer."
+msgstr "您已經是最新版本(%s)或更新版本。"
+
+#, lua-format
+msgid "Could not determine your current version, but the latest is %s. If you recently updated, you might be up-to-date."
+msgstr "無法確定您的當前版本，但最新版本是%s。如果您最近更新過，可能已經是最新版本。"
+
+#, lua-format
+msgid "New version available: %s (you have %s). Download and install?"
+msgstr "有新版本可用: %s (您當前版本為%s)。要下載並安裝嗎？"
+
+msgid "an older version"
+msgstr "舊版本"
+
+msgid "You can keep reading and downloading: the new version starts the next time KOReader restarts."
+msgstr "你可以繼續閱讀和下載：新版本將在下次重新啟動 KOReader 時啟用。"
+
+msgid "Update available"
+msgstr "有可用更新"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Downloading update..."
+msgstr "正在下載更新..."
+
+msgid "Download failed. Please try again later."
+msgstr "下載失敗。請稍後重試。"
+
+msgid "Finding similar books..."
+msgstr "正在查找相似書籍..."
+
+msgid "No similar books found"
+msgstr "未找到相似書籍"
+
+msgid "Similar books"
+msgstr "相似書籍"
+
+msgid "Removing book from downloaded…"
+msgstr "正在從已下載移除書籍…"
+
+msgid "Failed to remove book from downloaded"
+msgstr "從已下載移除書籍失敗"
+
+msgid "Remove from downloaded"
+msgstr "從已下載移除"
+
+msgid "Book removed from downloaded, please refresh"
+msgstr "書籍已從已下載移除，請重新整理"
+
+msgid "API returned an error, please try again"
+msgstr "API返回錯誤，請重試"
+
+msgid "Removing book from favorites…"
+msgstr "正在取消收藏…"
+
+msgid "Failed to remove book from favorites"
+msgstr "取消收藏失敗"
+
+msgid "Unfavorite book"
+msgstr "取消收藏書籍"
+
+msgid "Book removed from favorites, please refresh"
+msgstr "已取消收藏，請刷新"
+
+msgid "Adding book to favorites…"
+msgstr "正在加入收藏…"
+
+msgid "Failed to add book to favorites"
+msgstr "加入收藏失敗"
+
+msgid "Favorite book"
+msgstr "收藏書籍"
+
+msgid "Book added to favorites, please refresh"
+msgstr "已加入收藏，請刷新"
+
+msgid "Failed to fetch book details"
+msgstr "獲取書籍詳情失敗"
+
+msgid "Loading comments..."
+msgstr "正在載入評論..."
+
+msgid "Failed to load comments"
+msgstr "載入評論失敗"
+
+msgid "No comments to display"
+msgstr "沒有可顯示的評論"
+
+msgid "Fetching most popular books..."
+msgstr "正在獲取熱門書籍..."
+
+msgid "Failed to fetch most popular books"
+msgstr "獲取熱門書籍失敗"
+
+msgid "Most popular books"
+msgstr "最熱門書籍"
+
+msgid "Recommended"
+msgstr "推薦"
+
+msgid "Fetching recommended books..."
+msgstr "正在獲取推薦書籍..."
+
+msgid "Failed to fetch recommended books"
+msgstr "獲取推薦書籍失敗"
+
+msgid "Recommended books"
+msgstr "推薦書籍"
+
+msgid "Z-library My Books"
+msgstr "Z-library 我的書籍"
+
+msgid "Favorites"
+msgstr "收藏"
+
+msgid "Getting your favorites..."
+msgstr "正在獲取收藏..."
+
+msgid "Failed to fetch favorite books"
+msgstr "獲取收藏書籍失敗"
+
+msgid "Favorite books"
+msgstr "收藏書籍"
+
+msgid "Downloaded"
+msgstr "已下載"
+
+msgid "Getting your downloaded..."
+msgstr "正在獲取已下載..."
+
+msgid "Failed to fetch downloaded books"
+msgstr "獲取已下載書籍失敗"
+
+msgid "Downloaded books"
+msgstr "已下載書籍"
+
+msgid "Booklists"
+msgstr "書單"
+
+msgid "Getting your booklists..."
+msgstr "正在獲取書單..."
+
+msgid "Failed to fetch booklists"
+msgstr "獲取書單失敗"
+
+msgid "You have no booklists yet"
+msgstr "你還沒有書單"
+
+msgid "Getting booklist books..."
+msgstr "正在獲取書單中的書籍..."
+
+msgid "Failed to fetch booklist books"
+msgstr "獲取書單中的書籍失敗"
+
+msgid "Booklist books"
+msgstr "書單中的書籍"
+
+msgid "This booklist is empty"
+msgstr "此書單為空"
+
+msgid "Settings"
+msgstr "設置"
+
+msgid "Set credentials"
+msgstr "設置憑證"
+
+msgid "Login successful!"
+msgstr "登入成功！"
+
+msgid "Downloads"
+msgstr "下載"
+
+msgid "Download folder"
+msgstr "下載資料夾"
+
+msgid "Ask to open after download"
+msgstr "下載後詢問是否打開"
+
+msgid "Download categories"
+msgstr "下載分類"
+
+msgid "Author folders"
+msgstr "依作者分資料夾"
+
+msgid "Saves each downloaded book in a folder named after its author, inside the download folder or the chosen category."
+msgstr "將每本下載的書儲存到以作者命名的資料夾中，位於下載資料夾或所選分類內。"
+
+msgid "View settings"
+msgstr "查看設置"
+
+msgid "Search covers"
+msgstr "搜索封面"
+
+msgid "Search items per page"
+msgstr "搜索每頁項目數"
+
+msgid "Browse covers"
+msgstr "瀏覽封面"
+
+msgid "Browse items per page"
+msgstr "瀏覽每頁項目數"
+
+msgid "Search options"
+msgstr "搜索選項"
+
+msgid "Select search languages"
+msgstr "選擇搜索語言"
+
+msgid "Select search formats"
+msgstr "選擇搜索格式"
+
+msgid "Select search order"
+msgstr "選擇搜索排序"
+
+msgid "Timeout settings"
+msgstr "逾時設定"
+
+msgid "Check for updates"
+msgstr "檢查更新"
+
+msgid "Error: Plugin path not found. Cannot check for updates."
+msgstr "錯誤：未找到插件路徑。無法檢查更新。"
+
+msgid "Notify about updates"
+msgstr "更新提醒"
+
+msgid "After search results or a list appear, checks at most once a day whether a new version of the plugin is out, and offers it once."
+msgstr "顯示搜尋結果或清單後，每天最多檢查一次是否有新版本插件，並只提示一次。"
+
+msgid "Advanced"
+msgstr "進階選項"
+
+msgid "Clear credentials"
+msgstr "清除憑證"
+
+#, lua-format
+msgid "Credentials cleared, but %s still sets them. Edit that file to stop it."
+msgstr "憑證已清除，但 %s 仍會重新設置憑證。請編輯該文件以停止此行為。"
+
+msgid "Credentials cleared."
+msgstr "憑證已清除。"
+
+msgid "Clear user session"
+msgstr "清除用戶會話"
+
+#, lua-format
+msgid "Session cleared, but %s still sets one. Edit that file to stop it."
+msgstr "會話已清除，但 %s 仍會重新設置會話。請編輯該文件以停止此行為。"
+
+msgid "Session cleared. You will need to login again."
+msgstr "會話已清除。您需要重新登錄。"
+
+msgid "Clear runtime cache"
+msgstr "清除運行時緩存"
+
+msgid "Runtime cache cleared."
+msgstr "運行時緩存已清除。"
+
+msgid "Clear cover cache"
+msgstr "清除封面快取"
+
+#, lua-format
+msgid "Cleared %s of cached covers."
+msgstr "已清除 %s 的封面快取。"
+
+msgid "No cached covers to remove."
+msgstr "沒有可清除的封面快取。"
+
+msgid "Detailed logging"
+msgstr "詳細日誌"
+
+msgid "Writes everything the plugin does to crash.log, including what you search for. Without it only warnings and errors are logged."
+msgstr "將外掛的所有操作寫入 crash.log，包括你搜尋的內容。關閉時只記錄警告和錯誤。"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Operation"
+msgstr "操作"
+
+msgid "No books match the selected search languages and formats"
+msgstr "沒有符合所選搜尋語言和格式的書籍"
+
+msgid "No books found, please try again"
+msgstr "未找到書籍，請重試"
+
+#, lua-format
+msgid "Searching for \"%s\"..."
+msgstr "正在搜索\"%s\"..."
+
+#, lua-format
+msgid "No results found for \"%s\"."
+msgstr "未找到\"%s\"."
+
+#, lua-format
+msgid "Loading more results (Page %s)..."
+msgstr "正在加載更多結果(第%s頁)..."
+
+msgid "Failed to load more results"
+msgstr "加載更多結果失敗"
+
+msgid "No more results found."
+msgstr "沒有更多結果。"
+
+msgid "Logging in..."
+msgstr "正在登入..."
+
+msgid "Credentials saved, but they could not be checked right now."
+msgstr "憑證已保存，但目前無法驗證。"
+
+msgid "Please set both username and password first."
+msgstr "請先設置用戶名和密碼。"
+
+msgid "Sign-in"
+msgstr "登入"
+
+#, lua-format
+msgid "Remove \"%s\" from your downloaded books?"
+msgstr "從您的已下載書籍中移除\"%s\"？"
+
+msgid "Unknown Title"
+msgstr "未知標題"
+
+msgid "Remove"
+msgstr "移除"
+
+#, lua-format
+msgid "Download \"%s\"?"
+msgstr "下載\"%s\"？"
+
+#, lua-format
+msgid "\"%s\" downloaded."
+msgstr "「%s」下載完成。"
+
+msgid "Book downloaded successfully. Open it now?"
+msgstr "書籍下載成功。現在打開嗎？"
+
+msgid "Turn off Wi-Fi after closing this dialog"
+msgstr "關閉此對話框後關閉 Wi-Fi"
+
+#, lua-format
+msgid "Move to: %s"
+msgstr "移動到：%s"
+
+msgid "Open book"
+msgstr "打開書籍"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "No similar books found, please try again. Sometimes this requires a couple of retries."
+msgstr "未找到相似書籍，請重試。有時需要多試幾次。"
+
+msgid "Z-library Similar Books"
+msgstr "Z-library 相似書籍"
+
+msgid "Book Details"
+msgstr "書籍詳情"
+
+msgid "Please enter a name."
+msgstr "請輸入名稱。"
+
+msgid "A category with that name already exists."
+msgstr "已存在同名分類。"
+
+msgid "That category no longer exists."
+msgstr "該分類已不存在。"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Rename"
+msgstr "重新命名"
+
+msgid "Rename sub-category"
+msgstr "重新命名子分類"
+
+#, lua-format
+msgid "Remove the sub-category \"%s\"? Books already filed there stay where they are."
+msgstr "刪除子分類「%s」？已歸入其中的書籍將保留原處。"
+
+msgid "Add sub-category…"
+msgstr "新增子分類…"
+
+msgid "New sub-category"
+msgstr "新增子分類"
+
+msgid "Rename category…"
+msgstr "重新命名分類…"
+
+msgid "Rename category"
+msgstr "重新命名分類"
+
+msgid "Remove category"
+msgstr "刪除分類"
+
+#, lua-format
+msgid "Remove the category \"%s\" and its sub-categories? Books already filed there stay where they are."
+msgstr "刪除分類「%s」及其子分類？已歸入其中的書籍將保留原處。"
+
+msgid "Add category…"
+msgstr "新增分類…"
+
+msgid "New category"
+msgstr "新增分類"
+
+msgid "Please enter a category name."
+msgstr "請輸入分類名稱。"
+
+msgid "Category"
+msgstr "分類"
+
+msgid "Category name"
+msgstr "分類名稱"
+
+msgid "Sub-category (optional)"
+msgstr "子分類（選填）"
+
+msgid "Sub-category name"
+msgstr "子分類名稱"
+
+msgid "Create"
+msgstr "建立"
+
+msgid "Keep in download folder"
+msgstr "保留在下載資料夾"
+
+msgid "New category…"
+msgstr "新增分類…"
+
+msgid "Move to"
+msgstr "移動到"
+
+#, lua-format
+msgid "%s (tap to cancel)"
+msgstr "%s (點擊取消)"
+
+msgid "Downloading… (tap to cancel)"
+msgstr "正在下載… (點擊取消)"
+
+msgid "Z-library plugin"
+msgstr "Z-library 外掛"
+
+msgid "(version unknown)"
+msgstr "(版本不明)"
+
+msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
+msgstr "這個外掛是我在業餘時間維護的。Z-library 經常毫無預告地變動：光是今年就有兩次不得不更換登入方式。要讓搜尋、登入和下載持續可用，需要不斷維護。"
+
+msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
+msgstr "如果您喜歡這個外掛並希望它繼續可用，一杯咖啡的支持就很有幫助："
+
+msgid "Show QR code"
+msgstr "顯示 QR 碼"
+
+#, lua-format
+msgid "Version %s is installed and starts the next time KOReader restarts."
+msgstr "版本 %s 已安裝，將在下次重新啟動 KOReader 時啟用。"
+
+#, lua-format
+msgid "Until then, you keep using %s."
+msgstr "在此之前，你仍在使用 %s。"
+
+msgid "Restart now"
+msgstr "立即重新啟動"
+
+msgid "Update installed"
+msgstr "更新已安裝"
+
+msgid "Restart to update"
+msgstr "重新啟動以完成更新"
+
+msgid "Request timed out"
+msgstr "請求逾時"
+
+msgid "Network connection error"
+msgstr "網絡連接錯誤"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a timeout%s. Would you like to retry?"
+msgstr "無法完成「%s」：逾時%s。您要重試嗎？"
+
+#, lua-format
+msgid "Could not complete \"%s\" because the server address could not be found. Would you like to retry?"
+msgstr "無法完成「%s」：找不到伺服器位址。您要重試嗎？"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a network error. Would you like to retry?"
+msgstr "無法完成「%s」：網路錯誤。您要重試嗎？"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a temporary issue. Would you like to retry?"
+msgstr "無法完成「%s」：發生暫時性問題。您要重試嗎？"
+
+msgid "Retry"
+msgstr "重試"
+
+#, lua-format
+msgid "%d items selected for %s."
+msgstr "%d個%s選擇的項目。"
+
+#, lua-format
+msgid "Filter cleared for %s."
+msgstr "已清除%s的篩選器。"
+
+msgid "Filter"
+msgstr "篩選"
+
+msgid "Show all"
+msgstr "顯示全部"
+
+msgid "Recent searches"
+msgstr "最近搜尋"
+
+msgid "Hold a search to remove it"
+msgstr "長按搜尋項目可移除"
+
+msgid "Clear search history"
+msgstr "清除搜尋紀錄"
+
+msgid "Clear your search history?"
+msgstr "清除搜尋紀錄？"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "Set languages"
+msgstr "設定語言"
+
+#, lua-format
+msgid "Language: %s"
+msgstr "語言: %s"
+
+#, lua-format
+msgid "Languages (%d)"
+msgstr "語言 (%d)"
+
+msgid "Set formats"
+msgstr "設定格式"
+
+#, lua-format
+msgid "Format: %s"
+msgstr "格式: %s"
+
+#, lua-format
+msgid "Formats (%d)"
+msgstr "格式 (%d)"
+
+msgid "Please enter a search term."
+msgstr "請輸入搜索詞。"
+
+msgid "Content: Articles"
+msgstr "內容：文章"
+
+msgid "Content: Books"
+msgstr "內容：圖書"
+
+msgid "Search Z-library"
+msgstr "搜索Z-圖書館"
+
+msgid "Sort by"
+msgstr "排序方式"
+
+msgid "Formats: books only"
+msgstr "格式：僅限圖書"
+
+msgid "Search Results"
+msgstr "搜索結果"
+
+msgid "Articles"
+msgstr "文章"
+
+#, lua-format
+msgid "Retrying search for \"%s\"..."
+msgstr "正在重試搜索\"%s\"..."
+
+msgid "Book search"
+msgstr "書籍搜尋"
+
+msgid "Select Z-library Download Directory"
+msgstr "選擇Z-圖書館下載目錄"
+
+#, lua-format
+msgid "Download directory set to: %s"
+msgstr "下載目錄設置為: %s"
+
+msgid "No directory selected."
+msgstr "未選擇目錄。"
+
+msgid "Set"
+msgstr "設置"
+
+msgid "Setting saved successfully!"
+msgstr "設置保存成功！"
+
+msgid "Setting cleared."
+msgstr "設置已清除。"
+
+msgid "Clear your stored username and password?"
+msgstr "要清除已保存的用戶名和密碼嗎？"
+
+#, lua-format
+msgid "Block timeout: %s"
+msgstr "區塊逾時：%s"
+
+#, lua-format
+msgid "Total timeout: %s"
+msgstr "總逾時：%s"
+
+#, lua-format
+msgid "Set %s block timeout (seconds)"
+msgstr "設定%s區塊逾時（秒）"
+
+msgid "Please enter a valid number (minimum 1 second)"
+msgstr "請輸入有效數字（最少1秒）"
+
+#, lua-format
+msgid "Set %s total timeout (seconds, -1 for infinite)"
+msgstr "設定%s總逾時（秒，-1表示無限）"
+
+msgid "Please enter a valid number (minimum 1 second or -1 for infinite)"
+msgstr "請輸入有效數字（最少1秒或-1表示無限）"
+
+msgid "Reset to defaults"
+msgstr "重設為預設值"
+
+#, lua-format
+msgid "Reset %s timeouts to default values?"
+msgstr "將%s逾時重設為預設值？"
+
+msgid "Timeout settings reset to defaults"
+msgstr "逾時設定已重設為預設值"
+
+msgid "Reset"
+msgstr "重設"
+
+#, lua-format
+msgid "%s Timeout Settings"
+msgstr "%s逾時設定"
+
+msgid "Login timeouts"
+msgstr "登入逾時"
+
+msgid "Search timeouts"
+msgstr "搜尋逾時"
+
+msgid "Book details timeouts"
+msgstr "圖書詳情逾時"
+
+msgid "Recommended books timeouts"
+msgstr "推薦圖書逾時"
+
+msgid "Popular books timeouts"
+msgstr "熱門圖書逾時"
+
+msgid "Popular books"
+msgstr "熱門圖書"
+
+msgid "Download timeouts"
+msgstr "下載逾時"
+
+msgid "Cover download timeouts"
+msgstr "封面下載逾時"
+
+msgid "Cover download"
+msgstr "封面下載"
+
+msgid "Reset all timeouts to defaults"
+msgstr "將所有逾時重設為預設值"
+
+msgid "Reset all timeout settings to default values?"
+msgstr "將所有逾時設定重設為預設值？"
+
+msgid "All timeout settings reset to defaults"
+msgstr "所有逾時設定已重設為預設值"
+
+msgid "Reset All"
+msgstr "全部重設"
+
+msgid "Timeout Settings"
+msgstr "逾時設定"
+
+msgid "Email Address"
+msgstr "電子郵箱"
+
+msgid "Password"
+msgstr "密碼"
+
+msgid "Enter password"
+msgstr "輸入密碼"
+
+msgid "Set and verify"
+msgstr "設置並驗證"
+
+msgid "Please fill in all fields"
+msgstr "請填寫所有欄位"
+
+#~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
+#~ msgstr "Z-library 目前拒絕搜尋請求。這是 Z-library 那邊的問題，不是外掛的問題：你的清單、「最熱門」和下載仍可正常使用。"
+
+#~ msgid "Update installed successfully. Please restart KOReader for changes to take effect."
+#~ msgstr "更新安裝成功。請重啟KOReader使更改生效。"
+
+#~ msgid "Set download directory"
+#~ msgstr "設置下載目錄"
+
+#~ msgid "Identify as a web browser"
+#~ msgstr "識別為網頁瀏覽器"
+
+#~ msgid "Sends a browser's User-Agent instead of the plugin's own. Only worth trying if a server refuses the plugin itself."
+#~ msgstr "傳送瀏覽器的 User-Agent，而非外掛自己的。僅當伺服器拒絕外掛本身時才值得一試。"
+
+#~ msgid "Rating"
+#~ msgstr "評分"
+
+#~ msgid "Login failed: Invalid session data"
+#~ msgstr "登錄失敗：會話數據無效"
+
+#~ msgid "Verify credentials"
+#~ msgstr "驗證憑證"
+
+#~ msgid "Developer options"
+#~ msgstr "開發者選項"
+
+#~ msgid "Feature not implemented"
+#~ msgstr "功能尚未實現"
+
+#~ msgid "Download this book?"
+#~ msgstr "下載此書？"
+
+#, lua-format
+#~ msgid "\"%s\" downloaded successfully. Open it now?"
+#~ msgstr "\"%s\"下載成功。現在打開嗎？"
+
+#, lua-format
+#~ msgid "Block timeout: %s seconds"
+#~ msgstr "區塊逾時：%s秒"
+
+#~ msgid "seconds"
+#~ msgstr "秒"
+
+#, lua-format
+#~ msgid "%s failed due to a timeout%s. Would you like to retry?"
+#~ msgstr "%s因逾時%s失敗。您要重試嗎？"
+
+#, lua-format
+#~ msgid "%s failed because the server address could not be found. Would you like to retry?"
+#~ msgstr "%s因找不到伺服器位址失敗。您要重試嗎？"
+
+#, lua-format
+#~ msgid "%s failed due to a network error. Would you like to retry?"
+#~ msgstr "%s因網路錯誤失敗。您要重試嗎？"
+
+#, lua-format
+#~ msgid "%s failed due to a temporary issue. Would you like to retry?"
+#~ msgstr "%s因臨時問題失敗。您要重試嗎？"
+
+#~ msgid "Login"
+#~ msgstr "登入"
+
+#~ msgid "Retrying search for \""
+#~ msgstr "正在重試搜索\""
+
+#~ msgid "Searching for \""
+#~ msgstr "正在搜索\""
+
+#~ msgid "No results found for \""
+#~ msgstr "未找到\""
+
+#~ msgid "Downloading…"
+#~ msgstr "正在下載…"
+
+#~ msgid "Full Title"
+#~ msgstr "完整標題"
+
+#~ msgid "Language"
+#~ msgstr "語言"
+
+#, lua-format
+#~ msgid "Format: %s (tap to download)"
+#~ msgstr "格式: %s (點擊下載)"
+
+#, lua-format
+#~ msgid "Format: %s (Download not available)"
+#~ msgstr "格式: %s (無法下載)"
+
+#~ msgid "Download Book (Unknown Format)"
+#~ msgstr "下載書籍(未知格式)"
+
+#~ msgid "Size"
+#~ msgstr "大小"
+
+#~ msgid "Pages"
+#~ msgstr "頁數"
+
+#~ msgid "Publisher"
+#~ msgstr "出版商"
+
+#~ msgid "Series"
+#~ msgstr "系列"
+
+#~ msgid "Set email"
+#~ msgstr "設置電子郵件"
+
+#~ msgid "Set password"
+#~ msgstr "設置密碼"
+
+#~ msgid "Z-library Recommended Books"
+#~ msgstr "Z-圖書館推薦書籍"
+
+#~ msgid "Z-library Most Popular Books"
+#~ msgstr "Z-圖書館熱門書籍"
+
+#~ msgid "Fetch most recommended book from Z-library?"
+#~ msgstr "從Z-圖書館獲取最推薦書籍？"
+
+#~ msgid "OK"
+#~ msgstr "確定"
+
+#~ msgid "Fetch most popular books from Z-library?"
+#~ msgstr "從Z-圖書館獲取熱門書籍？"
+
+#~ msgid "Network not available. Please connect and try again."
+#~ msgstr "網路無法使用。請連線後再試一次。"
+
+#~ msgid "Successfully found and set base URL to: "
+#~ msgstr "成功找到並設定基礎 URL 為："
+
+#~ msgid "Error during auto-discovery: "
+#~ msgstr "自動發現時發生錯誤："
+
+#~ msgid "Could not find a working Z-library server. Please check your internet connection or set the base URL manually."
+#~ msgstr "無法找到可用的 Z-library 伺服器。請檢查您的網際網路連線或手動設定基礎 URL。"
+
+#~ msgid "No internet connection detected."
+#~ msgstr "未檢測到網絡連接。"
+
+#~ msgid "No internet connection detected. Please connect to the internet and try again."
+#~ msgstr "未檢測到網絡連接。請連接網絡後重試。"
+
+#~ msgid "No download link available for this book."
+#~ msgstr "此書籍無下載鏈接。"
+
+#~ msgid "No recommended books found, please try again. Sometimes this requires a couple of retries."
+#~ msgstr "未找到推薦書籍，請重試。有時需要多次嘗試。"
+
+#~ msgid "No most popular books found. The list was empty, please try again."
+#~ msgstr "未找到熱門書籍。列表為空，請重試。"
+
+#~ msgid "Search failed"
+#~ msgstr "搜索失敗"
+
+#~ msgid "Search failed due to a temporary issue (HTTP 400). Would you like to retry?"
+#~ msgstr "由於臨時問題搜索失敗(HTTP 400)。是否要重試？"
+
+#~ msgid "Z-library most popular"
+#~ msgstr "Z-圖書館熱門書籍"
+
+#~ msgid "Z-library recommended"
+#~ msgstr "Z-圖書館推薦書籍"
+
+#~ msgid "Failed to retrieve user session after login."
+#~ msgstr "登入後無法獲取用戶會話。"
+
+#~ msgid "Full Author"
+#~ msgstr "完整作者"
+
+#~ msgid "Description (tap to view)"
+#~ msgstr "描述(點擊查看)"
+
+#~ msgid "Set username"
+#~ msgstr "設置用戶名"
+
+#~ msgid "Downloading..."
+#~ msgstr "正在下載..."

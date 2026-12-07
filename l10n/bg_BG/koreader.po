@@ -1,0 +1,1357 @@
+# Bulgarian translation for zlibrary.koplugin
+# Copyright (C) 2026
+# This file is distributed under the same license as the zlibrary.koplugin package.
+# Translators:
+# d0nizam 2026
+msgid ""
+msgstr ""
+"Project-Id-Version: zlibrary.koplugin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 08:43+0000\n"
+"PO-Revision-Date: 2026-05-15 21:20+0300\n"
+"Last-Translator: d0nizam\n"
+"Language-Team: Bulgarian\n"
+"Language: bg_BG\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.9\n"
+
+msgid "Z-library"
+msgstr "Z-library"
+
+msgid "[[A plugin to search and download books from Z-library.]]"
+msgstr "[[Приставка за търсене и изтегляне на книги от Z-library.]]"
+
+msgid "Z-library search"
+msgstr "Търсене в Z-library"
+
+msgid "My books"
+msgstr "Моите книги"
+
+msgid "Z-library server URL not configured."
+msgstr "URL адресът на сървъра на Z-library не е конфигуриран."
+
+msgid "Failed to fetch downloaded books (no response body)."
+msgstr "Неуспешно зареждане на изтеглени книги (няма тяло на отговора)."
+
+msgid "Failed to parse downloaded books response."
+msgstr "Неуспешен разбор на отговора за изтеглени книги."
+
+msgid "API returned an error for downloaded books."
+msgstr "API върна грешка за изтеглени книги."
+
+msgid "Failed to fetch favorite books (no response body)."
+msgstr "Неуспешно зареждане на любими книги (няма тяло на отговора)."
+
+msgid "Failed to parse favorite books response."
+msgstr "Неуспешен разбор на отговора за любими книги."
+
+msgid "API returned an error for favorite books."
+msgstr "API върна грешка за любими книги."
+
+msgid "Failed to fetch booklists (no response body)."
+msgstr "Неуспешно зареждане на списъци с книги (няма тяло на отговора)."
+
+msgid "Failed to parse booklists response."
+msgstr "Неуспешен разбор на отговора за списъци с книги."
+
+msgid "API returned an error for booklists."
+msgstr "API върна грешка за списъци с книги."
+
+msgid "Untitled"
+msgstr "Без заглавие"
+
+msgid "Failed to fetch booklist books (no response body)."
+msgstr "Неуспешно зареждане на книгите от списъка (няма тяло на отговора)."
+
+msgid "Failed to parse booklist books response."
+msgstr "Неуспешен разбор на отговора за книгите от списъка."
+
+msgid "API returned an error for booklist books."
+msgstr "API върна грешка за книгите от списъка."
+
+msgid "Failed to remove the book from downloaded (no response body)."
+msgstr "Неуспешно премахване на книгата от изтеглени (няма тяло на отговора)."
+
+msgid "Failed to parse the remove from downloaded response."
+msgstr "Неуспешен разбор на отговора при премахване от изтеглени."
+
+msgid "API returned an error for remove from downloaded."
+msgstr "API върна грешка при премахване от изтеглени."
+
+msgid "Failed to fetch unfavorite book (no response body)."
+msgstr "Неуспешно зареждане при премахване от любими (няма тяло на отговора)."
+
+msgid "Failed to parse unfavorite book response."
+msgstr "Неуспешен разбор на отговора при премахване от любими."
+
+msgid "API returned an error for unfavorite book."
+msgstr "API върна грешка при премахване от любими."
+
+msgid "Failed to fetch download quota status (no response body)."
+msgstr "Неуспешно зареждане на статус на лимита за изтегляне (няма тяло на отговора)."
+
+msgid "Failed to parse download quota status response."
+msgstr "Неуспешен разбор на отговора за статус на лимита за изтегляне."
+
+msgid "API returned an error for download quota status."
+msgstr "API върна грешка за статус на лимита за изтегляне."
+
+msgid "Failed to fetch favorite-book IDs (no response body)."
+msgstr "Неуспешно зареждане на идентификатори на любими книги (няма тяло на отговора)."
+
+msgid "Failed to parse favorite-book IDs."
+msgstr "Неуспешен разбор на идентификатори на любими книги."
+
+msgid "API returned an error for favorite-book IDs."
+msgstr "API върна грешка за идентификатори на любими книги."
+
+msgid "Failed to fetch favorite book (no response body)."
+msgstr "Неуспешно зареждане на любима книга (няма тяло на отговора)."
+
+msgid "Failed to parse favorite book response."
+msgstr "Неуспешен разбор на отговора за любима книга."
+
+msgid "API returned an error for favorite book."
+msgstr "API върна грешка за любима книга."
+
+msgid "Z-library refused the search. Z-library has changed something on its side; if a fix is out, Check for updates in Settings will find it."
+msgstr "Z-library отказа търсенето. Z-library е променила нещо от своя страна; ако излезе поправка, „Проверка за актуализации“ в Настройки ще я намери."
+
+msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
+msgstr "Z-library отказа търсенето, защото вписването ви вече не работи. Впишете се отново чрез „Задаване на данни за вход“ в Настройки."
+
+msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
+msgstr "Адресът (URL) на сървъра на Z-library не е зададен. Конфигурирайте го в настройките на приставката."
+
+msgid "No response received from server - please try again"
+msgstr "Не е получен отговор от сървъра — опитайте отново"
+
+msgid "Invalid response format from server"
+msgstr "Невалиден формат на отговора от сървъра"
+
+msgid "Search API error"
+msgstr "Грешка в API за търсене"
+
+msgid "Failed to fetch recommended books (no response body)."
+msgstr "Неуспешно зареждане на препоръчани книги (няма тяло на отговора)."
+
+msgid "Failed to parse recommended books response."
+msgstr "Неуспешен разбор на отговора за препоръчани книги."
+
+msgid "API returned an error for recommended books."
+msgstr "API върна грешка за препоръчани книги."
+
+msgid "Failed to fetch most popular books (no response body)."
+msgstr "Неуспешно зареждане на най-популярни книги (няма тяло на отговора)."
+
+msgid "Failed to parse most popular books response."
+msgstr "Неуспешен разбор на отговора за най-популярни книги."
+
+msgid "API returned an error for most popular books."
+msgstr "API върна грешка за най-популярни книги."
+
+msgid "Z-library server URL not configured or book identifiers missing."
+msgstr "URL адресът на сървъра не е конфигуриран или липсват идентификатори на книгата."
+
+msgid "Failed to fetch book details (no response body)."
+msgstr "Неуспешно зареждане на детайли за книгата (няма тяло на отговора)."
+
+msgid "Failed to parse book details response."
+msgstr "Неуспешен разбор на отговора за детайли на книгата."
+
+msgid "API returned an error for book details."
+msgstr "API върна грешка за детайли на книгата."
+
+msgid "Failed to process book details."
+msgstr "Неуспешна обработка на детайли за книгата."
+
+msgid "Failed to fetch similar books (no response body)."
+msgstr "Неуспешно зареждане на подобни книги (няма тяло на отговора)."
+
+msgid "Failed to parse similar books response."
+msgstr "Неуспешен разбор на отговора за подобни книги."
+
+msgid "API returned an error for similar books."
+msgstr "API върна грешка за подобни книги."
+
+msgid "Book ID is required."
+msgstr "Изисква се ID на книгата."
+
+msgid "Failed to fetch book comments (no response body)."
+msgstr "Неуспешно извличане на коментари за книгата (няма отговор)."
+
+msgid "Failed to parse book comments response."
+msgstr "Не успя да се анализира отговорът с коментари за книгата."
+
+msgid "API returned an error for book comments."
+msgstr "API върна грешка за коментарите на книгата."
+
+msgid "Could not find the server address"
+msgstr "Не може да се намери адресът на сървъра"
+
+msgid "This Z-library server is refusing automated access"
+msgstr "Този сървър на Z-library блокира автоматизирания достъп"
+
+msgid "Credentials rejected or invalid response"
+msgstr "Отхвърлени идентификационни данни или невалиден отговор"
+
+msgid "Download limit reached or file is an HTML page"
+msgstr "Достигнат лимит за изтегляне или файлът е HTML страница"
+
+msgid "Failed to open target file"
+msgstr "Неуспешно отваряне на целевия файл"
+
+msgid "Unknown error"
+msgstr "Непозната грешка"
+
+msgid "HTTP Error"
+msgstr "HTTP грешка"
+
+msgid "Download failed: the server sent an empty file"
+msgstr "Изтеглянето неуспешно: сървърът изпрати празен файл"
+
+msgid "Failed to save downloaded file"
+msgstr "Неуспешно запазване на изтегления файл"
+
+msgid "Download HTTP Error"
+msgstr "HTTP грешка при изтегляне"
+
+msgid "Failed to fetch download link (no response body)."
+msgstr "Неуспешно зареждане на линк за изтегляне (няма тяло на отговора)."
+
+msgid "Failed to parse download link response."
+msgstr "Неуспешен разбор на отговора за линк за изтегляне."
+
+msgid "API returned an error for download link."
+msgstr "API върна грешка за линк за изтегляне."
+
+msgid "Download limit reached. Please try again later or check your account."
+msgstr "Достигнат лимит за изтегляне. Опитайте по-късно или проверете акаунта си."
+
+msgid "No download link provided in API response."
+msgstr "В отговора на API не е предоставен линк за изтегляне."
+
+msgid "Login failed"
+msgstr "Неуспешно влизане"
+
+msgid "Login failed: Empty response from server"
+msgstr "Неуспешно влизане: Празен отговор от сървъра"
+
+msgid "Login failed: Invalid response format"
+msgstr "Неуспешно влизане: Невалиден формат на отговора"
+
+msgid "Request timed out - please check your connection and try again"
+msgstr "Заявката изтече — проверете връзката си и опитайте отново"
+
+msgid "Network request failed"
+msgstr "Мрежовата заявка неуспешна"
+
+msgid "The Z-library address may be wrong or no longer exist."
+msgstr "Адресът на Z-library може да е грешен или вече да не съществува."
+
+msgid "Network connection error - please check your internet connection and try again"
+msgstr "Грешка в мрежовата връзка — проверете интернет връзката си и опитайте отново"
+
+msgid "Too many redirects"
+msgstr "Твърде много пренасочвания"
+
+msgid "Try a different Z-library server."
+msgstr "Опитайте друг сървър на Z-library."
+
+msgid "Unknown Status"
+msgstr "Непознат статус"
+
+msgid "Request cancelled."
+msgstr "Заявката е отменена."
+
+msgid "pages"
+msgstr "страници"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Download"
+msgstr "Изтегляне"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Download book"
+msgstr "Изтегляне на книга"
+
+msgid "More Similar Books"
+msgstr "Още подобни книги"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Comments"
+msgstr "Коментари"
+
+msgid "Refresh"
+msgstr "Обновяване"
+
+msgid "Remove From Favorites"
+msgstr "Премахване от любими"
+
+msgid "Add To Favorites"
+msgstr "Добавяне към любими"
+
+msgid "No Comments"
+msgstr "Няма коментари"
+
+msgid "No description available"
+msgstr "Няма налично описание"
+
+msgid "Selection copied to clipboard."
+msgstr "Селекцията е копирана в клипборда."
+
+msgid "Cover"
+msgstr "Корица"
+
+msgid "Most popular"
+msgstr "Най-популярни"
+
+msgid "Best match"
+msgstr "Най-добро съвпадение"
+
+msgid "Recently added"
+msgstr "Наскоро добавени"
+
+msgid "Title"
+msgstr "Заглавие"
+
+msgid "Year"
+msgstr "Година"
+
+msgid "File size"
+msgstr "Размер на файла"
+
+msgid "Default"
+msgstr "По подразбиране"
+
+#, lua-format
+msgid "%ds"
+msgstr "%d сек"
+
+msgid "infinite"
+msgstr "безкрайно"
+
+#, lua-format
+msgid "Block: %ds, Total: %s"
+msgstr "Блок: %d сек, Общо: %s"
+
+msgid "Operation failed, please retry."
+msgstr "Операцията е неуспешна, моля опитайте отново."
+
+msgid "Fetching domains..."
+msgstr "Извличане на домейни…"
+
+msgid "Successfully set base URL to: "
+msgstr "Основният URL е зададен успешно: "
+
+msgid "Failed to find a working base URL."
+msgstr "Неуспешно намиране на работещ основен URL."
+
+msgid "Queued"
+msgstr "В опашката"
+
+msgid "Checking"
+msgstr "Проверка"
+
+msgid "Set base URL"
+msgstr "Задаване на основен URL"
+
+msgid "Invalid Base URL."
+msgstr "Невалиден основен URL."
+
+msgid "Failed"
+msgstr "Неуспешно"
+
+msgid "Searching for working Z-library server..."
+msgstr "Търсене на работещ сървър на Z-library..."
+
+msgid "Current Base URL:"
+msgstr "Текущ основен URL:"
+
+msgid "Mirror site redirected to: "
+msgstr "Огледалният сайт пренасочи към: "
+
+msgid "Auto-discover base URL"
+msgstr "Автоматично намиране на основен URL"
+
+msgid "Network unavailable."
+msgstr "Мрежата не е налична."
+
+msgid "Discovery is already running..."
+msgstr "Търсенето вече е в ход…"
+
+msgid "Refresh Dynamic Domains"
+msgstr "Обновяване на динамичните домейни"
+
+msgid "Fetching book details..."
+msgstr "Зареждане на детайли за книгата..."
+
+msgid "Could not retrieve book details."
+msgstr "Не може да се получат детайли за книгата."
+
+msgid "This book's file type is unknown, so it cannot be downloaded."
+msgstr "Форматът на тази книга е неизвестен, затова не може да бъде изтеглена."
+
+msgid "Book details"
+msgstr "Детайли за книгата"
+
+msgid "Book identifiers missing. Cannot download."
+msgstr "Липсват идентификатори на книгата. Изтеглянето е невъзможно."
+
+#, lua-format
+msgid "Cannot create downloads directory: %s"
+msgstr "Не може да се създаде папка за изтегляне: %s"
+
+#, lua-format
+msgid "Couldn't create the folder for \"%s\". The book is in the download folder."
+msgstr "Папката за „%s“ не можа да бъде създадена. Книгата е в папката за изтегляне."
+
+#, lua-format
+msgid "Moved to \"%s\"."
+msgstr "Преместено в „%s“."
+
+#, lua-format
+msgid "Couldn't move the book into \"%s\". It's in the download folder."
+msgstr "Книгата не можа да бъде преместена в „%s“. Тя е в папката за изтегляне."
+
+msgid "Could not open reader UI."
+msgstr "Не може да се отвори интерфейсът на четеца."
+
+msgid "Download failed: Unknown error"
+msgstr "Изтеглянето неуспешно: Непозната грешка"
+
+msgid "Book download"
+msgstr "Изтегляне на книга"
+
+msgid "Retrying download… (tap to cancel)"
+msgstr "Повторен опит за изтегляне… (докоснете за отказ)"
+
+msgid "Download cancelled."
+msgstr "Изтеглянето е отменено."
+
+msgid "Unknown Author"
+msgstr "Непознат автор"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Search"
+msgstr "Търсене"
+
+msgid "A download is running. Restart KOReader once it has finished."
+msgstr "Тече изтегляне. Рестартирайте KOReader, след като приключи."
+
+msgid "Update failed: Could not determine where to install the plugin."
+msgstr "Актуализацията неуспешна: Не може да се определи къде да се инсталира приставката."
+
+msgid "Update installation failed."
+msgstr "Инсталирането на актуализацията неуспешно."
+
+msgid "Installing update..."
+msgstr "Инсталиране на актуализацията..."
+
+msgid "Update check failed: Could not determine plugin location."
+msgstr "Проверката за актуализации неуспешна: Не може да се определи местоположението на приставката."
+
+#, lua-format
+msgid "Unsupported plugin path for OTA update: %s. Only 'plugins/zlibrary.koplugin' is supported."
+msgstr "Неподдържан път на приставката за OTA актуализация: %s. Поддържа се само 'plugins/zlibrary.koplugin'."
+
+msgid "Checking for updates..."
+msgstr "Проверка за актуализации..."
+
+msgid "Failed to check for updates. Please check your internet connection."
+msgstr "Неуспешна проверка за актуализации. Проверете интернет връзката си."
+
+msgid "Could not find update information (invalid data format)."
+msgstr "Не може да се намери информация за актуализацията (невалиден формат на данните)."
+
+msgid "Could not find update version information."
+msgstr "Не може да се намери информация за версията на актуализацията."
+
+msgid "Could not understand the update version format."
+msgstr "Не може да се разпознае форматът на версията на актуализацията."
+
+msgid "Could not find update files."
+msgstr "Не може да се намерят файловете за актуализация."
+
+msgid "Could not find a download link for the update."
+msgstr "Не може да се намери линк за изтегляне на актуализацията."
+
+#, lua-format
+msgid "You are already on the latest version (%s) or newer."
+msgstr "Вече имате най-новата версия (%s) или по-нова."
+
+#, lua-format
+msgid "Could not determine your current version, but the latest is %s. If you recently updated, you might be up-to-date."
+msgstr "Не може да се определи текущата ви версия, но най-новата е %s. Ако наскоро сте актуализирали, може би сте актуални."
+
+#, lua-format
+msgid "New version available: %s (you have %s). Download and install?"
+msgstr "Налична е нова версия: %s (вие имате %s). Изтегляне и инсталиране?"
+
+msgid "an older version"
+msgstr "по-стара версия"
+
+msgid "You can keep reading and downloading: the new version starts the next time KOReader restarts."
+msgstr "Можете да продължите да четете и изтегляте: новата версия стартира при следващото рестартиране на KOReader."
+
+msgid "Update available"
+msgstr "Налична актуализация"
+
+msgid "Update"
+msgstr "Актуализация"
+
+msgid "Cancel"
+msgstr "Отказ"
+
+msgid "Downloading update..."
+msgstr "Изтегляне на актуализацията..."
+
+msgid "Download failed. Please try again later."
+msgstr "Изтеглянето неуспешно. Опитайте отново по-късно."
+
+msgid "Finding similar books..."
+msgstr "Търсене на подобни книги..."
+
+msgid "No similar books found"
+msgstr "Не са намерени подобни книги"
+
+msgid "Similar books"
+msgstr "Подобни книги"
+
+msgid "Removing book from downloaded…"
+msgstr "Премахване на книгата от изтеглени…"
+
+msgid "Failed to remove book from downloaded"
+msgstr "Неуспешно премахване на книгата от изтеглени"
+
+msgid "Remove from downloaded"
+msgstr "Премахване от изтеглени"
+
+msgid "Book removed from downloaded, please refresh"
+msgstr "Книгата е премахната от изтеглени, моля опреснете"
+
+msgid "API returned an error, please try again"
+msgstr "API върна грешка, моля опитайте отново"
+
+msgid "Removing book from favorites…"
+msgstr "Премахване на книгата от любими…"
+
+msgid "Failed to remove book from favorites"
+msgstr "Неуспешно премахване на книгата от любими"
+
+msgid "Unfavorite book"
+msgstr "Премахване от любими"
+
+msgid "Book removed from favorites, please refresh"
+msgstr "Книгата е премахната от любими, моля опреснете"
+
+msgid "Adding book to favorites…"
+msgstr "Добавяне на книгата към любими…"
+
+msgid "Failed to add book to favorites"
+msgstr "Неуспешно добавяне на книгата към любими"
+
+msgid "Favorite book"
+msgstr "Любима книга"
+
+msgid "Book added to favorites, please refresh"
+msgstr "Книгата е добавена към любими, моля опреснете"
+
+msgid "Failed to fetch book details"
+msgstr "Неуспешно зареждане на детайли за книгата"
+
+msgid "Loading comments..."
+msgstr "Коментарите се зареждат..."
+
+msgid "Failed to load comments"
+msgstr "Неуспешно зареждане на коментарите"
+
+msgid "No comments to display"
+msgstr "Няма коментари за показване"
+
+msgid "Fetching most popular books..."
+msgstr "Зареждане на най-популярни книги..."
+
+msgid "Failed to fetch most popular books"
+msgstr "Неуспешно зареждане на най-популярни книги"
+
+msgid "Most popular books"
+msgstr "Най-популярни книги"
+
+msgid "Recommended"
+msgstr "Препоръчани"
+
+msgid "Fetching recommended books..."
+msgstr "Зареждане на препоръчани книги..."
+
+msgid "Failed to fetch recommended books"
+msgstr "Неуспешно зареждане на препоръчани книги"
+
+msgid "Recommended books"
+msgstr "Препоръчани книги"
+
+msgid "Z-library My Books"
+msgstr "Моите книги в Z-library"
+
+msgid "Favorites"
+msgstr "Любими"
+
+msgid "Getting your favorites..."
+msgstr "Зареждане на любимите книги..."
+
+msgid "Failed to fetch favorite books"
+msgstr "Неуспешно зареждане на любимите книги"
+
+msgid "Favorite books"
+msgstr "Любими книги"
+
+msgid "Downloaded"
+msgstr "Изтеглени"
+
+msgid "Getting your downloaded..."
+msgstr "Зареждане на изтеглените книги..."
+
+msgid "Failed to fetch downloaded books"
+msgstr "Неуспешно зареждане на изтеглените книги"
+
+msgid "Downloaded books"
+msgstr "Изтеглени книги"
+
+msgid "Booklists"
+msgstr "Списъци с книги"
+
+msgid "Getting your booklists..."
+msgstr "Зареждане на списъците с книги..."
+
+msgid "Failed to fetch booklists"
+msgstr "Неуспешно зареждане на списъци с книги"
+
+msgid "You have no booklists yet"
+msgstr "Все още нямате списъци с книги"
+
+msgid "Getting booklist books..."
+msgstr "Зареждане на книгите от списъка..."
+
+msgid "Failed to fetch booklist books"
+msgstr "Неуспешно зареждане на книгите от списъка"
+
+msgid "Booklist books"
+msgstr "Книги от списъка"
+
+msgid "This booklist is empty"
+msgstr "Този списък с книги е празен"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Set credentials"
+msgstr "Задаване на данни за вход"
+
+msgid "Login successful!"
+msgstr "Успешно влизане!"
+
+msgid "Downloads"
+msgstr "Изтегляния"
+
+msgid "Download folder"
+msgstr "Папка за изтегляне"
+
+msgid "Ask to open after download"
+msgstr "Питане за отваряне след изтегляне"
+
+msgid "Download categories"
+msgstr "Категории за изтегляне"
+
+msgid "Author folders"
+msgstr "Папки по автори"
+
+msgid "Saves each downloaded book in a folder named after its author, inside the download folder or the chosen category."
+msgstr "Запазва всяка изтеглена книга в папка с името на автора ѝ, в папката за изтегляне или в избраната категория."
+
+msgid "View settings"
+msgstr "Настройки на изгледа"
+
+msgid "Search covers"
+msgstr "Корици при търсене"
+
+msgid "Search items per page"
+msgstr "Търсене: резултати/стр."
+
+msgid "Browse covers"
+msgstr "Корици при разглеждане"
+
+msgid "Browse items per page"
+msgstr "Разглеждане: резултати/стр."
+
+msgid "Search options"
+msgstr "Настройки за търсене"
+
+msgid "Select search languages"
+msgstr "Избор на езици за търсене"
+
+msgid "Select search formats"
+msgstr "Избор на формати за търсене"
+
+msgid "Select search order"
+msgstr "Избор на ред на търсене"
+
+msgid "Timeout settings"
+msgstr "Настройки за изчакване"
+
+msgid "Check for updates"
+msgstr "Проверка за актуализации"
+
+msgid "Error: Plugin path not found. Cannot check for updates."
+msgstr "Грешка: Пътят до приставката не е намерен. Не може да се провери за актуализации."
+
+msgid "Notify about updates"
+msgstr "Известия за актуализации"
+
+msgid "After search results or a list appear, checks at most once a day whether a new version of the plugin is out, and offers it once."
+msgstr "След показване на резултати от търсене или списък проверява най-много веднъж дневно дали е излязла нова версия на приставката и я предлага веднъж."
+
+msgid "Advanced"
+msgstr "Разширени"
+
+msgid "Clear credentials"
+msgstr "Изчистване на данните за вход"
+
+#, lua-format
+msgid "Credentials cleared, but %s still sets them. Edit that file to stop it."
+msgstr "Данните за вход са изчистени, но %s все още ги задава. Редактирайте този файл, за да спрете това."
+
+msgid "Credentials cleared."
+msgstr "Данните за вход са изчистени."
+
+msgid "Clear user session"
+msgstr "Изчистване на потребителската сесия"
+
+#, lua-format
+msgid "Session cleared, but %s still sets one. Edit that file to stop it."
+msgstr "Сесията е изчистена, но %s все още я задава. Редактирайте този файл, за да спрете това."
+
+msgid "Session cleared. You will need to login again."
+msgstr "Сесията е изчистена. Ще трябва да влезете отново."
+
+msgid "Clear runtime cache"
+msgstr "Изчистване на кеша"
+
+msgid "Runtime cache cleared."
+msgstr "Кешът е изчистен."
+
+msgid "Clear cover cache"
+msgstr "Изчистване на кеша с корици"
+
+#, lua-format
+msgid "Cleared %s of cached covers."
+msgstr "Изчистени са %s кеширани корици."
+
+msgid "No cached covers to remove."
+msgstr "Няма кеширани корици за изчистване."
+
+msgid "Detailed logging"
+msgstr "Подробен дневник"
+
+msgid "Writes everything the plugin does to crash.log, including what you search for. Without it only warnings and errors are logged."
+msgstr "Записва в crash.log всичко, което прави приставката, включително какво търсите. Без това се записват само предупреждения и грешки."
+
+msgid "About"
+msgstr "Относно"
+
+msgid "Operation"
+msgstr "Операция"
+
+msgid "No books match the selected search languages and formats"
+msgstr "Няма книги, отговарящи на избраните езици и формати за търсене"
+
+msgid "No books found, please try again"
+msgstr "Не са намерени книги, моля опитайте отново"
+
+#, lua-format
+msgid "Searching for \"%s\"..."
+msgstr "Търсене на \"%s\"..."
+
+#, lua-format
+msgid "No results found for \"%s\"."
+msgstr "Няма намерени резултати за \"%s\"."
+
+#, lua-format
+msgid "Loading more results (Page %s)..."
+msgstr "Зареждане на още резултати (Страница %s)..."
+
+msgid "Failed to load more results"
+msgstr "Неуспешно зареждане на още резултати"
+
+msgid "No more results found."
+msgstr "Няма повече резултати."
+
+msgid "Logging in..."
+msgstr "Влизане..."
+
+msgid "Credentials saved, but they could not be checked right now."
+msgstr "Данните за вход са запазени, но в момента не могат да бъдат проверени."
+
+msgid "Please set both username and password first."
+msgstr "Моля, задайте първо потребителско име и парола."
+
+msgid "Sign-in"
+msgstr "Влизане"
+
+#, lua-format
+msgid "Remove \"%s\" from your downloaded books?"
+msgstr "Премахване на „%s“ от изтеглените ви книги?"
+
+msgid "Unknown Title"
+msgstr "Непознато заглавие"
+
+msgid "Remove"
+msgstr "Премахване"
+
+#, lua-format
+msgid "Download \"%s\"?"
+msgstr "Изтегляне на „%s“?"
+
+#, lua-format
+msgid "\"%s\" downloaded."
+msgstr "„%s“ е изтеглен."
+
+msgid "Book downloaded successfully. Open it now?"
+msgstr "Книгата е изтеглена успешно. Искате ли да я отворите сега?"
+
+msgid "Turn off Wi-Fi after closing this dialog"
+msgstr "Изключване на Wi-Fi след затваряне на диалога"
+
+#, lua-format
+msgid "Move to: %s"
+msgstr "Преместване в: %s"
+
+msgid "Open book"
+msgstr "Отваряне на книга"
+
+msgid "Close"
+msgstr "Затваряне"
+
+msgid "No similar books found, please try again. Sometimes this requires a couple of retries."
+msgstr "Не са намерени подобни книги, опитайте отново. Понякога са нужни няколко опита."
+
+msgid "Z-library Similar Books"
+msgstr "Подобни книги от Z-library"
+
+msgid "Book Details"
+msgstr "Детайли за книгата"
+
+msgid "Please enter a name."
+msgstr "Моля, въведете име."
+
+msgid "A category with that name already exists."
+msgstr "Вече съществува категория с това име."
+
+msgid "That category no longer exists."
+msgstr "Тази категория вече не съществува."
+
+msgid "Save"
+msgstr "Запазване"
+
+msgid "Rename"
+msgstr "Преименуване"
+
+msgid "Rename sub-category"
+msgstr "Преименуване на подкатегория"
+
+#, lua-format
+msgid "Remove the sub-category \"%s\"? Books already filed there stay where they are."
+msgstr "Да се премахне ли подкатегорията „%s“? Вече подредените там книги остават на мястото си."
+
+msgid "Add sub-category…"
+msgstr "Добавяне на подкатегория…"
+
+msgid "New sub-category"
+msgstr "Нова подкатегория"
+
+msgid "Rename category…"
+msgstr "Преименуване на категория…"
+
+msgid "Rename category"
+msgstr "Преименуване на категория"
+
+msgid "Remove category"
+msgstr "Премахване на категория"
+
+#, lua-format
+msgid "Remove the category \"%s\" and its sub-categories? Books already filed there stay where they are."
+msgstr "Да се премахне ли категорията „%s“ и нейните подкатегории? Вече подредените там книги остават на мястото си."
+
+msgid "Add category…"
+msgstr "Добавяне на категория…"
+
+msgid "New category"
+msgstr "Нова категория"
+
+msgid "Please enter a category name."
+msgstr "Моля, въведете име на категория."
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Category name"
+msgstr "Име на категория"
+
+msgid "Sub-category (optional)"
+msgstr "Подкатегория (по избор)"
+
+msgid "Sub-category name"
+msgstr "Име на подкатегория"
+
+msgid "Create"
+msgstr "Създаване"
+
+msgid "Keep in download folder"
+msgstr "Запазване в папката за изтегляне"
+
+msgid "New category…"
+msgstr "Нова категория…"
+
+msgid "Move to"
+msgstr "Преместване в"
+
+#, lua-format
+msgid "%s (tap to cancel)"
+msgstr "%s (докоснете за отказ)"
+
+msgid "Downloading… (tap to cancel)"
+msgstr "Изтегляне… (докоснете за отказ)"
+
+msgid "Z-library plugin"
+msgstr "Приставка Z-library"
+
+msgid "(version unknown)"
+msgstr "(неизвестна версия)"
+
+msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
+msgstr "Поддържам тази приставка в свободното си време. Z-library се променя без предупреждение: тази година входът вече беше подменян два пъти. Поддържането на търсенето, входа и изтеглянията работещи е постоянна работа."
+
+msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
+msgstr "Ако харесвате приставката и искате да продължи да работи, цената на едно кафе помага:"
+
+msgid "Show QR code"
+msgstr "Показване на QR код"
+
+#, lua-format
+msgid "Version %s is installed and starts the next time KOReader restarts."
+msgstr "Версия %s е инсталирана и стартира при следващото рестартиране на KOReader."
+
+#, lua-format
+msgid "Until then, you keep using %s."
+msgstr "Дотогава продължавате да използвате %s."
+
+msgid "Restart now"
+msgstr "Рестартиране сега"
+
+msgid "Update installed"
+msgstr "Обновлението е инсталирано"
+
+msgid "Restart to update"
+msgstr "Рестартирайте за обновяване"
+
+msgid "Request timed out"
+msgstr "Заявката изтече"
+
+msgid "Network connection error"
+msgstr "Грешка в мрежовата връзка"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a timeout%s. Would you like to retry?"
+msgstr "Заявката „%s“ е неуспешна поради изтичане на времето%s. Искате ли да опитате отново?"
+
+#, lua-format
+msgid "Could not complete \"%s\" because the server address could not be found. Would you like to retry?"
+msgstr "Заявката „%s“ е неуспешна, защото адресът на сървъра не беше намерен. Искате ли да опитате отново?"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a network error. Would you like to retry?"
+msgstr "Заявката „%s“ е неуспешна поради мрежова грешка. Искате ли да опитате отново?"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a temporary issue. Would you like to retry?"
+msgstr "Заявката „%s“ е неуспешна поради временен проблем. Искате ли да опитате отново?"
+
+msgid "Retry"
+msgstr "Повторен опит"
+
+#, lua-format
+msgid "%d items selected for %s."
+msgstr "Избрани са %d елемента за %s."
+
+#, lua-format
+msgid "Filter cleared for %s."
+msgstr "Филтърът за %s е изчистен."
+
+msgid "Filter"
+msgstr "Филтър"
+
+msgid "Show all"
+msgstr "Показване на всички"
+
+msgid "Recent searches"
+msgstr "Последни търсения"
+
+msgid "Hold a search to remove it"
+msgstr "Задръжте търсене, за да го премахнете"
+
+msgid "Clear search history"
+msgstr "Изчистване на историята на търсенето"
+
+msgid "Clear your search history?"
+msgstr "Да се изчисти ли историята на търсенето?"
+
+msgid "Clear"
+msgstr "Изчистване"
+
+msgid "Set languages"
+msgstr "Задаване на езици"
+
+#, lua-format
+msgid "Language: %s"
+msgstr "Език: %s"
+
+#, lua-format
+msgid "Languages (%d)"
+msgstr "Езици (%d)"
+
+msgid "Set formats"
+msgstr "Задаване на формати"
+
+#, lua-format
+msgid "Format: %s"
+msgstr "Формат: %s"
+
+#, lua-format
+msgid "Formats (%d)"
+msgstr "Формати (%d)"
+
+msgid "Please enter a search term."
+msgstr "Моля, въведете дума за търсене."
+
+msgid "Content: Articles"
+msgstr "Съдържание: статии"
+
+msgid "Content: Books"
+msgstr "Съдържание: книги"
+
+msgid "Search Z-library"
+msgstr "Търсене в Z-library"
+
+msgid "Sort by"
+msgstr "Сортиране по"
+
+msgid "Formats: books only"
+msgstr "Формати: само за книги"
+
+msgid "Search Results"
+msgstr "Резултати от търсенето"
+
+msgid "Articles"
+msgstr "Статии"
+
+#, lua-format
+msgid "Retrying search for \"%s\"..."
+msgstr "Повторен опит за търсене на \"%s\"..."
+
+msgid "Book search"
+msgstr "Търсене на книги"
+
+msgid "Select Z-library Download Directory"
+msgstr "Изберете папка за изтегляне от Z-library"
+
+#, lua-format
+msgid "Download directory set to: %s"
+msgstr "Папката за изтегляне е зададена на: %s"
+
+msgid "No directory selected."
+msgstr "Не е избрана папка."
+
+msgid "Set"
+msgstr "Задаване"
+
+msgid "Setting saved successfully!"
+msgstr "Настройката е запазена успешно!"
+
+msgid "Setting cleared."
+msgstr "Настройката е изчистена."
+
+msgid "Clear your stored username and password?"
+msgstr "Да се изчистят ли запазените потребителско име и парола?"
+
+#, lua-format
+msgid "Block timeout: %s"
+msgstr "Таймаут на блок: %s"
+
+#, lua-format
+msgid "Total timeout: %s"
+msgstr "Общ таймаут: %s"
+
+#, lua-format
+msgid "Set %s block timeout (seconds)"
+msgstr "Задаване на таймаут на блок за %s (секунди)"
+
+msgid "Please enter a valid number (minimum 1 second)"
+msgstr "Моля, въведете валидно число (минимум 1 секунда)"
+
+#, lua-format
+msgid "Set %s total timeout (seconds, -1 for infinite)"
+msgstr "Задаване на общ таймаут за %s (секунди, -1 за безкраен)"
+
+msgid "Please enter a valid number (minimum 1 second or -1 for infinite)"
+msgstr "Моля, въведете валидно число (минимум 1 секунда или -1 за безкраен)"
+
+msgid "Reset to defaults"
+msgstr "Възстановяване на стойностите по подразбиране"
+
+#, lua-format
+msgid "Reset %s timeouts to default values?"
+msgstr "Възстановяване на таймаутите за %s до стойностите по подразбиране?"
+
+msgid "Timeout settings reset to defaults"
+msgstr "Настройките за таймаут са възстановени до стойностите по подразбиране"
+
+msgid "Reset"
+msgstr "Възстановяване"
+
+#, lua-format
+msgid "%s Timeout Settings"
+msgstr "Настройки за таймаут на %s"
+
+msgid "Login timeouts"
+msgstr "Таймаути при влизане"
+
+msgid "Search timeouts"
+msgstr "Таймаути при търсене"
+
+msgid "Book details timeouts"
+msgstr "Таймаути за детайли на книгата"
+
+msgid "Recommended books timeouts"
+msgstr "Таймаути за препоръчани книги"
+
+msgid "Popular books timeouts"
+msgstr "Таймаути за популярни книги"
+
+msgid "Popular books"
+msgstr "Популярни книги"
+
+msgid "Download timeouts"
+msgstr "Таймаути при изтегляне"
+
+msgid "Cover download timeouts"
+msgstr "Таймаути при изтегляне на корици"
+
+msgid "Cover download"
+msgstr "Изтегляне на корица"
+
+msgid "Reset all timeouts to defaults"
+msgstr "Възстановяване на всички таймаути до стойностите по подразбиране"
+
+msgid "Reset all timeout settings to default values?"
+msgstr "Възстановяване на всички настройки за таймаут до стойностите по подразбиране?"
+
+msgid "All timeout settings reset to defaults"
+msgstr "Всички настройки за таймаут са възстановени до стойностите по подразбиране"
+
+msgid "Reset All"
+msgstr "Възстановяване на всички"
+
+msgid "Timeout Settings"
+msgstr "Настройки за таймаут"
+
+msgid "Email Address"
+msgstr "Имейл адрес"
+
+msgid "Password"
+msgstr "Парола"
+
+msgid "Enter password"
+msgstr "Въведете парола"
+
+msgid "Set and verify"
+msgstr "Задаване и проверка"
+
+msgid "Please fill in all fields"
+msgstr "Попълнете всички полета"
+
+#~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
+#~ msgstr "В момента Z-library отказва търсенията. Проблемът е от страна на Z-library, не на приставката: вашите списъци, „Най-популярни“ и изтеглянията продължават да работят."
+
+#~ msgid "Update installed successfully. Please restart KOReader for changes to take effect."
+#~ msgstr "Актуализацията е инсталирана успешно. Рестартирайте KOReader за да влязат в сила промените."
+
+#~ msgid "Set download directory"
+#~ msgstr "Задаване на папка за изтегляне"
+
+#~ msgid "Identify as a web browser"
+#~ msgstr "Представяне като уеб браузър"
+
+#~ msgid "Sends a browser's User-Agent instead of the plugin's own. Only worth trying if a server refuses the plugin itself."
+#~ msgstr "Изпраща User-Agent на браузър вместо собствения на приставката. Струва си да се опита само ако сървърът отказва самата приставка."
+
+#~ msgid "Rating"
+#~ msgstr "Оценка"
+
+#~ msgid "Login failed: Invalid session data"
+#~ msgstr "Неуспешно влизане: Невалидни данни за сесията"
+
+#~ msgid "Verify credentials"
+#~ msgstr "Проверка на данните"
+
+#~ msgid "Developer options"
+#~ msgstr "Опции за разработчици"
+
+#~ msgid "Feature not implemented"
+#~ msgstr "Функцията не е реализирана"
+
+#~ msgid "Download this book?"
+#~ msgstr "Изтегляне на тази книга?"
+
+#, lua-format
+#~ msgid "\"%s\" downloaded successfully. Open it now?"
+#~ msgstr "„%s“ беше изтеглен успешно. Искате ли да го отворите сега?"
+
+#, lua-format
+#~ msgid "Block timeout: %s seconds"
+#~ msgstr "Таймаут на блок: %s секунди"
+
+#~ msgid "seconds"
+#~ msgstr "секунди"
+
+#, lua-format
+#~ msgid "%s failed due to a timeout%s. Would you like to retry?"
+#~ msgstr "%s неуспешно поради изтекло време%s. Желаете ли да опитате отново?"
+
+#, lua-format
+#~ msgid "%s failed because the server address could not be found. Would you like to retry?"
+#~ msgstr "%s неуспешно, защото адресът на сървъра не беше намерен. Желаете ли да опитате отново?"
+
+#, lua-format
+#~ msgid "%s failed due to a network error. Would you like to retry?"
+#~ msgstr "%s неуспешно поради мрежова грешка. Желаете ли да опитате отново?"
+
+#, lua-format
+#~ msgid "%s failed due to a temporary issue. Would you like to retry?"
+#~ msgstr "%s неуспешно поради временен проблем. Желаете ли да опитате отново?"
+
+#~ msgid "Login"
+#~ msgstr "Влизане"
+
+#~ msgid "Retrying search for \""
+#~ msgstr "Повторен опит за търсене на \""
+
+#~ msgid "Searching for \""
+#~ msgstr "Търсене на \""
+
+#~ msgid "No results found for \""
+#~ msgstr "Няма намерени резултати за \""
+
+#~ msgid "Test mode"
+#~ msgstr "Тестов режим"
+
+#~ msgid "Test mode disabled. Normal download behavior restored."
+#~ msgstr "Тестовият режим е изключен. Нормалното изтегляне е възстановено."
+
+#~ msgid "Test mode enabled. Downloads will always succeed."
+#~ msgstr "Тестовият режим е включен. Изтеглянията винаги ще успяват."
+
+#~ msgid "unfavorite book"
+#~ msgstr "премахване от любими"
+
+#~ msgid "Retrying download..."
+#~ msgstr "Повторен опит за изтегляне..."
+
+#~ msgid "Downloading…"
+#~ msgstr "Изтегляне…"
+
+#~ msgid "Syncing your download limit..."
+#~ msgstr "Синхронизиране на лимита за изтегляне..."
+
+#~ msgid "failed to load download quota status"
+#~ msgstr "неуспешно зареждане на статуса на квотата за изтегляне"
+
+#~ msgid "Sync download quota"
+#~ msgstr "Синхронизиране на лимита за изтегляне"
+
+#~ msgid "Syncing favorites summary…"
+#~ msgstr "Синхронизиране на резюме на любими…"
+
+#~ msgid "failed to load favorite book id list"
+#~ msgstr "неуспешно зареждане на списъка с любими книги"
+
+#~ msgid "Sync favorites summary"
+#~ msgstr "Синхронизиране на резюме на любими"
+
+#~ msgid "Book ID is required"
+#~ msgstr "Изисква се ID на книгата"
+
+#~ msgid "Full Title"
+#~ msgstr "Пълно заглавие"
+
+#~ msgid "(tap to view)"
+#~ msgstr "(докоснете за преглед)"
+
+#~ msgid "Language"
+#~ msgstr "Език"
+
+#, lua-format
+#~ msgid "Format: %s (tap to download)"
+#~ msgstr "Формат: %s (докоснете за изтегляне)"
+
+#, lua-format
+#~ msgid "Format: %s (Download not available)"
+#~ msgstr "Формат: %s (изтеглянето не е налично)"
+
+#~ msgid "Download Book (Unknown Format)"
+#~ msgstr "Изтегляне на книгата (непознат формат)"
+
+#~ msgid "Size"
+#~ msgstr "Размер"
+
+#~ msgid "Pages"
+#~ msgstr "Страници"
+
+#~ msgid "Publisher"
+#~ msgstr "Издателство"
+
+#~ msgid "Series"
+#~ msgstr "Поредица"
+
+#~ msgid "Set email"
+#~ msgstr "Задаване на имейл"
+
+#~ msgid "Set password"
+#~ msgstr "Задаване на парола"
+
+#~ msgid "Show covers"
+#~ msgstr "Показване на корици"
+
+#~ msgid "Z-library Recommended Books"
+#~ msgstr "Препоръчани книги от Z-library"
+
+#~ msgid "Z-library Most Popular Books"
+#~ msgstr "Най-популярни книги от Z-library"
+
+#~ msgid "Fetch most recommended book from Z-library?"
+#~ msgstr "Зареждане на препоръчани книги от Z-library?"
+
+#~ msgid "OK"
+#~ msgstr "ОК"
+
+#~ msgid "Fetch most popular books from Z-library?"
+#~ msgstr "Зареждане на най-популярни книги от Z-library?"

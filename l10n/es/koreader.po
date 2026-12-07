@@ -1,0 +1,1363 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: v1.0.15\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 08:43+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: Spanish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Z-library"
+msgstr "Z-library"
+
+msgid "[[A plugin to search and download books from Z-library.]]"
+msgstr "[[Un plugin para buscar y descargar libros de Z-library.]]"
+
+msgid "Z-library search"
+msgstr "Búsqueda en Z-library"
+
+msgid "My books"
+msgstr "Mis libros"
+
+msgid "Z-library server URL not configured."
+msgstr "URL del servidor de Z-library no configurada."
+
+msgid "Failed to fetch downloaded books (no response body)."
+msgstr "Error al obtener los libros descargados (sin cuerpo de respuesta)."
+
+msgid "Failed to parse downloaded books response."
+msgstr "Error al analizar la respuesta de los libros descargados."
+
+msgid "API returned an error for downloaded books."
+msgstr "La API devolvió un error para los libros descargados."
+
+msgid "Failed to fetch favorite books (no response body)."
+msgstr "Error al obtener los libros favoritos (sin cuerpo de respuesta)."
+
+msgid "Failed to parse favorite books response."
+msgstr "Error al analizar la respuesta de los libros favoritos."
+
+msgid "API returned an error for favorite books."
+msgstr "La API devolvió un error para los libros favoritos."
+
+msgid "Failed to fetch booklists (no response body)."
+msgstr "Error al obtener las listas de libros (sin cuerpo de respuesta)."
+
+msgid "Failed to parse booklists response."
+msgstr "Error al analizar la respuesta de las listas de libros."
+
+msgid "API returned an error for booklists."
+msgstr "La API devolvió un error para las listas de libros."
+
+msgid "Untitled"
+msgstr "Sin título"
+
+msgid "Failed to fetch booklist books (no response body)."
+msgstr "Error al obtener los libros de la lista (sin cuerpo de respuesta)."
+
+msgid "Failed to parse booklist books response."
+msgstr "Error al analizar la respuesta de los libros de la lista."
+
+msgid "API returned an error for booklist books."
+msgstr "La API devolvió un error para los libros de la lista."
+
+msgid "Failed to remove the book from downloaded (no response body)."
+msgstr "Error al quitar el libro de descargados (sin cuerpo de respuesta)."
+
+msgid "Failed to parse the remove from downloaded response."
+msgstr "Error al analizar la respuesta de quitar de descargados."
+
+msgid "API returned an error for remove from downloaded."
+msgstr "La API devolvió un error al quitar de descargados."
+
+msgid "Failed to fetch unfavorite book (no response body)."
+msgstr "Error al quitar el libro de favoritos (sin cuerpo de respuesta)."
+
+msgid "Failed to parse unfavorite book response."
+msgstr "Error al analizar la respuesta al quitar el libro de favoritos."
+
+msgid "API returned an error for unfavorite book."
+msgstr "La API devolvió un error al quitar el libro de favoritos."
+
+msgid "Failed to fetch download quota status (no response body)."
+msgstr "Error al obtener el estado de la cuota de descargas (sin cuerpo de respuesta)."
+
+msgid "Failed to parse download quota status response."
+msgstr "Error al analizar la respuesta del estado de la cuota de descargas."
+
+msgid "API returned an error for download quota status."
+msgstr "La API devolvió un error para el estado de la cuota de descargas."
+
+msgid "Failed to fetch favorite-book IDs (no response body)."
+msgstr "Error al obtener los IDs de libros favoritos (sin cuerpo de respuesta)."
+
+msgid "Failed to parse favorite-book IDs."
+msgstr "Error al analizar los IDs de libros favoritos."
+
+msgid "API returned an error for favorite-book IDs."
+msgstr "La API devolvió un error para los IDs de libros favoritos."
+
+msgid "Failed to fetch favorite book (no response body)."
+msgstr "Error al obtener el libro favorito (sin cuerpo de respuesta)."
+
+msgid "Failed to parse favorite book response."
+msgstr "Error al analizar la respuesta del libro favorito."
+
+msgid "API returned an error for favorite book."
+msgstr "La API devolvió un error para el libro favorito."
+
+msgid "Z-library refused the search. Z-library has changed something on its side; if a fix is out, Check for updates in Settings will find it."
+msgstr "Z-library rechazó la búsqueda. Z-library ha cambiado algo por su parte; si sale una corrección, «Buscar actualizaciones» en Configuración la encontrará."
+
+msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
+msgstr "Z-library rechazó la búsqueda porque tu inicio de sesión ya no funciona. Vuelve a iniciar sesión con «Establecer credenciales» en Configuración."
+
+msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
+msgstr "La dirección (URL) del servidor de Z-library no está configurada. Por favor, configúrela en los ajustes del plugin de Z-library."
+
+msgid "No response received from server - please try again"
+msgstr "No se recibió respuesta del servidor: inténtelo de nuevo"
+
+msgid "Invalid response format from server"
+msgstr "Formato de respuesta del servidor no válido"
+
+msgid "Search API error"
+msgstr "Error de la API de búsqueda"
+
+msgid "Failed to fetch recommended books (no response body)."
+msgstr "Error al obtener libros recomendados (sin cuerpo de respuesta)."
+
+msgid "Failed to parse recommended books response."
+msgstr "Error al analizar la respuesta de libros recomendados."
+
+msgid "API returned an error for recommended books."
+msgstr "La API devolvió un error para los libros recomendados."
+
+msgid "Failed to fetch most popular books (no response body)."
+msgstr "Error al obtener los libros más populares (sin cuerpo de respuesta)."
+
+msgid "Failed to parse most popular books response."
+msgstr "Error al analizar la respuesta de libros más populares."
+
+msgid "API returned an error for most popular books."
+msgstr "La API devolvió un error para los libros más populares."
+
+msgid "Z-library server URL not configured or book identifiers missing."
+msgstr "URL del servidor de Z-library no configurada o faltan identificadores de libros."
+
+msgid "Failed to fetch book details (no response body)."
+msgstr "Error al obtener detalles del libro (sin cuerpo de respuesta)."
+
+msgid "Failed to parse book details response."
+msgstr "Error al analizar la respuesta de detalles del libro."
+
+msgid "API returned an error for book details."
+msgstr "La API devolvió un error para los detalles del libro."
+
+msgid "Failed to process book details."
+msgstr "Error al procesar los detalles del libro."
+
+msgid "Failed to fetch similar books (no response body)."
+msgstr "Error al obtener los libros similares (sin cuerpo de respuesta)."
+
+msgid "Failed to parse similar books response."
+msgstr "Error al analizar la respuesta de los libros similares."
+
+msgid "API returned an error for similar books."
+msgstr "La API devolvió un error para los libros similares."
+
+msgid "Book ID is required."
+msgstr "Se requiere el ID del libro."
+
+msgid "Failed to fetch book comments (no response body)."
+msgstr "Error al obtener los comentarios del libro (sin cuerpo de respuesta)."
+
+msgid "Failed to parse book comments response."
+msgstr "Error al analizar la respuesta de los comentarios del libro."
+
+msgid "API returned an error for book comments."
+msgstr "La API devolvió un error para los comentarios del libro."
+
+msgid "Could not find the server address"
+msgstr "No se pudo encontrar la dirección del servidor"
+
+msgid "This Z-library server is refusing automated access"
+msgstr "Este servidor de Z-library rechaza el acceso automatizado"
+
+msgid "Credentials rejected or invalid response"
+msgstr "Credenciales rechazadas o respuesta no válida"
+
+msgid "Download limit reached or file is an HTML page"
+msgstr "Límite de descargas alcanzado o el archivo es una página HTML"
+
+msgid "Failed to open target file"
+msgstr "Error al abrir el archivo de destino"
+
+msgid "Unknown error"
+msgstr "Error desconocido"
+
+msgid "HTTP Error"
+msgstr "Error HTTP"
+
+msgid "Download failed: the server sent an empty file"
+msgstr "Descarga fallida: el servidor envió un archivo vacío"
+
+msgid "Failed to save downloaded file"
+msgstr "Error al guardar el archivo descargado"
+
+msgid "Download HTTP Error"
+msgstr "Error HTTP de descarga"
+
+msgid "Failed to fetch download link (no response body)."
+msgstr "Error al obtener el enlace de descarga (sin cuerpo de respuesta)."
+
+msgid "Failed to parse download link response."
+msgstr "Error al analizar la respuesta del enlace de descarga."
+
+msgid "API returned an error for download link."
+msgstr "La API devolvió un error para el enlace de descarga."
+
+msgid "Download limit reached. Please try again later or check your account."
+msgstr "Límite de descarga alcanzado. Por favor, intente de nuevo más tarde o revise su cuenta."
+
+msgid "No download link provided in API response."
+msgstr "La respuesta de la API no incluye un enlace de descarga."
+
+msgid "Login failed"
+msgstr "Error de inicio de sesión"
+
+msgid "Login failed: Empty response from server"
+msgstr "Error de inicio de sesión: Respuesta vacía del servidor"
+
+msgid "Login failed: Invalid response format"
+msgstr "Error de inicio de sesión: Formato de respuesta no válido"
+
+msgid "Request timed out - please check your connection and try again"
+msgstr "Se agotó el tiempo de espera: compruebe su conexión e inténtelo de nuevo"
+
+msgid "Network request failed"
+msgstr "Error en la solicitud de red"
+
+msgid "The Z-library address may be wrong or no longer exist."
+msgstr "Puede que la dirección de Z-library sea incorrecta o ya no exista."
+
+msgid "Network connection error - please check your internet connection and try again"
+msgstr "Error de conexión de red: compruebe su conexión a internet e inténtelo de nuevo"
+
+msgid "Too many redirects"
+msgstr "Demasiadas redirecciones"
+
+msgid "Try a different Z-library server."
+msgstr "Pruebe con otro servidor de Z-library."
+
+msgid "Unknown Status"
+msgstr "Estado desconocido"
+
+msgid "Request cancelled."
+msgstr "Solicitud cancelada."
+
+msgid "pages"
+msgstr "páginas"
+
+msgid "Back"
+msgstr "Atrás"
+
+msgid "Download"
+msgstr "Descargar"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "Download book"
+msgstr "Descargar libro"
+
+msgid "More Similar Books"
+msgstr "Más libros similares"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Comments"
+msgstr "Comentarios"
+
+msgid "Refresh"
+msgstr "Actualizar"
+
+msgid "Remove From Favorites"
+msgstr "Quitar de favoritos"
+
+msgid "Add To Favorites"
+msgstr "Añadir a favoritos"
+
+msgid "No Comments"
+msgstr "Sin comentarios"
+
+msgid "No description available"
+msgstr "No hay descripción disponible"
+
+msgid "Selection copied to clipboard."
+msgstr "Selección copiada al portapapeles."
+
+msgid "Cover"
+msgstr "Portada"
+
+msgid "Most popular"
+msgstr "Más populares"
+
+msgid "Best match"
+msgstr "Mejor coincidencia"
+
+msgid "Recently added"
+msgstr "Añadidos recientemente"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Year"
+msgstr "Año"
+
+msgid "File size"
+msgstr "Tamaño del archivo"
+
+msgid "Default"
+msgstr "Predeterminado"
+
+#, lua-format
+msgid "%ds"
+msgstr "%ds"
+
+msgid "infinite"
+msgstr "infinito"
+
+#, lua-format
+msgid "Block: %ds, Total: %s"
+msgstr "Bloque: %ds, Total: %s"
+
+msgid "Operation failed, please retry."
+msgstr "La operación falló, inténtelo de nuevo."
+
+msgid "Fetching domains..."
+msgstr "Obteniendo dominios..."
+
+msgid "Successfully set base URL to: "
+msgstr "URL base establecida correctamente en:"
+
+msgid "Failed to find a working base URL."
+msgstr "No se pudo encontrar una URL base funcional."
+
+msgid "Queued"
+msgstr "En cola"
+
+msgid "Checking"
+msgstr "Comprobando"
+
+msgid "Set base URL"
+msgstr "Establecer URL base"
+
+msgid "Invalid Base URL."
+msgstr "URL base no válida."
+
+msgid "Failed"
+msgstr "Falló"
+
+msgid "Searching for working Z-library server..."
+msgstr "Buscando servidor Z-library funcional..."
+
+msgid "Current Base URL:"
+msgstr "URL base actual:"
+
+msgid "Mirror site redirected to: "
+msgstr "El sitio espejo redirigió a:"
+
+msgid "Auto-discover base URL"
+msgstr "Descubrir URL base automáticamente"
+
+msgid "Network unavailable."
+msgstr "Red no disponible."
+
+msgid "Discovery is already running..."
+msgstr "La búsqueda ya está en curso..."
+
+msgid "Refresh Dynamic Domains"
+msgstr "Actualizar dominios dinámicos"
+
+msgid "Fetching book details..."
+msgstr "Obteniendo detalles del libro..."
+
+msgid "Could not retrieve book details."
+msgstr "No se pudieron recuperar los detalles del libro."
+
+msgid "This book's file type is unknown, so it cannot be downloaded."
+msgstr "Se desconoce el formato de este libro, por lo que no se puede descargar."
+
+msgid "Book details"
+msgstr "Detalles del libro"
+
+msgid "Book identifiers missing. Cannot download."
+msgstr "Faltan los identificadores del libro. No se puede descargar."
+
+#, lua-format
+msgid "Cannot create downloads directory: %s"
+msgstr "No se puede crear el directorio de descargas: %s"
+
+#, lua-format
+msgid "Couldn't create the folder for \"%s\". The book is in the download folder."
+msgstr "No se pudo crear la carpeta para «%s». El libro está en la carpeta de descargas."
+
+#, lua-format
+msgid "Moved to \"%s\"."
+msgstr "Movido a «%s»."
+
+#, lua-format
+msgid "Couldn't move the book into \"%s\". It's in the download folder."
+msgstr "No se pudo mover el libro a «%s». Está en la carpeta de descargas."
+
+msgid "Could not open reader UI."
+msgstr "No se pudo abrir la interfaz de usuario del lector."
+
+msgid "Download failed: Unknown error"
+msgstr "Descarga fallida: Error desconocido"
+
+msgid "Book download"
+msgstr "Descarga de libro"
+
+msgid "Retrying download… (tap to cancel)"
+msgstr "Reintentando descarga… (toque para cancelar)"
+
+msgid "Download cancelled."
+msgstr "Descarga cancelada."
+
+msgid "Unknown Author"
+msgstr "Autor desconocido"
+
+msgid "Author"
+msgstr "Autor"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "A download is running. Restart KOReader once it has finished."
+msgstr "Hay una descarga en curso. Reinicia KOReader cuando termine."
+
+msgid "Update failed: Could not determine where to install the plugin."
+msgstr "Actualización fallida: No se pudo determinar dónde instalar el plugin."
+
+msgid "Update installation failed."
+msgstr "La instalación de la actualización falló."
+
+msgid "Installing update..."
+msgstr "Instalando actualización..."
+
+msgid "Update check failed: Could not determine plugin location."
+msgstr "Error al verificar la actualización: No se pudo determinar la ubicación del plugin."
+
+#, lua-format
+msgid "Unsupported plugin path for OTA update: %s. Only 'plugins/zlibrary.koplugin' is supported."
+msgstr "Ruta de plugin no compatible para actualización OTA: %s. Solo se admite 'plugins/zlibrary.koplugin'."
+
+msgid "Checking for updates..."
+msgstr "Buscando actualizaciones..."
+
+msgid "Failed to check for updates. Please check your internet connection."
+msgstr "Error al buscar actualizaciones. Por favor, compruebe su conexión a internet."
+
+msgid "Could not find update information (invalid data format)."
+msgstr "No se pudo encontrar información de actualización (formato de datos inválido)."
+
+msgid "Could not find update version information."
+msgstr "No se pudo encontrar información de la versión de la actualización."
+
+msgid "Could not understand the update version format."
+msgstr "No se pudo entender el formato de la versión de la actualización."
+
+msgid "Could not find update files."
+msgstr "No se pudieron encontrar los archivos de actualización."
+
+msgid "Could not find a download link for the update."
+msgstr "No se pudo encontrar un enlace de descarga para la actualización."
+
+#, lua-format
+msgid "You are already on the latest version (%s) or newer."
+msgstr "Ya está en la última versión (%s) o una más reciente."
+
+#, lua-format
+msgid "Could not determine your current version, but the latest is %s. If you recently updated, you might be up-to-date."
+msgstr "No se pudo determinar su versión actual, pero la última es %s. Si actualizó recientemente, es posible que esté al día."
+
+#, lua-format
+msgid "New version available: %s (you have %s). Download and install?"
+msgstr "Nueva versión disponible: %s (usted tiene %s). ¿Descargar e instalar?"
+
+msgid "an older version"
+msgstr "una versión anterior"
+
+msgid "You can keep reading and downloading: the new version starts the next time KOReader restarts."
+msgstr "Puedes seguir leyendo y descargando: la nueva versión se inicia la próxima vez que se reinicie KOReader."
+
+msgid "Update available"
+msgstr "Actualización disponible"
+
+msgid "Update"
+msgstr "Actualizar"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Downloading update..."
+msgstr "Descargando actualización..."
+
+msgid "Download failed. Please try again later."
+msgstr "Descarga fallida. Por favor, intente de nuevo más tarde."
+
+msgid "Finding similar books..."
+msgstr "Buscando libros similares..."
+
+msgid "No similar books found"
+msgstr "No se encontraron libros similares"
+
+msgid "Similar books"
+msgstr "Libros similares"
+
+msgid "Removing book from downloaded…"
+msgstr "Quitando el libro de descargados…"
+
+msgid "Failed to remove book from downloaded"
+msgstr "Error al quitar el libro de descargados"
+
+msgid "Remove from downloaded"
+msgstr "Quitar de descargados"
+
+msgid "Book removed from downloaded, please refresh"
+msgstr "Libro quitado de descargados, por favor actualice"
+
+msgid "API returned an error, please try again"
+msgstr "La API devolvió un error, inténtelo de nuevo"
+
+msgid "Removing book from favorites…"
+msgstr "Quitando el libro de favoritos…"
+
+msgid "Failed to remove book from favorites"
+msgstr "Error al quitar el libro de favoritos"
+
+msgid "Unfavorite book"
+msgstr "Quitar libro de favoritos"
+
+msgid "Book removed from favorites, please refresh"
+msgstr "Libro quitado de favoritos, actualice la lista"
+
+msgid "Adding book to favorites…"
+msgstr "Añadiendo el libro a favoritos…"
+
+msgid "Failed to add book to favorites"
+msgstr "Error al añadir el libro a favoritos"
+
+msgid "Favorite book"
+msgstr "Libro favorito"
+
+msgid "Book added to favorites, please refresh"
+msgstr "Libro añadido a favoritos, actualice la lista"
+
+msgid "Failed to fetch book details"
+msgstr "Error al obtener detalles del libro"
+
+msgid "Loading comments..."
+msgstr "Cargando comentarios..."
+
+msgid "Failed to load comments"
+msgstr "Error al cargar los comentarios"
+
+msgid "No comments to display"
+msgstr "No hay comentarios que mostrar"
+
+msgid "Fetching most popular books..."
+msgstr "Obteniendo libros más populares..."
+
+msgid "Failed to fetch most popular books"
+msgstr "Error al obtener libros más populares"
+
+msgid "Most popular books"
+msgstr "Libros más populares"
+
+msgid "Recommended"
+msgstr "Recomendados"
+
+msgid "Fetching recommended books..."
+msgstr "Obteniendo libros recomendados..."
+
+msgid "Failed to fetch recommended books"
+msgstr "Error al obtener libros recomendados"
+
+msgid "Recommended books"
+msgstr "Libros recomendados"
+
+msgid "Z-library My Books"
+msgstr "Z-library Mis libros"
+
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgid "Getting your favorites..."
+msgstr "Obteniendo sus favoritos..."
+
+msgid "Failed to fetch favorite books"
+msgstr "Error al obtener los libros favoritos"
+
+msgid "Favorite books"
+msgstr "Libros favoritos"
+
+msgid "Downloaded"
+msgstr "Descargados"
+
+msgid "Getting your downloaded..."
+msgstr "Obteniendo sus descargas..."
+
+msgid "Failed to fetch downloaded books"
+msgstr "Error al obtener los libros descargados"
+
+msgid "Downloaded books"
+msgstr "Libros descargados"
+
+msgid "Booklists"
+msgstr "Listas de libros"
+
+msgid "Getting your booklists..."
+msgstr "Obteniendo sus listas de libros..."
+
+msgid "Failed to fetch booklists"
+msgstr "Error al obtener las listas de libros"
+
+msgid "You have no booklists yet"
+msgstr "Todavía no tiene listas de libros"
+
+msgid "Getting booklist books..."
+msgstr "Obteniendo los libros de la lista..."
+
+msgid "Failed to fetch booklist books"
+msgstr "Error al obtener los libros de la lista"
+
+msgid "Booklist books"
+msgstr "Libros de la lista"
+
+msgid "This booklist is empty"
+msgstr "Esta lista de libros está vacía"
+
+msgid "Settings"
+msgstr "Configuración"
+
+msgid "Set credentials"
+msgstr "Establecer credenciales"
+
+msgid "Login successful!"
+msgstr "¡Inicio de sesión exitoso!"
+
+msgid "Downloads"
+msgstr "Descargas"
+
+msgid "Download folder"
+msgstr "Carpeta de descargas"
+
+msgid "Ask to open after download"
+msgstr "Preguntar si abrir tras la descarga"
+
+msgid "Download categories"
+msgstr "Categorías de descarga"
+
+msgid "Author folders"
+msgstr "Carpetas por autor"
+
+msgid "Saves each downloaded book in a folder named after its author, inside the download folder or the chosen category."
+msgstr "Guarda cada libro descargado en una carpeta con el nombre de su autor, dentro de la carpeta de descargas o de la categoría elegida."
+
+msgid "View settings"
+msgstr "Ajustes de visualización"
+
+msgid "Search covers"
+msgstr "Portadas en búsqueda"
+
+msgid "Search items per page"
+msgstr "Elementos/página en búsqueda"
+
+msgid "Browse covers"
+msgstr "Portadas al explorar"
+
+msgid "Browse items per page"
+msgstr "Elementos/página al explorar"
+
+msgid "Search options"
+msgstr "Opciones de búsqueda"
+
+msgid "Select search languages"
+msgstr "Seleccionar idiomas de búsqueda"
+
+msgid "Select search formats"
+msgstr "Seleccionar formatos de búsqueda"
+
+msgid "Select search order"
+msgstr "Seleccionar orden de búsqueda"
+
+msgid "Timeout settings"
+msgstr "Configuración de tiempo límite"
+
+msgid "Check for updates"
+msgstr "Buscar actualizaciones"
+
+msgid "Error: Plugin path not found. Cannot check for updates."
+msgstr "Error: Ruta del plugin no encontrada. No se pueden buscar actualizaciones."
+
+msgid "Notify about updates"
+msgstr "Avisar de actualizaciones"
+
+msgid "After search results or a list appear, checks at most once a day whether a new version of the plugin is out, and offers it once."
+msgstr "Tras mostrar resultados de búsqueda o una lista, comprueba como máximo una vez al día si hay una nueva versión del plugin y la ofrece una vez."
+
+msgid "Advanced"
+msgstr "Avanzado"
+
+msgid "Clear credentials"
+msgstr "Borrar credenciales"
+
+#, lua-format
+msgid "Credentials cleared, but %s still sets them. Edit that file to stop it."
+msgstr "Credenciales borradas, pero %s todavía las establece. Edite ese archivo para evitarlo."
+
+msgid "Credentials cleared."
+msgstr "Credenciales borradas."
+
+msgid "Clear user session"
+msgstr "Borrar sesión de usuario"
+
+#, lua-format
+msgid "Session cleared, but %s still sets one. Edit that file to stop it."
+msgstr "Sesión borrada, pero %s todavía la establece. Edite ese archivo para evitarlo."
+
+msgid "Session cleared. You will need to login again."
+msgstr "Sesión borrada. Deberá iniciar sesión de nuevo."
+
+msgid "Clear runtime cache"
+msgstr "Borrar caché de ejecución"
+
+msgid "Runtime cache cleared."
+msgstr "Caché de ejecución borrada."
+
+msgid "Clear cover cache"
+msgstr "Vaciar la caché de portadas"
+
+#, lua-format
+msgid "Cleared %s of cached covers."
+msgstr "Se han borrado %s de portadas en caché."
+
+msgid "No cached covers to remove."
+msgstr "No hay portadas en caché que borrar."
+
+msgid "Detailed logging"
+msgstr "Registro detallado"
+
+msgid "Writes everything the plugin does to crash.log, including what you search for. Without it only warnings and errors are logged."
+msgstr "Escribe en crash.log todo lo que hace el complemento, incluido lo que busca. Sin esta opción solo se registran advertencias y errores."
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Operation"
+msgstr "Operación"
+
+msgid "No books match the selected search languages and formats"
+msgstr "Ningún libro coincide con los idiomas y formatos de búsqueda seleccionados"
+
+msgid "No books found, please try again"
+msgstr "No se encontraron libros, por favor intente de nuevo"
+
+#, lua-format
+msgid "Searching for \"%s\"..."
+msgstr "Buscando \"%s\"..."
+
+#, lua-format
+msgid "No results found for \"%s\"."
+msgstr "No se encontraron resultados para \"%s\"."
+
+#, lua-format
+msgid "Loading more results (Page %s)..."
+msgstr "Cargando más resultados (Página %s)..."
+
+msgid "Failed to load more results"
+msgstr "No se pudieron cargar más resultados"
+
+msgid "No more results found."
+msgstr "No se encontraron más resultados."
+
+msgid "Logging in..."
+msgstr "Iniciando sesión..."
+
+msgid "Credentials saved, but they could not be checked right now."
+msgstr "Credenciales guardadas, pero no se pudieron verificar en este momento."
+
+msgid "Please set both username and password first."
+msgstr "Por favor, establezca primero el nombre de usuario y la contraseña."
+
+msgid "Sign-in"
+msgstr "Inicio de sesión"
+
+#, lua-format
+msgid "Remove \"%s\" from your downloaded books?"
+msgstr "¿Quitar \"%s\" de sus libros descargados?"
+
+msgid "Unknown Title"
+msgstr "Título desconocido"
+
+msgid "Remove"
+msgstr "Quitar"
+
+#, lua-format
+msgid "Download \"%s\"?"
+msgstr "¿Descargar \"%s\"?"
+
+#, lua-format
+msgid "\"%s\" downloaded."
+msgstr "«%s» descargado."
+
+msgid "Book downloaded successfully. Open it now?"
+msgstr "Libro descargado correctamente. ¿Abrirlo ahora?"
+
+msgid "Turn off Wi-Fi after closing this dialog"
+msgstr "Desactivar Wi-Fi después de cerrar este diálogo"
+
+#, lua-format
+msgid "Move to: %s"
+msgstr "Mover a: %s"
+
+msgid "Open book"
+msgstr "Abrir libro"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "No similar books found, please try again. Sometimes this requires a couple of retries."
+msgstr "No se encontraron libros similares, inténtelo de nuevo. A veces hacen falta varios intentos."
+
+msgid "Z-library Similar Books"
+msgstr "Z-library Libros similares"
+
+msgid "Book Details"
+msgstr "Detalles del libro"
+
+msgid "Please enter a name."
+msgstr "Introduce un nombre."
+
+msgid "A category with that name already exists."
+msgstr "Ya existe una categoría con ese nombre."
+
+msgid "That category no longer exists."
+msgstr "Esa categoría ya no existe."
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Rename"
+msgstr "Renombrar"
+
+msgid "Rename sub-category"
+msgstr "Renombrar subcategoría"
+
+#, lua-format
+msgid "Remove the sub-category \"%s\"? Books already filed there stay where they are."
+msgstr "¿Eliminar la subcategoría «%s»? Los libros ya guardados allí permanecerán donde están."
+
+msgid "Add sub-category…"
+msgstr "Añadir subcategoría…"
+
+msgid "New sub-category"
+msgstr "Nueva subcategoría"
+
+msgid "Rename category…"
+msgstr "Renombrar categoría…"
+
+msgid "Rename category"
+msgstr "Renombrar categoría"
+
+msgid "Remove category"
+msgstr "Eliminar categoría"
+
+#, lua-format
+msgid "Remove the category \"%s\" and its sub-categories? Books already filed there stay where they are."
+msgstr "¿Eliminar la categoría «%s» y sus subcategorías? Los libros ya guardados allí permanecerán donde están."
+
+msgid "Add category…"
+msgstr "Añadir categoría…"
+
+msgid "New category"
+msgstr "Nueva categoría"
+
+msgid "Please enter a category name."
+msgstr "Introduce un nombre de categoría."
+
+msgid "Category"
+msgstr "Categoría"
+
+msgid "Category name"
+msgstr "Nombre de la categoría"
+
+msgid "Sub-category (optional)"
+msgstr "Subcategoría (opcional)"
+
+msgid "Sub-category name"
+msgstr "Nombre de la subcategoría"
+
+msgid "Create"
+msgstr "Crear"
+
+msgid "Keep in download folder"
+msgstr "Mantener en la carpeta de descargas"
+
+msgid "New category…"
+msgstr "Nueva categoría…"
+
+msgid "Move to"
+msgstr "Mover a"
+
+#, lua-format
+msgid "%s (tap to cancel)"
+msgstr "%s (toque para cancelar)"
+
+msgid "Downloading… (tap to cancel)"
+msgstr "Descargando… (toque para cancelar)"
+
+msgid "Z-library plugin"
+msgstr "Complemento Z-library"
+
+msgid "(version unknown)"
+msgstr "(versión desconocida)"
+
+msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
+msgstr "Mantengo este complemento en mi tiempo libre. Z-library cambia sin avisar: este año ya ha habido que sustituir el inicio de sesión dos veces. Mantener en funcionamiento la búsqueda, el inicio de sesión y las descargas es un trabajo continuo."
+
+msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
+msgstr "Si le gusta el complemento y quiere que siga funcionando, el precio de un café ayuda:"
+
+msgid "Show QR code"
+msgstr "Mostrar código QR"
+
+#, lua-format
+msgid "Version %s is installed and starts the next time KOReader restarts."
+msgstr "La versión %s está instalada y se inicia la próxima vez que se reinicie KOReader."
+
+#, lua-format
+msgid "Until then, you keep using %s."
+msgstr "Hasta entonces, sigues usando la %s."
+
+msgid "Restart now"
+msgstr "Reiniciar ahora"
+
+msgid "Update installed"
+msgstr "Actualización instalada"
+
+msgid "Restart to update"
+msgstr "Reinicia para actualizar"
+
+msgid "Request timed out"
+msgstr "Se agotó el tiempo de espera"
+
+msgid "Network connection error"
+msgstr "Error de conexión de red"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a timeout%s. Would you like to retry?"
+msgstr "No se pudo completar «%s»: se agotó el tiempo de espera%s. ¿Desea reintentar?"
+
+#, lua-format
+msgid "Could not complete \"%s\" because the server address could not be found. Would you like to retry?"
+msgstr "No se pudo completar «%s»: no se encontró la dirección del servidor. ¿Desea reintentar?"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a network error. Would you like to retry?"
+msgstr "No se pudo completar «%s»: error de red. ¿Desea reintentar?"
+
+#, lua-format
+msgid "Could not complete \"%s\" due to a temporary issue. Would you like to retry?"
+msgstr "No se pudo completar «%s»: problema temporal. ¿Desea reintentar?"
+
+msgid "Retry"
+msgstr "Reintentar"
+
+#, lua-format
+msgid "%d items selected for %s."
+msgstr "%d elementos seleccionados para %s."
+
+#, lua-format
+msgid "Filter cleared for %s."
+msgstr "Filtro borrado para %s."
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "Show all"
+msgstr "Mostrar todo"
+
+msgid "Recent searches"
+msgstr "Búsquedas recientes"
+
+msgid "Hold a search to remove it"
+msgstr "Mantén pulsada una búsqueda para eliminarla"
+
+msgid "Clear search history"
+msgstr "Borrar historial de búsqueda"
+
+msgid "Clear your search history?"
+msgstr "¿Borrar el historial de búsqueda?"
+
+msgid "Clear"
+msgstr "Borrar"
+
+msgid "Set languages"
+msgstr "Configurar idiomas"
+
+#, lua-format
+msgid "Language: %s"
+msgstr "Idioma: %s"
+
+#, lua-format
+msgid "Languages (%d)"
+msgstr "Idiomas (%d)"
+
+msgid "Set formats"
+msgstr "Configurar formatos"
+
+#, lua-format
+msgid "Format: %s"
+msgstr "Formato: %s"
+
+#, lua-format
+msgid "Formats (%d)"
+msgstr "Formatos (%d)"
+
+msgid "Please enter a search term."
+msgstr "Por favor, introduzca un término de búsqueda."
+
+msgid "Content: Articles"
+msgstr "Contenido: artículos"
+
+msgid "Content: Books"
+msgstr "Contenido: libros"
+
+msgid "Search Z-library"
+msgstr "Buscar en Z-library"
+
+msgid "Sort by"
+msgstr "Ordenar por"
+
+msgid "Formats: books only"
+msgstr "Formatos: solo libros"
+
+msgid "Search Results"
+msgstr "Resultados de búsqueda"
+
+msgid "Articles"
+msgstr "Artículos"
+
+#, lua-format
+msgid "Retrying search for \"%s\"..."
+msgstr "Reintentando búsqueda para \"%s\"..."
+
+msgid "Book search"
+msgstr "Búsqueda de libros"
+
+msgid "Select Z-library Download Directory"
+msgstr "Seleccionar directorio de descarga de Z-library"
+
+#, lua-format
+msgid "Download directory set to: %s"
+msgstr "Directorio de descarga establecido en: %s"
+
+msgid "No directory selected."
+msgstr "Ningún directorio seleccionado."
+
+msgid "Set"
+msgstr "Establecer"
+
+msgid "Setting saved successfully!"
+msgstr "¡Configuración guardada exitosamente!"
+
+msgid "Setting cleared."
+msgstr "Configuración borrada."
+
+msgid "Clear your stored username and password?"
+msgstr "¿Borrar el nombre de usuario y la contraseña guardados?"
+
+#, lua-format
+msgid "Block timeout: %s"
+msgstr "Tiempo límite de bloque: %s"
+
+#, lua-format
+msgid "Total timeout: %s"
+msgstr "Tiempo límite total: %s"
+
+#, lua-format
+msgid "Set %s block timeout (seconds)"
+msgstr "Establecer tiempo límite de bloque %s (segundos)"
+
+msgid "Please enter a valid number (minimum 1 second)"
+msgstr "Por favor ingrese un número válido (mínimo 1 segundo)"
+
+#, lua-format
+msgid "Set %s total timeout (seconds, -1 for infinite)"
+msgstr "Establecer tiempo límite total %s (segundos, -1 para infinito)"
+
+msgid "Please enter a valid number (minimum 1 second or -1 for infinite)"
+msgstr "Por favor ingrese un número válido (mínimo 1 segundo o -1 para infinito)"
+
+msgid "Reset to defaults"
+msgstr "Restablecer valores predeterminados"
+
+#, lua-format
+msgid "Reset %s timeouts to default values?"
+msgstr "¿Restablecer tiempos límite de %s a valores predeterminados?"
+
+msgid "Timeout settings reset to defaults"
+msgstr "Configuración de tiempo límite restablecida a valores predeterminados"
+
+msgid "Reset"
+msgstr "Restablecer"
+
+#, lua-format
+msgid "%s Timeout Settings"
+msgstr "Configuración de tiempo límite de %s"
+
+msgid "Login timeouts"
+msgstr "Tiempos límite de inicio de sesión"
+
+msgid "Search timeouts"
+msgstr "Tiempos límite de búsqueda"
+
+msgid "Book details timeouts"
+msgstr "Tiempos límite de detalles del libro"
+
+msgid "Recommended books timeouts"
+msgstr "Tiempos límite de libros recomendados"
+
+msgid "Popular books timeouts"
+msgstr "Tiempos límite de libros populares"
+
+msgid "Popular books"
+msgstr "Libros populares"
+
+msgid "Download timeouts"
+msgstr "Tiempos límite de descarga"
+
+msgid "Cover download timeouts"
+msgstr "Tiempos límite de descarga de portada"
+
+msgid "Cover download"
+msgstr "Descarga de portada"
+
+msgid "Reset all timeouts to defaults"
+msgstr "Restablecer todos los tiempos límite a valores predeterminados"
+
+msgid "Reset all timeout settings to default values?"
+msgstr "¿Restablecer todas las configuraciones de tiempo límite a valores predeterminados?"
+
+msgid "All timeout settings reset to defaults"
+msgstr "Todas las configuraciones de tiempo límite restablecidas a valores predeterminados"
+
+msgid "Reset All"
+msgstr "Restablecer todo"
+
+msgid "Timeout Settings"
+msgstr "Configuración de tiempos límite"
+
+msgid "Email Address"
+msgstr "Correo electrónico"
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Enter password"
+msgstr "Introduzca la contraseña"
+
+msgid "Set and verify"
+msgstr "Guardar y verificar"
+
+msgid "Please fill in all fields"
+msgstr "Por favor, rellene todos los campos"
+
+#~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
+#~ msgstr "Z-library está rechazando las búsquedas en este momento. Es un problema de Z-library, no del complemento: tus listas, Más populares y las descargas siguen funcionando."
+
+#~ msgid "Update installed successfully. Please restart KOReader for changes to take effect."
+#~ msgstr "Actualización instalada con éxito. Por favor, reinicie KOReader para que los cambios surtan efecto."
+
+#~ msgid "Set download directory"
+#~ msgstr "Establecer directorio de descarga"
+
+#~ msgid "Identify as a web browser"
+#~ msgstr "Identificarse como un navegador web"
+
+#~ msgid "Sends a browser's User-Agent instead of the plugin's own. Only worth trying if a server refuses the plugin itself."
+#~ msgstr "Envía el User-Agent de un navegador en lugar del propio del plugin. Solo vale la pena probarlo si un servidor rechaza el plugin en sí."
+
+#~ msgid "Rating"
+#~ msgstr "Calificación"
+
+#~ msgid "Login failed: Invalid session data"
+#~ msgstr "Error de inicio de sesión: Datos de sesión no válidos"
+
+#~ msgid "Verify credentials"
+#~ msgstr "Verificar credenciales"
+
+#~ msgid "Developer options"
+#~ msgstr "Opciones de desarrollador"
+
+#~ msgid "Feature not implemented"
+#~ msgstr "Función no implementada"
+
+#~ msgid "Download this book?"
+#~ msgstr "¿Descargar este libro?"
+
+#, lua-format
+#~ msgid "\"%s\" downloaded successfully. Open it now?"
+#~ msgstr "\"%s\" descargado correctamente. ¿Abrirlo ahora?"
+
+#, lua-format
+#~ msgid "Block timeout: %s seconds"
+#~ msgstr "Tiempo límite de bloque: %s segundos"
+
+#~ msgid "seconds"
+#~ msgstr "segundos"
+
+#, lua-format
+#~ msgid "%s failed due to a timeout%s. Would you like to retry?"
+#~ msgstr "%s falló debido a un tiempo límite agotado%s. ¿Desea reintentar?"
+
+#, lua-format
+#~ msgid "%s failed because the server address could not be found. Would you like to retry?"
+#~ msgstr "%s falló porque no se pudo encontrar la dirección del servidor. ¿Desea reintentar?"
+
+#, lua-format
+#~ msgid "%s failed due to a network error. Would you like to retry?"
+#~ msgstr "%s falló debido a un error de red. ¿Desea reintentar?"
+
+#, lua-format
+#~ msgid "%s failed due to a temporary issue. Would you like to retry?"
+#~ msgstr "%s falló debido a un problema temporal. ¿Desea reintentar?"
+
+#~ msgid "Login"
+#~ msgstr "Inicio de sesión"
+
+#~ msgid "Retrying search for \""
+#~ msgstr "Reintentando búsqueda para \""
+
+#~ msgid "Searching for \""
+#~ msgstr "Buscando \""
+
+#~ msgid "No results found for \""
+#~ msgstr "No se encontraron resultados para \""
+
+#~ msgid "Downloading…"
+#~ msgstr "Descargando…"
+
+#~ msgid "Full Title"
+#~ msgstr "Título completo"
+
+#~ msgid "Language"
+#~ msgstr "Idioma"
+
+#, lua-format
+#~ msgid "Format: %s (tap to download)"
+#~ msgstr "Formato: %s (tocar para descargar)"
+
+#, lua-format
+#~ msgid "Format: %s (Download not available)"
+#~ msgstr "Formato: %s (Descarga no disponible)"
+
+#~ msgid "Download Book (Unknown Format)"
+#~ msgstr "Descargar libro (formato desconocido)"
+
+#~ msgid "Size"
+#~ msgstr "Tamaño"
+
+#~ msgid "Pages"
+#~ msgstr "Páginas"
+
+#~ msgid "Publisher"
+#~ msgstr "Editorial"
+
+#~ msgid "Series"
+#~ msgstr "Serie"
+
+#~ msgid "Set email"
+#~ msgstr "Establecer correo electrónico"
+
+#~ msgid "Set password"
+#~ msgstr "Establecer contraseña"
+
+#~ msgid "Z-library Recommended Books"
+#~ msgstr "Libros recomendados de Z-library"
+
+#~ msgid "Z-library Most Popular Books"
+#~ msgstr "Libros más populares de Z-library"
+
+#~ msgid "Fetch most recommended book from Z-library?"
+#~ msgstr "¿Obtener el libro más recomendado de Z-library?"
+
+#~ msgid "OK"
+#~ msgstr "OK"
+
+#~ msgid "Fetch most popular books from Z-library?"
+#~ msgstr "¿Obtener los libros más populares de Z-library?"
+
+#~ msgid "Network not available. Please connect and try again."
+#~ msgstr "Red no disponible. Por favor conéctese e inténtelo de nuevo."
+
+#~ msgid "Successfully found and set base URL to: "
+#~ msgstr "URL base encontrada y configurada exitosamente: "
+
+#~ msgid "Error during auto-discovery: "
+#~ msgstr "Error durante el descubrimiento automático: "
+
+#~ msgid "Could not find a working Z-library server. Please check your internet connection or set the base URL manually."
+#~ msgstr "No se pudo encontrar un servidor Z-library funcional. Por favor verifique su conexión a Internet o configure la URL base manualmente."
+
+#~ msgid "No internet connection detected."
+#~ msgstr "No se detectó conexión a internet."
+
+#~ msgid "No internet connection detected. Please connect to the internet and try again."
+#~ msgstr "No se detectó conexión a internet. Por favor, conéctese a internet e intente de nuevo."
+
+#~ msgid "No download link available for this book."
+#~ msgstr "No hay enlace de descarga disponible para este libro."
+
+#~ msgid "No recommended books found, please try again. Sometimes this requires a couple of retries."
+#~ msgstr "No se encontraron libros recomendados, por favor, intente de nuevo. A veces esto requiere un par de reintentos."
+
+#~ msgid "No most popular books found. The list was empty, please try again."
+#~ msgstr "No se encontraron libros más populares. La lista estaba vacía, por favor intente de nuevo."
+
+#~ msgid "Search failed"
+#~ msgstr "Búsqueda fallida"
+
+#~ msgid "Search failed due to a temporary issue (HTTP 400). Would you like to retry?"
+#~ msgstr "La búsqueda falló debido a un problema temporal (HTTP 400). ¿Le gustaría reintentar?"
+
+#~ msgid "Z-library most popular"
+#~ msgstr "Más populares de Z-library"
+
+#~ msgid "Z-library recommended"
+#~ msgstr "Recomendados de Z-library"
+
+#~ msgid "Failed to retrieve user session after login."
+#~ msgstr "No se pudo recuperar la sesión de usuario después del inicio de sesión."
+
+#~ msgid "Full Author"
+#~ msgstr "Autor completo"
+
+#~ msgid "Description (tap to view)"
+#~ msgstr "Descripción (tocar para ver)"
+
+#~ msgid "Set username"
+#~ msgstr "Establecer nombre de usuario"
+
+#~ msgid "Downloading..."
+#~ msgstr "Descargando..."

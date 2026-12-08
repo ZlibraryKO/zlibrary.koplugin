@@ -6,6 +6,16 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.66
+
+### Fixed
+
+**Back closes Most popular, Recommended and My books without crashing.** On devices with a touch
+screen and a Back key, such as Android with its back button, Back closed only the list inside the
+window. The empty window stayed on screen, and KOReader crashed the next time it redrew it, for
+example after closing a dialog. Back now closes the whole window, as it already did on devices
+without a touch screen.
+
 ## 1.0.65
 
 ### New

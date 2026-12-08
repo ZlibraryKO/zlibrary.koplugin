@@ -190,19 +190,46 @@ function SearchDialog:init()
         self:onMenuGotoPage(menu_instance, page)
     end
     
+    self:_releaseListKeys()
+    self:_keepListKeysReleased()
     if self.build_focus_layout then
-        self.menu_container.key_events.Close = nil
-        self.menu_container.key_events.FocusRight = nil
-        self.menu_container.key_events.Right = nil
-        -- Left steps back through the tabs (onKeyPress). The list would take it first, to move
-        -- focus sideways in a one-column list, where it does nothing.
-        self.menu_container.key_events.FocusLeft = nil
         self.toggle_switch:disableFocusManagement(self[1])
     end
 
     -- The shared instance, not a private one: clearPersonalCaches removes this account's keys
     -- through the same object, and a private copy would flush them back in afterwards.
     self._cache = Config.getMultiSearchCache()
+end
+
+-- The list is a Menu embedded in this window, and a Menu binds Back to closing itself. Events
+-- reach children before their parent, so the list would take Back first and close (and free)
+-- just itself, leaving this window on screen around freed rows: the next repaint crashed with
+-- "attempt to index field '_bb' (a nil value)". That is any device with touch and a Back key,
+-- Android's back button among them. Back belongs to this window (onKeyPress closes it whole).
+function SearchDialog:_releaseListKeys()
+    local key_events = self.menu_container.key_events
+    if not key_events then return end -- nothing bound, nothing to release
+    key_events.Close = nil
+    if self.build_focus_layout then
+        key_events.FocusRight = nil
+        key_events.Right = nil
+        -- Left steps back through the tabs (onKeyPress). The list would take it first, to move
+        -- focus sideways in a one-column list, where it does nothing.
+        key_events.FocusLeft = nil
+    end
+end
+
+-- KOReader after 2026.07 rebinds a Menu's keys when a keyboard is plugged in (registerKeyEvents),
+-- which would put Close back. Release them again each time. Older versions have no such method.
+function SearchDialog:_keepListKeysReleased()
+    local menu = self.menu_container
+    if type(menu.registerKeyEvents) ~= "function" or rawget(menu, "registerKeyEvents") then return end
+    local register = menu.registerKeyEvents
+    menu.registerKeyEvents = function(m, ...)
+        local result = register(m, ...)
+        self:_releaseListKeys()
+        return result
+    end
 end
 
 function SearchDialog:onCloseWidget()

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 08:43+0000\n"
+"POT-Creation-Date: 2026-12-09 18:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -78,7 +78,7 @@ msgstr ""
 msgid "API returned an error for booklists."
 msgstr ""
 
-#: zlibrary/api_account.lua:165 zlibrary/multisearch_dialog.lua:308
+#: zlibrary/api_account.lua:165 zlibrary/multisearch_dialog.lua:335
 #: zlibrary/plugin_browse.lua:270
 msgid "Untitled"
 msgstr ""
@@ -313,7 +313,7 @@ msgstr ""
 msgid "API returned an error for download link."
 msgstr ""
 
-#: zlibrary/api_downloads.lua:250 zlibrary/download.lua:452
+#: zlibrary/api_downloads.lua:250 zlibrary/download.lua:451
 msgid "Download limit reached. Please try again later or check your account."
 msgstr ""
 
@@ -386,11 +386,11 @@ msgstr ""
 msgid "Format"
 msgstr ""
 
-#: zlibrary/bookdetails_buttons.lua:43 zlibrary/multisearch_dialog.lua:501
+#: zlibrary/bookdetails_buttons.lua:43 zlibrary/multisearch_dialog.lua:528
 msgid "Download book"
 msgstr ""
 
-#: zlibrary/bookdetails_buttons.lua:52 zlibrary/multisearch_dialog.lua:488
+#: zlibrary/bookdetails_buttons.lua:52 zlibrary/multisearch_dialog.lua:515
 msgid "More Similar Books"
 msgstr ""
 
@@ -447,7 +447,7 @@ msgid "Recently added"
 msgstr ""
 
 #: zlibrary/config_catalog.lua:225 zlibrary/config_catalog.lua:226
-#: zlibrary/multisearch_dialog.lua:467
+#: zlibrary/multisearch_dialog.lua:494
 msgid "Title"
 msgstr ""
 
@@ -545,80 +545,80 @@ msgstr ""
 msgid "Refresh Dynamic Domains"
 msgstr ""
 
-#: zlibrary/download.lua:183 zlibrary/plugin_books.lua:164
+#: zlibrary/download.lua:184 zlibrary/plugin_books.lua:164
 #: zlibrary/plugin_books.lua:196
 msgid "Fetching book details..."
 msgstr ""
 
-#: zlibrary/download.lua:193 zlibrary/plugin_books.lua:174
+#: zlibrary/download.lua:194 zlibrary/plugin_books.lua:174
 #: zlibrary/plugin_books.lua:211
 msgid "Could not retrieve book details."
 msgstr ""
 
-#: zlibrary/download.lua:199
+#: zlibrary/download.lua:200
 msgid "This book's file type is unknown, so it cannot be downloaded."
 msgstr ""
 
-#: zlibrary/download.lua:206 zlibrary/plugin_books.lua:166
+#: zlibrary/download.lua:207 zlibrary/plugin_books.lua:166
 #: zlibrary/plugin_books.lua:223 zlibrary/ui_settings.lua:288
 msgid "Book details"
 msgstr ""
 
-#: zlibrary/download.lua:237
+#: zlibrary/download.lua:238
 msgid "Book identifiers missing. Cannot download."
 msgstr ""
 
-#: zlibrary/download.lua:278
+#: zlibrary/download.lua:279
 #, lua-format
 msgid "Cannot create downloads directory: %s"
 msgstr ""
 
-#: zlibrary/download.lua:376
+#: zlibrary/download.lua:377
 #, lua-format
 msgid ""
 "Couldn't create the folder for \"%s\". The book is in the download folder."
 msgstr ""
 
-#: zlibrary/download.lua:385
+#: zlibrary/download.lua:386
 #, lua-format
 msgid "Moved to \"%s\"."
 msgstr ""
 
-#: zlibrary/download.lua:390
+#: zlibrary/download.lua:391
 #, lua-format
 msgid "Couldn't move the book into \"%s\". It's in the download folder."
 msgstr ""
 
-#: zlibrary/download.lua:408
+#: zlibrary/download.lua:409
 msgid "Could not open reader UI."
 msgstr ""
 
-#: zlibrary/download.lua:434 zlibrary/download.lua:500
-#: zlibrary/download.lua:512 zlibrary/download.lua:518
+#: zlibrary/download.lua:433 zlibrary/download.lua:499
+#: zlibrary/download.lua:511 zlibrary/download.lua:517
 msgid "Download failed: Unknown error"
 msgstr ""
 
-#: zlibrary/download.lua:457 zlibrary/ui_settings.lua:318
+#: zlibrary/download.lua:456 zlibrary/ui_settings.lua:318
 msgid "Book download"
 msgstr ""
 
-#: zlibrary/download.lua:461
+#: zlibrary/download.lua:460
 msgid "Retrying download… (tap to cancel)"
 msgstr ""
 
-#: zlibrary/download.lua:511
+#: zlibrary/download.lua:510
 msgid "Download cancelled."
 msgstr ""
 
-#: zlibrary/multisearch_dialog.lua:309 zlibrary/ui_search.lua:334
+#: zlibrary/multisearch_dialog.lua:336 zlibrary/ui_search.lua:334
 msgid "Unknown Author"
 msgstr ""
 
-#: zlibrary/multisearch_dialog.lua:477
+#: zlibrary/multisearch_dialog.lua:504
 msgid "Author"
 msgstr ""
 
-#: zlibrary/multisearch_dialog.lua:525 zlibrary/plugin_menu.lua:287
+#: zlibrary/multisearch_dialog.lua:552 zlibrary/plugin_menu.lua:287
 #: zlibrary/ui_search.lua:245
 msgid "Search"
 msgstr ""

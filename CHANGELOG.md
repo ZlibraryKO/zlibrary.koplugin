@@ -6,6 +6,22 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.66
+
+### Fixed
+
+**Back closes Most popular, Recommended and My books without crashing.** On devices with a touch
+screen and a Back key, such as Android with its back button, Back closed only the list inside the
+window. The empty window stayed on screen, and KOReader crashed the next time it redrew it, for
+example after closing a dialog. Back now closes the whole window, as it already did on devices
+without a touch screen.
+
+**New downloads show up in other library views right away.** After a download that you don't open
+straight away, the plugin used to refresh only KOReader's file browser. Library plugins such as
+Bookshelf kept showing their old list until they rescanned on their own. The plugin now tells
+KOReader that the library changed, so the file browser and those plugins update at once. Thanks to
+ZahinTapadar (#277).
+
 ## 1.0.65
 
 ### New

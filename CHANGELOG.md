@@ -17,6 +17,13 @@ hard reset or crash in that time, after "Update installed", could leave a plugin
 empty, and you had to install it again by hand and sign in again. The update is now written to
 storage before it replaces the installed version, which takes about a tenth of a second.
 
+### Internal
+
+The credentials dialog keeps track of its own list of waiting actions. Before, a dialog that had
+already been replaced by a newer one, and was closed only afterwards, could answer the newer
+dialog's actions and let a second dialog open. Nothing in KOReader currently closes a dialog that
+way, so this was not seen in use; a model of the sign-in flow found it.
+
 ## 1.0.66
 
 ### Fixed

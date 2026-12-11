@@ -10,6 +10,7 @@ local Config = require("zlibrary.config")
 local Ui = require("zlibrary.ui")
 local DataStorage = require("datastorage")
 local AsyncHelper = require("zlibrary.async_helper")
+local ffi = require("ffi")
 local ffiUtil = require("ffi/util")
 local Device = require("device")
 local Download = require("zlibrary.download")
@@ -240,6 +241,20 @@ local function _removeTree(path)
     return os.remove(path) and true or false
 end
 
+-- Write everything still waiting in the page cache to storage: libc's sync(), which every
+-- platform KOReader runs on has and which flushes every filesystem -- also the FAT under a
+-- Kindle's FUSE layer, where an fsync of each file would depend on the FUSE daemon. Not the
+-- `sync` program: it is the same call, but not every Android ships it. That stays as the
+-- fallback should the FFI call be unavailable. Returns true, or false and why.
+local function _flushToStorage()
+    pcall(ffi.cdef, "void sync(void);") -- already declared (by KOReader, or an earlier call) is fine
+    local ok, err = pcall(function() ffi.C.sync() end)
+    if ok then return true end
+    local status = os.execute("sync")
+    if status == 0 then return true end
+    return false, tostring(err) .. "; sync status: " .. tostring(status)
+end
+
 -- The archive holds plugins/zlibrary.koplugin/...; these are paths inside it.
 local ZIP_PLUGIN_DIR = "plugins/zlibrary.koplugin"
 local CREDENTIALS_IN_ZIP = ZIP_PLUGIN_DIR .. "/zlibrary_credentials.lua"
@@ -322,6 +337,17 @@ function Ota.installUpdate(zip_filepath, plugin_base_path)
         if copy_err then
             return fail("Could not carry over " .. Config.CREDENTIALS_FILENAME .. ": " .. tostring(copy_err))
         end
+    end
+
+    -- Write the new tree to storage before swapping it in. On a Kindle the plugin folder is FAT
+    -- under a FUSE layer: no journal, and dirty data waits up to 30 seconds, so without this a
+    -- hard reset just after "Update installed" can leave renamed directories whose files never
+    -- reached the disk -- empty or garbage, credentials included -- and the fsck at the next boot
+    -- repairs directory entries, not contents. About a tenth of a second for a whole release.
+    -- Not flushed means not safe to swap, so a failure here keeps the installed release.
+    local flushed, flush_err = _flushToStorage()
+    if not flushed then
+        return fail("Could not write the update to storage: " .. tostring(flush_err))
     end
 
     -- The swap. Between the two renames there is no plugin directory at all, so the second one

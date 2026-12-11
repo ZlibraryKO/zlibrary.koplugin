@@ -6,6 +6,17 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.67
+
+### Fixed
+
+**An update survives the e-reader losing power right after it installs.** The update was written
+next to the installed plugin and swapped in, but it could still be waiting in memory: on a Kindle
+the plugin folder is a FAT drive, where data waits up to 30 seconds before it reaches storage. A
+hard reset or crash in that time, after "Update installed", could leave a plugin whose files were
+empty, and you had to install it again by hand and sign in again. The update is now written to
+storage before it replaces the installed version, which takes about a tenth of a second.
+
 ## 1.0.66
 
 ### Fixed

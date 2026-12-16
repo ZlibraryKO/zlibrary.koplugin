@@ -95,6 +95,14 @@ r.check("the block still holds just before the TTL",
 r.check("the block expires once the TTL passes",
         Config.isMirrorBlocked("https://tw.101d.by", NOW + Config.BLOCKED_MIRROR_TTL + 1) == false,
         "still blocked after the TTL -- a recovered mirror would be shunned forever")
+-- Z-library moves its browser checks between domains and back (1lib.sk and z-library.sk were
+-- fenced in July 2026 and answered again by December), so a block lasts weeks, not months.
+r.check("a mirror blocked 15 days ago is tried again",
+        Config.isMirrorBlocked("https://tw.101d.by", NOW + 15 * 24 * 3600) == false,
+        "still blocked after 15 days -- a mirror whose fence has moved on stays unused")
+r.check("but one blocked a day ago is still skipped",
+        Config.isMirrorBlocked("https://tw.101d.by", NOW + 24 * 3600) == true,
+        "a block that lasts under a day sends every sweep back into the same fence")
 
 -- ---------------------------------------------------------------- getSeedUrls drops blocked mirrors
 -- getSeedUrls checks against real os.time(), so mark without an injected timestamp (a fresh block).

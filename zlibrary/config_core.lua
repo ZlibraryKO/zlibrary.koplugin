@@ -49,12 +49,13 @@ Config.SETTINGS_BLOCKED_MIRRORS_KEY = "zlibrary_blocked_mirrors"
 Config.CREDENTIALS_FILENAME = "zlibrary_credentials.lua"
 
 -- How long a mirror that answered a request with a bot-check page stays skipped by discovery.
--- Deliberately long: a mirror put behind a WAF tends to stay there, and re-selecting it sooner just
--- reproduces the failed request the user already saw. The cost of over-skipping a mirror that has
--- since recovered is small -- there are dozens of other seeds plus the dynamic domain list, and
--- getSeedUrls falls back to the blocked ones if every candidate is blocked -- so err towards a long
--- block rather than a short one. Not permanent, so a recovered mirror is eventually retried.
-Config.BLOCKED_MIRROR_TTL = 180 * 24 * 3600 -- ~6 months
+-- Two weeks. It was six months, on the idea that a mirror put behind a WAF stays there, but
+-- Z-library moves its browser checks between domains and back: 1lib.sk and z-library.sk were behind
+-- DiamWall in July 2026 and answered the API again by December. Retrying sooner is cheap -- discovery
+-- runs only when the current mirror fails, and a mirror still fenced costs one failed health check
+-- before it is marked again -- while a long block keeps a recovered mirror out for months. Long
+-- enough that a sweep does not keep walking into the same fence.
+Config.BLOCKED_MIRROR_TTL = 14 * 24 * 3600 -- 14 days
 
 Config.DEFAULT_DOWNLOAD_DIR_FALLBACK = G_reader_settings:readSetting("home_dir")
              or require("apps/filemanager/filemanagerutil").getDefaultDir()

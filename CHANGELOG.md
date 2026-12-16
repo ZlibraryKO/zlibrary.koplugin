@@ -24,6 +24,11 @@ account it asks you to sign in first, and when Z-library refuses an expired sign
 again once and fetches the filtered list. The unfiltered list still shows when that does not help.
 Without filters, Most popular needs no account, as before.
 
+**A server that was blocked by a browser check is tried again after two weeks, not six months.**
+When a Z-library server answers with a "verifying your browser" page instead of the API, the
+plugin skips it when looking for a working server. Z-library moves these checks between its
+servers and back again, so a server could work again long before the plugin tried it.
+
 ### Internal
 
 The credentials dialog keeps track of its own list of waiting actions. Before, a dialog that had

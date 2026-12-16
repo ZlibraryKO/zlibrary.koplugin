@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 18:56+0000\n"
+"POT-Creation-Date: 2026-12-16 17:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,7 +38,7 @@ msgstr ""
 #: zlibrary/api_account.lua:243 zlibrary/api_account.lua:286
 #: zlibrary/api_account.lua:329 zlibrary/api_account.lua:386
 #: zlibrary/api_account.lua:452 zlibrary/api_books.lua:175
-#: zlibrary/api_books.lua:263 zlibrary/api_books.lua:356
+#: zlibrary/api_books.lua:263 zlibrary/api_books.lua:361
 msgid "Z-library server URL not configured."
 msgstr ""
 
@@ -79,7 +79,7 @@ msgid "API returned an error for booklists."
 msgstr ""
 
 #: zlibrary/api_account.lua:165 zlibrary/multisearch_dialog.lua:335
-#: zlibrary/plugin_browse.lua:270
+#: zlibrary/plugin_browse.lua:282
 msgid "Untitled"
 msgstr ""
 
@@ -209,52 +209,52 @@ msgstr ""
 msgid "API returned an error for most popular books."
 msgstr ""
 
-#: zlibrary/api_books.lua:306 zlibrary/api_books.lua:408
+#: zlibrary/api_books.lua:311 zlibrary/api_books.lua:413
 #: zlibrary/api_downloads.lua:203
 msgid "Z-library server URL not configured or book identifiers missing."
 msgstr ""
 
-#: zlibrary/api_books.lua:329
+#: zlibrary/api_books.lua:334
 msgid "Failed to fetch book details (no response body)."
 msgstr ""
 
-#: zlibrary/api_books.lua:335
+#: zlibrary/api_books.lua:340
 msgid "Failed to parse book details response."
 msgstr ""
 
-#: zlibrary/api_books.lua:340
+#: zlibrary/api_books.lua:345
 msgid "API returned an error for book details."
 msgstr ""
 
-#: zlibrary/api_books.lua:346
+#: zlibrary/api_books.lua:351
 msgid "Failed to process book details."
 msgstr ""
 
-#: zlibrary/api_books.lua:378
+#: zlibrary/api_books.lua:383
 msgid "Failed to fetch similar books (no response body)."
 msgstr ""
 
-#: zlibrary/api_books.lua:384
+#: zlibrary/api_books.lua:389
 msgid "Failed to parse similar books response."
 msgstr ""
 
-#: zlibrary/api_books.lua:389
+#: zlibrary/api_books.lua:394
 msgid "API returned an error for similar books."
 msgstr ""
 
-#: zlibrary/api_books.lua:400 zlibrary/plugin_books.lua:256
+#: zlibrary/api_books.lua:405 zlibrary/plugin_books.lua:256
 msgid "Book ID is required."
 msgstr ""
 
-#: zlibrary/api_books.lua:437
+#: zlibrary/api_books.lua:442
 msgid "Failed to fetch book comments (no response body)."
 msgstr ""
 
-#: zlibrary/api_books.lua:445
+#: zlibrary/api_books.lua:450
 msgid "Failed to parse book comments response."
 msgstr ""
 
-#: zlibrary/api_books.lua:452
+#: zlibrary/api_books.lua:457
 msgid "API returned an error for book comments."
 msgstr ""
 
@@ -623,97 +623,97 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: zlibrary/ota.lua:98 zlibrary/ui_core.lua:223
+#: zlibrary/ota.lua:99 zlibrary/ui_core.lua:223
 msgid "A download is running. Restart KOReader once it has finished."
 msgstr ""
 
-#: zlibrary/ota.lua:263
+#: zlibrary/ota.lua:278
 msgid "Update failed: Could not determine where to install the plugin."
 msgstr ""
 
-#: zlibrary/ota.lua:274 zlibrary/ota.lua:292
+#: zlibrary/ota.lua:289 zlibrary/ota.lua:307
 msgid "Update installation failed."
 msgstr ""
 
-#: zlibrary/ota.lua:278
+#: zlibrary/ota.lua:293
 msgid "Installing update..."
 msgstr ""
 
-#: zlibrary/ota.lua:412
+#: zlibrary/ota.lua:438
 msgid "Update check failed: Could not determine plugin location."
 msgstr ""
 
-#: zlibrary/ota.lua:417
+#: zlibrary/ota.lua:443
 #, lua-format
 msgid ""
 "Unsupported plugin path for OTA update: %s. Only 'plugins/zlibrary.koplugin' "
 "is supported."
 msgstr ""
 
-#: zlibrary/ota.lua:427
+#: zlibrary/ota.lua:453
 msgid "Checking for updates..."
 msgstr ""
 
-#: zlibrary/ota.lua:433
+#: zlibrary/ota.lua:459
 msgid "Failed to check for updates. Please check your internet connection."
 msgstr ""
 
-#: zlibrary/ota.lua:456
+#: zlibrary/ota.lua:482
 msgid "Could not find update information (invalid data format)."
 msgstr ""
 
-#: zlibrary/ota.lua:465
+#: zlibrary/ota.lua:491
 msgid "Could not find update version information."
 msgstr ""
 
-#: zlibrary/ota.lua:472
+#: zlibrary/ota.lua:498
 msgid "Could not understand the update version format."
 msgstr ""
 
-#: zlibrary/ota.lua:479
+#: zlibrary/ota.lua:505
 msgid "Could not find update files."
 msgstr ""
 
-#: zlibrary/ota.lua:486
+#: zlibrary/ota.lua:512
 msgid "Could not find a download link for the update."
 msgstr ""
 
-#: zlibrary/ota.lua:508
+#: zlibrary/ota.lua:534
 #, lua-format
 msgid "You are already on the latest version (%s) or newer."
 msgstr ""
 
-#: zlibrary/ota.lua:510
+#: zlibrary/ota.lua:536
 #, lua-format
 msgid ""
 "Could not determine your current version, but the latest is %s. If you "
 "recently updated, you might be up-to-date."
 msgstr ""
 
-#: zlibrary/ota.lua:517
+#: zlibrary/ota.lua:543
 #, lua-format
 msgid "New version available: %s (you have %s). Download and install?"
 msgstr ""
 
-#: zlibrary/ota.lua:519
+#: zlibrary/ota.lua:545
 msgid "an older version"
 msgstr ""
 
-#: zlibrary/ota.lua:520
+#: zlibrary/ota.lua:546
 msgid ""
 "You can keep reading and downloading: the new version starts the next time "
 "KOReader restarts."
 msgstr ""
 
-#: zlibrary/ota.lua:529
+#: zlibrary/ota.lua:555
 msgid "Update available"
 msgstr ""
 
-#: zlibrary/ota.lua:531
+#: zlibrary/ota.lua:557
 msgid "Update"
 msgstr ""
 
-#: zlibrary/ota.lua:532 zlibrary/ui_books.lua:37 zlibrary/ui_books.lua:44
+#: zlibrary/ota.lua:558 zlibrary/ui_books.lua:37 zlibrary/ui_books.lua:44
 #: zlibrary/ui_books.lua:55 zlibrary/ui_books.lua:62
 #: zlibrary/ui_categories.lua:66 zlibrary/ui_categories.lua:277
 #: zlibrary/ui_core.lua:364 zlibrary/ui_pickers.lua:184
@@ -725,11 +725,11 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: zlibrary/ota.lua:545
+#: zlibrary/ota.lua:571
 msgid "Downloading update..."
 msgstr ""
 
-#: zlibrary/ota.lua:561
+#: zlibrary/ota.lua:587
 msgid "Download failed. Please try again later."
 msgstr ""
 
@@ -753,7 +753,7 @@ msgstr ""
 msgid "Failed to remove book from downloaded"
 msgstr ""
 
-#: zlibrary/plugin_books.lua:52 zlibrary/plugin_browse.lua:227
+#: zlibrary/plugin_books.lua:52 zlibrary/plugin_browse.lua:239
 msgid "Remove from downloaded"
 msgstr ""
 
@@ -762,8 +762,8 @@ msgid "Book removed from downloaded, please refresh"
 msgstr ""
 
 #: zlibrary/plugin_books.lua:68 zlibrary/plugin_books.lua:99
-#: zlibrary/plugin_books.lua:129 zlibrary/plugin_browse.lua:137
-#: zlibrary/plugin_browse.lua:287 zlibrary/plugin_browse.lua:341
+#: zlibrary/plugin_books.lua:129 zlibrary/plugin_browse.lua:149
+#: zlibrary/plugin_browse.lua:299 zlibrary/plugin_browse.lua:353
 msgid "API returned an error, please try again"
 msgstr ""
 
@@ -815,99 +815,99 @@ msgstr ""
 msgid "No comments to display"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:49
+#: zlibrary/plugin_browse.lua:56
 msgid "Fetching most popular books..."
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:50
+#: zlibrary/plugin_browse.lua:57
 msgid "Failed to fetch most popular books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:51
+#: zlibrary/plugin_browse.lua:58
 msgid "Most popular books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:70 zlibrary/plugin_menu.lua:293
+#: zlibrary/plugin_browse.lua:82 zlibrary/plugin_menu.lua:293
 msgid "Recommended"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:76
+#: zlibrary/plugin_browse.lua:88
 msgid "Fetching recommended books..."
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:77
+#: zlibrary/plugin_browse.lua:89
 msgid "Failed to fetch recommended books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:78 zlibrary/ui_settings.lua:298
+#: zlibrary/plugin_browse.lua:90 zlibrary/ui_settings.lua:298
 msgid "Recommended books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:152 zlibrary/plugin_browse.lua:178
+#: zlibrary/plugin_browse.lua:164 zlibrary/plugin_browse.lua:190
 msgid "Z-library My Books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:185
+#: zlibrary/plugin_browse.lua:197
 msgid "Favorites"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:195
+#: zlibrary/plugin_browse.lua:207
 msgid "Getting your favorites..."
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:196
+#: zlibrary/plugin_browse.lua:208
 msgid "Failed to fetch favorite books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:197
+#: zlibrary/plugin_browse.lua:209
 msgid "Favorite books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:217
+#: zlibrary/plugin_browse.lua:229
 msgid "Downloaded"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:239
+#: zlibrary/plugin_browse.lua:251
 msgid "Getting your downloaded..."
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:240
+#: zlibrary/plugin_browse.lua:252
 msgid "Failed to fetch downloaded books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:241
+#: zlibrary/plugin_browse.lua:253
 msgid "Downloaded books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:262 zlibrary/plugin_browse.lua:283
+#: zlibrary/plugin_browse.lua:274 zlibrary/plugin_browse.lua:295
 msgid "Booklists"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:281
+#: zlibrary/plugin_browse.lua:293
 msgid "Getting your booklists..."
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:282
+#: zlibrary/plugin_browse.lua:294
 msgid "Failed to fetch booklists"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:293
+#: zlibrary/plugin_browse.lua:305
 msgid "You have no booklists yet"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:335
+#: zlibrary/plugin_browse.lua:347
 msgid "Getting booklist books..."
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:336
+#: zlibrary/plugin_browse.lua:348
 msgid "Failed to fetch booklist books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:337
+#: zlibrary/plugin_browse.lua:349
 msgid "Booklist books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:349
+#: zlibrary/plugin_browse.lua:361
 msgid "This booklist is empty"
 msgstr ""
 
@@ -919,7 +919,7 @@ msgstr ""
 msgid "Set credentials"
 msgstr ""
 
-#: zlibrary/plugin_menu.lua:53 zlibrary/plugin_signin.lua:156
+#: zlibrary/plugin_menu.lua:53 zlibrary/plugin_signin.lua:159
 msgid "Login successful!"
 msgstr ""
 
@@ -1075,54 +1075,54 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-#: zlibrary/plugin_requests.lua:122
+#: zlibrary/plugin_requests.lua:140
 msgid "Operation"
 msgstr ""
 
-#: zlibrary/plugin_requests.lua:144
+#: zlibrary/plugin_requests.lua:162
 msgid "No books match the selected search languages and formats"
 msgstr ""
 
-#: zlibrary/plugin_requests.lua:146
+#: zlibrary/plugin_requests.lua:164
 msgid "No books found, please try again"
 msgstr ""
 
-#: zlibrary/plugin_search.lua:69
+#: zlibrary/plugin_search.lua:88
 #, lua-format
 msgid "Searching for \"%s\"..."
 msgstr ""
 
-#: zlibrary/plugin_search.lua:127
+#: zlibrary/plugin_search.lua:141
 #, lua-format
 msgid "No results found for \"%s\"."
 msgstr ""
 
-#: zlibrary/plugin_search.lua:191
+#: zlibrary/plugin_search.lua:205
 #, lua-format
 msgid "Loading more results (Page %s)..."
 msgstr ""
 
-#: zlibrary/plugin_search.lua:213 zlibrary/plugin_search.lua:242
+#: zlibrary/plugin_search.lua:227 zlibrary/plugin_search.lua:256
 msgid "Failed to load more results"
 msgstr ""
 
-#: zlibrary/plugin_search.lua:234
+#: zlibrary/plugin_search.lua:248
 msgid "No more results found."
 msgstr ""
 
-#: zlibrary/plugin_signin.lua:138 zlibrary/plugin_signin.lua:247
+#: zlibrary/plugin_signin.lua:141 zlibrary/plugin_signin.lua:251
 msgid "Logging in..."
 msgstr ""
 
-#: zlibrary/plugin_signin.lua:172
+#: zlibrary/plugin_signin.lua:175
 msgid "Credentials saved, but they could not be checked right now."
 msgstr ""
 
-#: zlibrary/plugin_signin.lua:219
+#: zlibrary/plugin_signin.lua:223
 msgid "Please set both username and password first."
 msgstr ""
 
-#: zlibrary/plugin_signin.lua:267 zlibrary/ui_settings.lua:268
+#: zlibrary/plugin_signin.lua:271 zlibrary/ui_settings.lua:268
 msgid "Sign-in"
 msgstr ""
 

@@ -50,6 +50,7 @@ local EXPECTED = {
     "showBooklistDialog",
     "showMultiSearchDialog",
     "showMyBooksDialog",
+    "_signInAgainForSearch",
     "_teardown",
     "unfavoriteBook",
     "_verifyCredentials",

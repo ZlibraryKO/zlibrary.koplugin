@@ -44,6 +44,13 @@ function Zlibrary:showMultiSearchDialog(def_position, def_search_input)
             -- page of 100, and says so by never reporting more (has_more_results stays nil).
             enable_pagination = true,
             callback = function(widget, page, is_refresh)
+                local languages, extensions = Config.getSearchLanguages(), Config.getSearchExtensions()
+                -- With language or format filters the list is a search, and since 2026-12-16
+                -- Z-library refuses a search without a session even with the source header. So,
+                -- like a search: ask for an account first, and sign in again once when refused.
+                -- Without filters it is Z-library's own list, which needs no account.
+                local is_search = (type(languages) == "table" and #languages > 0)
+                    or (type(extensions) == "table" and #extensions > 0)
                 self:_fetchBookList({
                     api_method = Api.getMostPopularBooks,
                     loading_text_key = T("Fetching most popular books..."),
@@ -63,9 +70,14 @@ function Zlibrary:showMultiSearchDialog(def_position, def_search_input)
                             widget:appendBatchDataAndReload(books)
                         end
                     end,
-                    requires_auth = false,
+                    searchAnswer = function(api_result)
+                        if type(api_result) ~= "table" then return false end
+                        local refused = api_result.search_refused == true
+                        return api_result.filtered == true or refused, refused
+                    end,
+                    requires_auth = is_search,
                     cancellable = true,
-                }, Config.getSearchLanguages(), Config.getSearchExtensions(), page)
+                }, languages, extensions, page)
             end}, {
                 text = T("Recommended"),
                 cache_key = "recommended",

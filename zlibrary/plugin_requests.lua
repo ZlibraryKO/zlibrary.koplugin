@@ -75,6 +75,24 @@ function Zlibrary:_requestDispatcher(options, ...)
 
         local on_success = function(api_result)
 
+            -- A list that runs a search (Most popular with filters) is refused like one, with
+            -- "Access denied" for a stale session, and gets the same one sign-in as a search
+            -- (see _signInAgainForSearch). options.searchAnswer(api_result) returns whether the
+            -- answer came from a search and whether it was refused.
+            if options.searchAnswer then
+                local searched, refused = options.searchAnswer(api_result)
+                if searched and self:_signInAgainForSearch(refused, user_session, retry_on_auth_error) then
+                    Ui.closeMessage(loading_msg)
+                    logger.dbg(string.format("Zlibrary:%s - search refused, signing in again once", options.log_context))
+                    self:login(function(login_ok)
+                        if login_ok then
+                            attemptFetch(false)
+                        end
+                    end)
+                    return
+                end
+            end
+
             if has_valid_api_result then
                 local ok, error_msg = options.hasValidApiResult(api_result)
                 if not ok then

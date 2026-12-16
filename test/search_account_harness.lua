@@ -23,6 +23,7 @@ local r = support.reporter()
 local SRC = PLUGIN .. "/zlibrary/plugin_search.lua"
 local helper = support.extract_block(SRC,
     "(\nlocal function _canSignInAgain%(.-\nlocal function _mayRenewSessionFor%(.-\nend\n)")
+local decide = support.extract_block(SRC, "(\nfunction Zlibrary:_signInAgainForSearch%(.-\nend\n)")
 local perform = support.extract_block(SRC, "(\nfunction Zlibrary:performSearch%(.-\nend\n)")
 
 local DENIED = { error = "Z-library refused the search.", api_error = "Access denied", status_code = 400 }
@@ -95,7 +96,7 @@ local function newRig(opts)
         end
     end }
 
-    local chunk = assert(loadstring("local Zlibrary = {}\n" .. helper .. perform .. "return Zlibrary",
+    local chunk = assert(loadstring("local Zlibrary = {}\n" .. helper .. decide .. perform .. "return Zlibrary",
                                     "=performSearch"))
     setfenv(chunk, env)
     local Z = chunk()

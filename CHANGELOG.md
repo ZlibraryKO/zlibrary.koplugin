@@ -17,6 +17,13 @@ hard reset or crash in that time, after "Update installed", could leave a plugin
 empty, and you had to install it again by hand and sign in again. The update is now written to
 storage before it replaces the installed version, which takes about a tenth of a second.
 
+**Most popular keeps your language and format filters when your sign-in has expired.** With
+filters set, Most popular is a search, and since 2026-12-16 Z-library refuses a search without a
+valid sign-in. The tab then showed the unfiltered list. It now works like a search: without an
+account it asks you to sign in first, and when Z-library refuses an expired sign-in it signs in
+again once and fetches the filtered list. The unfiltered list still shows when that does not help.
+Without filters, Most popular needs no account, as before.
+
 ### Internal
 
 The credentials dialog keeps track of its own list of waiting actions. Before, a dialog that had

@@ -38,6 +38,25 @@ local function _mayRenewSessionFor(plugin, user_session)
         and user_session.user_key == plugin._search_refused_session_key)
 end
 
+-- For every answer to a request that runs a search -- performSearch, and Most popular with
+-- language or format filters, which is a search too -- whether to sign in again and repeat it.
+-- refused: the answer was "Access denied"; may_renew: this is the first try, not the repeat after
+-- a sign-in. Keeps the guard above in one place: a session refused straight after its sign-in is
+-- remembered, and forgotten again once a search is answered.
+function Zlibrary:_signInAgainForSearch(refused, user_session, may_renew)
+    if not refused then
+        self._search_refused_session_key = nil
+        return false
+    end
+    if may_renew and _mayRenewSessionFor(self, user_session) then return true end
+    if not may_renew then
+        -- Refused with the session a sign-in has just handed out: the server is refusing
+        -- searches, not this session.
+        self._search_refused_session_key = user_session and user_session.user_key
+    end
+    return false
+end
+
 function Zlibrary:performSearch(query)
     -- Before the network gate, like the account gate in _requestDispatcher: search needs an
     -- account since 2026-11-26, and asking needs no radio.
@@ -87,7 +106,7 @@ function Zlibrary:performSearch(query)
         local on_success
         on_success = function(api_result)
             if api_result.refused then
-                if may_renew_session and _mayRenewSessionFor(self, user_session) then
+                if self:_signInAgainForSearch(true, user_session, may_renew_session) then
                     Ui.closeMessage(loading_msg)
                     logger.dbg("Zlibrary:performSearch - search refused, signing in again once")
                     self:login(function(login_ok)
@@ -96,11 +115,6 @@ function Zlibrary:performSearch(query)
                         end
                     end)
                     return
-                end
-                if not may_renew_session then
-                    -- Refused with the session a sign-in has just handed out: the server is
-                    -- refusing searches, not this session.
-                    self._search_refused_session_key = user_session and user_session.user_key
                 end
                 -- Nothing to sign in with: the session is what stopped working, so say that rather
                 -- than blame Z-library.
@@ -120,7 +134,7 @@ function Zlibrary:performSearch(query)
             end
 
             -- Answered, even if with nothing: a later refusal is worth a sign-in once more.
-            self._search_refused_session_key = nil
+            self:_signInAgainForSearch(false)
 
             if not api_result.results or #api_result.results == 0 then
                 Ui.closeMessage(loading_msg)

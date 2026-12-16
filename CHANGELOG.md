@@ -6,6 +6,36 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.67
+
+### Fixed
+
+**An update survives the e-reader losing power right after it installs.** The update was written
+next to the installed plugin and swapped in, but it could still be waiting in memory: on a Kindle
+the plugin folder is a FAT drive, where data waits up to 30 seconds before it reaches storage. A
+hard reset or crash in that time, after "Update installed", could leave a plugin whose files were
+empty, and you had to install it again by hand and sign in again. The update is now written to
+storage before it replaces the installed version, which takes about a tenth of a second.
+
+**Most popular keeps your language and format filters when your sign-in has expired.** With
+filters set, Most popular is a search, and since 2026-12-16 Z-library refuses a search without a
+valid sign-in. The tab then showed the unfiltered list. It now works like a search: without an
+account it asks you to sign in first, and when Z-library refuses an expired sign-in it signs in
+again once and fetches the filtered list. The unfiltered list still shows when that does not help.
+Without filters, Most popular needs no account, as before.
+
+**A server that was blocked by a browser check is tried again after two weeks, not six months.**
+When a Z-library server answers with a "verifying your browser" page instead of the API, the
+plugin skips it when looking for a working server. Z-library moves these checks between its
+servers and back again, so a server could work again long before the plugin tried it.
+
+### Internal
+
+The credentials dialog keeps track of its own list of waiting actions. Before, a dialog that had
+already been replaced by a newer one, and was closed only afterwards, could answer the newer
+dialog's actions and let a second dialog open. Nothing in KOReader currently closes a dialog that
+way, so this was not seen in use; a model of the sign-in flow found it.
+
 ## 1.0.66
 
 ### Fixed

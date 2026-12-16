@@ -436,6 +436,8 @@ r.check("getMostPopularBooks: the fallback's books, flagged as unfiltered, with 
         pop.error == nil and type(pop.books) == "table" and #pop.books == 1
             and pop.filters_ignored == true and not pop.filtered and not pop.has_more_results,
         "error=" .. tostring(pop.error) .. " filters_ignored=" .. tostring(pop.filters_ignored))
+r.check("getMostPopularBooks: and marked as a refused search, so the list can sign in again",
+        pop.search_refused == true, "search_refused=" .. tostring(pop.search_refused))
 pop = call("getMostPopularBooks", { UID, UKEY, { "english" } },
            { _seq = { DENIED_400, { error = "boom" } } })
 r.check("getMostPopularBooks: a failing fallback reports its own error",

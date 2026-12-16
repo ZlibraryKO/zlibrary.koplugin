@@ -75,6 +75,9 @@ function Zlibrary:_promptForCredentials(on_done)
         for _, fn in ipairs(stale) do fn(false) end
     end
     credential_prompt.waiters = { on_done }
+    -- This prompt's own list, kept from the start: the close hook settles this one, never whatever
+    -- the slot holds when the hook runs (see settle and onCloseWidget below).
+    local own_waiters = credential_prompt.waiters
 
     local saved, verified, settled = false, false, false
     -- Set synchronously in the close hook, not in settle: a verdict landing between the close and
@@ -83,11 +86,11 @@ function Zlibrary:_promptForCredentials(on_done)
     local checking = false
     local dialog
 
-    -- my_waiters is captured when the settle is scheduled, not read from the slot at run time:
-    -- in the one-tick window after UIManager:close, a new caller can already have passed through
-    -- the stale-recovery branch above, which drained these waiters and installed a fresh
-    -- prompt's list. A slot that no longer holds our list belongs to that prompt, and draining
-    -- it would resolve its callers with this prompt's answer.
+    -- settle is handed this prompt's own list and does nothing unless the slot still holds it.
+    -- Once the stale-recovery branch above has drained these waiters and installed a fresh
+    -- prompt's list -- in the one-tick window after UIManager:close, or because the dialog left
+    -- the screen without this hook and the hook runs only later -- the slot belongs to that
+    -- prompt, and draining it would resolve its callers with this prompt's answer.
     local function settle(my_waiters)
         if settled then return end
         settled = true
@@ -190,10 +193,11 @@ function Zlibrary:_promptForCredentials(on_done)
     function dialog:onCloseWidget()
         closed = true
         -- Next tick, so a resumed action paints its loading widget after UIManager has finished
-        -- tearing this dialog down rather than during it. Capture our waiter list now: by the
-        -- time the tick runs, the slot may already belong to a fresh prompt (see settle).
-        local my_waiters = credential_prompt.waiters
-        UIManager:nextTick(function() settle(my_waiters) end)
+        -- tearing this dialog down rather than during it. Our own list, not the slot's: the slot
+        -- may already belong to a fresh prompt, now or by the time the tick runs. UIManager:close
+        -- sends CloseWidget even to a dialog no longer on screen, so this can run long after the
+        -- stale branch replaced us (see settle).
+        UIManager:nextTick(function() settle(own_waiters) end)
         if inherited then return inherited(self) end
     end
 end

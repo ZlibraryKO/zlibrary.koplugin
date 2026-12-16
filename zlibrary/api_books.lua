@@ -275,10 +275,15 @@ function Api.getMostPopularBooks(user_id, user_key, languages, extensions, page)
             -- while its own most-popular list still works. The unfiltered list beats an error,
             -- so show it and say the filters were left out. Only for the first page: that list has no
             -- others, and a later page failing means the earlier ones are already on screen.
+            -- search_refused lets the browse list sign in again once and ask for the filtered
+            -- list again, as a search does; this list is what stays when that does not help.
             if res.api_error == "Access denied" and page_num == 1 then
                 logger.warn("Api.getMostPopularBooks - filtered search refused, showing the unfiltered list")
                 local fallback = _fetchUnfilteredMostPopular(url, user_id, user_key)
-                if fallback.books then fallback.filters_ignored = true end
+                if fallback.books then
+                    fallback.filters_ignored = true
+                    fallback.search_refused = true
+                end
                 return fallback
             end
             return { error = res.error }

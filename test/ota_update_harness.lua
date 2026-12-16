@@ -189,9 +189,20 @@ end
 
 local function newInstall(opts)
     opts = opts or {}
-    local rig = { finals = {}, installed_dialogs = 0, renames = 0 }
+    local rig = { finals = {}, installed_dialogs = 0, renames = 0, events = {} }
     local wrapped_os = setmetatable({
+        -- Every command, in order with the renames: the flush must come after the tree is
+        -- complete and before the installed release is moved aside.
+        execute = function(cmd)
+            if cmd == "sync" then
+                table.insert(rig.events, "sync program")
+                return opts.sync_program_status or 0
+            end
+            table.insert(rig.events, "exec")
+            return os.execute(cmd)
+        end,
         rename = function(from, to)
+            table.insert(rig.events, "rename")
             rig.renames = rig.renames + 1
             if opts.fail_rename_to and to == opts.fail_rename_to and not rig.failed_once then
                 rig.failed_once = true -- once: the restore that follows must still work
@@ -200,7 +211,26 @@ local function newInstall(opts)
             return os.rename(from, to)
         end,
     }, { __index = os })
+    -- libc's sync() through the FFI, recorded instead of called. opts.no_ffi_sync: the call
+    -- is unavailable (it raises), so the sync program is the fallback.
+    local fake_ffi = {
+        cdef = function() end,
+        C = setmetatable({}, { __index = function(_, name)
+            assert(name == "sync", "unexpected ffi.C." .. name)
+            return function()
+                if opts.no_ffi_sync then error("missing declaration for symbol 'sync'") end
+                table.insert(rig.events, "sync")
+                -- What is on disk at the flush: the staged tree, credentials included.
+                local staged = ROOT .. "/data/plugins/.zlibrary_update/plugins/zlibrary.koplugin"
+                rig.staged_at_sync = {
+                    meta = read(staged .. "/_meta.lua"),
+                    credentials = read(staged .. "/zlibrary_credentials.lua"),
+                }
+            end
+        end }),
+    }
     local env = setmetatable({
+        ffi = fake_ffi,
         logger = { dbg = function() end, info = function() end, err = function() end, warn = function() end },
         T = function(s) return s end,
         lfs = lfs,
@@ -262,6 +292,11 @@ do
     r.check("good archive: the ZIP is cleaned up", not exists(zip))
     r.check("good archive: the update-installed dialog is raised, and no error",
             rig.installed_dialogs == 1 and #rig.finals == 0)
+    r.check("good archive: the new release is flushed once, after extraction and before the first rename",
+            table.concat(rig.events, " ") == "exec sync rename rename", table.concat(rig.events, " "))
+    r.check("good archive: what was flushed is the whole new release with the reader's credentials",
+            rig.staged_at_sync and rig.staged_at_sync.meta == GOOD[P .. "_meta.lua"]
+                and rig.staged_at_sync.credentials == "MINE")
     r.check("good archive: as the install moment, naming the version now on disk",
             rig.installed_opts and rig.installed_opts.just_installed == true
                 and rig.installed_version == "1.0.2", tostring(rig.installed_version))
@@ -332,6 +367,30 @@ do
     r.check("swap fails half way: reports an error", result.error ~= nil and not result.success)
     untouched(live, "swap fails half way")
     no_leftovers(data, "swap fails half way")
+end
+
+-- No sync() through the FFI: the sync program flushes instead.
+do
+    local zip = build_zip("good7", GOOD)
+    local data, live = install_old()
+    local rig = newInstall({ no_ffi_sync = true })
+    local result = rig.Ota.installUpdate(zip, live .. "/")
+    r.check("no FFI sync: the sync program flushes, before the first rename, and the install succeeds",
+            result.success == true and table.concat(rig.events, " ") == "exec sync program rename rename",
+            table.concat(rig.events, " ") .. " " .. tostring(result.error))
+end
+
+-- The flush failing both ways: nothing may be swapped in that might not be on disk.
+do
+    local zip = build_zip("good6", GOOD)
+    local data, live = install_old()
+    local rig = newInstall({ no_ffi_sync = true, sync_program_status = 127 })
+    local result = rig.Ota.installUpdate(zip, live .. "/")
+    r.check("flush fails: reports an error", result.error ~= nil and not result.success, tostring(result.error))
+    r.check("flush fails: shows an error message", #rig.finals == 1 and rig.finals[1].is_error == true)
+    r.check("flush fails: nothing is renamed", rig.renames == 0, tostring(rig.renames))
+    untouched(live, "flush fails")
+    no_leftovers(data, "flush fails")
 end
 
 -- A plugin directory that is a link to a checkout is not swapped, and the checkout survives.

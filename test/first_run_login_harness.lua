@@ -593,6 +593,46 @@ do
             "second: " .. #second .. " " .. tostring(second[1]))
 end
 
+-- ------------------------------------- a stale dialog closed late must not resolve the next prompt
+--
+-- The other way round from the case above: here the old dialog's close hook has not run at all
+-- when the stale branch replaces it, and runs only after the new dialog is up. UIManager:close
+-- sends CloseWidget before it looks for the widget on the stack, so closing a dialog that already
+-- left the screen (closeAllDialogs does) still reaches the hook. A hook that captured whatever list
+-- the slot held at that moment would settle the new prompt's callers with the old answer and free
+-- the slot under the new dialog, letting a third caller open a second one. Found by the sign-in
+-- model (formal/SignIn.tla, vanish + late hook).
+do
+    local rig = newRig()
+    local first, second, third = {}, {}, {}
+    rig.Z:_promptForCredentials(function(ok) table.insert(first, ok) end)
+    local old_dialog = rig.last_dialog
+
+    rig.widget_shown = false            -- gone from the screen, the hook did not run
+    rig.Z:_promptForCredentials(function(ok) table.insert(second, ok) end)
+    rig.widget_shown = true             -- the new dialog is on screen
+    r.check("late close: the stale prompt was replaced", rig.dialogs_opened == 2 and #first == 1,
+            "opened " .. rig.dialogs_opened .. ", first resolved " .. #first .. " time(s)")
+
+    old_dialog:onCloseWidget()          -- the old dialog's hook, late
+    rig.drainTicks()
+    r.check("late close: the new prompt's caller is not resolved by the old dialog",
+            #second == 0, "resolved " .. #second .. " time(s) with the old prompt's answer")
+    r.check("late close: the new prompt keeps its slot",
+            rig.state.waiters ~= nil and rig.state.dialog == rig.last_dialog,
+            "slot released under the dialog on screen")
+
+    rig.Z:_promptForCredentials(function(ok) table.insert(third, ok) end)
+    r.check("late close: a further caller queues instead of opening a second dialog",
+            rig.dialogs_opened == 2, "opened " .. rig.dialogs_opened .. " dialogs")
+
+    rig.last_dialog:onCloseWidget()
+    rig.drainTicks()
+    r.check("late close: closing the new dialog resolves both of its callers once",
+            #second == 1 and #third == 1 and second[1] == false and third[1] == false,
+            "second: " .. #second .. ", third: " .. #third)
+end
+
 -- ---------------------------------------------------------------- a dialog that never opened
 do
     local rig = newRig({ dialog_fails = true })

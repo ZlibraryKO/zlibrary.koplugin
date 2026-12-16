@@ -80,7 +80,7 @@ local search_code = strip_comments(search)
 
 r.check("the first search signs in again only behind its one-shot guard",
         count(search_code, "self:login(") == 2
-            and search_code:find("if may_renew_session and _mayRenewSessionFor(self, user_session) then", 1, true) ~= nil
+            and search_code:find("if self:_signInAgainForSearch(true, user_session, may_renew_session) then", 1, true) ~= nil
             and search_code:find("attemptSearch(false)", 1, true) ~= nil,
         "performSearch's sign-in is no longer the account gate plus one guarded re-sign-in")
 r.check("and never classifies its error as an auth failure",

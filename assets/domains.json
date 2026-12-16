@@ -7,6 +7,13 @@
     {"domain": "articles.sk", "contentAvailable": true, "isRedirector": false},
     {"domain": "proxy.zlibraryproxies.workers.dev", "contentAvailable": true, "isRedirector": false},
     {"domain": "z-lib.sk"},
+    {"domain": "z-library.im"},
+    {"domain": "z-library.website"},
+    {"domain": "z-library.qa"},
+    {"domain": "z-lib.by"},
+    {"domain": "zlib.bz"},
+    {"domain": "library-access.sk"},
+    {"domain": "go-to-library.sk"},
     {"domain": "z-lib.fm"},
     {"domain": "z-lib.gd"},
     {"domain": "z-lib.gl"},
@@ -30,10 +37,6 @@
     {"domain": "lexlib.fi"},
     {"domain": "lexlib.tw"},
     {"domain": "bookabooki.fi"},
-    {"domain": "bookabooki.tw"},
-    {"domain": "1lib.su"},
-    {"domain": "zlib.by"},
-    {"domain": "101ml.su"},
-    {"domain": "zlib.re"}
+    {"domain": "bookabooki.tw"}
   ]
 }

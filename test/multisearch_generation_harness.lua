@@ -277,6 +277,7 @@ local popular_block = support.extract_block(support.plugin_class_files(PLUGIN),
 local popular_requests, popular_notices
 local function popular_toggle(total, filters_ignored)
     local env = {
+        type = type,
         T = function(s) return s end,
         Ui = { showInfoMessage = function(text) popular_notices[#popular_notices + 1] = text end },
         Api = { getMostPopularBooks = "api_method" },

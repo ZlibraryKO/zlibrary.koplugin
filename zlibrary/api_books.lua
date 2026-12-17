@@ -34,6 +34,17 @@ local function _searchRefusedText()
     return T("Z-library refused the search. Z-library has changed something on its side; if a fix is out, Check for updates in Settings will find it.")
 end
 
+-- What a reader sees instead of the bare "HTTP Error: 429 (HTTP/1.1 429 Too Many Requests)". From
+-- 2026-12-17 Z-library answered every search through the app API with a 429 and an empty body: on
+-- every mirror, with or without a session, whatever the headers, and on the very first search from
+-- an address. Its other endpoints kept working. So it is a limit on searches as a whole, not on
+-- this reader -- it started the day after Anna's Archive went offline -- and the reader can only
+-- wait. No sign-in for this one: a session changed nothing, and the empty body means the mirror is
+-- not marked as blocked either.
+local function _searchBusyText()
+    return T("Z-library is limiting searches right now, probably because many people are searching. This is on Z-library's side, not your settings. Please try again later.")
+end
+
 -- For a refused search when there is no password to sign in again with (a session set only in
 -- zlibrary_credentials.lua): then it is the sign-in that stopped working, not Z-library.
 function Api.searchSignInText()
@@ -114,7 +125,11 @@ function Api.search(query, user_id, user_key, languages, extensions, order, page
         -- The search refusal comes as a 400 with {"success":0,"error":"Access denied"}, so it
         -- lands here, not at the data.error check below.
         result.api_error = _extractErrorFromJsonBody(http_result.body)
-        if result.api_error == "Access denied" then result.error = _searchRefusedText() end
+        if result.api_error == "Access denied" then
+            result.error = _searchRefusedText()
+        elseif result.status_code == 429 then
+            result.error = _searchBusyText()
+        end
         logger.err(string.format("Zlibrary:Api.search - END (HTTP error) - Error: %s, Status: %s", result.error, tostring(result.status_code)))
         return result
     end
@@ -277,12 +292,17 @@ function Api.getMostPopularBooks(user_id, user_key, languages, extensions, page)
             -- others, and a later page failing means the earlier ones are already on screen.
             -- search_refused lets the browse list sign in again once and ask for the filtered
             -- list again, as a search does; this list is what stays when that does not help.
-            if res.api_error == "Access denied" and page_num == 1 then
-                logger.warn("Api.getMostPopularBooks - filtered search refused, showing the unfiltered list")
+            -- A 429 (Z-library limiting searches, since 2026-12-17) falls back the same way, but is
+            -- not marked search_refused: a session changes nothing there, so no sign-in.
+            local refused = res.api_error == "Access denied"
+            local limited = not refused and res.status_code == 429
+            if (refused or limited) and page_num == 1 then
+                logger.warn(string.format("Api.getMostPopularBooks - filtered search %s, showing the unfiltered list",
+                    refused and "refused" or "limited (429)"))
                 local fallback = _fetchUnfilteredMostPopular(url, user_id, user_key)
                 if fallback.books then
                     fallback.filters_ignored = true
-                    fallback.search_refused = true
+                    fallback.search_refused = refused or nil
                 end
                 return fallback
             end

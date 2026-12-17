@@ -123,6 +123,9 @@ msgstr "Z-library отказа търсенето. Z-library е променил
 msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
 msgstr "Z-library отказа търсенето, защото вписването ви вече не работи. Впишете се отново чрез „Задаване на данни за вход“ в Настройки."
 
+msgid "Z-library is limiting searches right now, probably because many people are searching. This is on Z-library's side, not your settings. Please try again later."
+msgstr "В момента Z-library ограничава търсенията, вероятно защото много хора търсят. Проблемът е от страна на Z-library, а не в настройките ви. Моля, опитайте отново по-късно."
+
 msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
 msgstr "Адресът (URL) на сървъра на Z-library не е зададен. Конфигурирайте го в настройките на приставката."
 

@@ -6,6 +6,19 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.68
+
+### Fixed
+
+**A search that Z-library is limiting says so, instead of "HTTP Error: 429".** Since 2026-12-17
+Z-library answers searches with "429 Too Many Requests", on every server and whether or not you
+are signed in, while its other features keep working. It began the day after Anna's Archive went
+offline, so it is most likely Z-library protecting itself from the extra demand. The plugin
+showed the bare error code; it now says Z-library is limiting searches, that this is not your
+settings, and to try again later. Most popular with language or format filters is a search too:
+it now shows Z-library's own unfiltered list meanwhile, as it already did when searches were
+refused, and your filters apply again once Z-library lifts the limit.
+
 ## 1.0.67
 
 ### Fixed

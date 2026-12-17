@@ -117,6 +117,9 @@ msgstr "Z-library가 검색을 거부했습니다. Z-library 측에서 무언가
 msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
 msgstr "로그인이 더 이상 작동하지 않아 Z-library가 검색을 거부했습니다. 설정의 '인증 정보 설정'에서 다시 로그인하세요."
 
+msgid "Z-library is limiting searches right now, probably because many people are searching. This is on Z-library's side, not your settings. Please try again later."
+msgstr "많은 사람이 검색하고 있어서인지 Z-library가 지금 검색을 제한하고 있습니다. 설정 문제가 아니라 Z-library 쪽 문제입니다. 잠시 후 다시 시도하세요."
+
 msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
 msgstr "Z-library 서버 주소(URL)가 설정되지 않았습니다. Z-library 플러그인 설정에서 지정하세요."
 

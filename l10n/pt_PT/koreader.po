@@ -123,6 +123,9 @@ msgstr "A Z-library recusou a pesquisa. A Z-library mudou algo do lado dela; se 
 msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
 msgstr "A Z-library recusou a pesquisa porque o seu início de sessão já não funciona. Inicie sessão novamente em \"Definir credenciais\" nas Definições."
 
+msgid "Z-library is limiting searches right now, probably because many people are searching. This is on Z-library's side, not your settings. Please try again later."
+msgstr "A Z-library está a limitar as pesquisas neste momento, provavelmente porque muitas pessoas estão a pesquisar. O problema é da Z-library, não das suas definições. Tente novamente mais tarde."
+
 msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
 msgstr "O endereço do servidor Z-library (URL) não está definido. Por favor, configure-o nas definições do plugin Z-library."
 

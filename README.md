@@ -110,6 +110,14 @@ This plugin provides basic multilingual support for more information see  [l10n/
 4.  Select "Search" and enter your search query.
 5.  Or select "Recommended" or "Most popular" to browse those lists.
 
+## If search stops working
+
+Z-library sometimes limits or switches off search in its app API while its website keeps working (see "Unofficial API" above). You can still get books through the plugin then:
+
+1.  Search on the Z-library website, signed in with the same account as in the plugin.
+2.  Add the books you want to your favorites, or to one of your booklists.
+3.  In KOReader, open Z-library → "My books". The books are on the "Favorites" or "Booklists" tab; tap one to download it. If a book you just added isn't there yet, tap the refresh button at the top right of the list.
+
 ## Keywords
 
 KOReader, Z-library, e-reader, plugin, ebook, download, KOReader plugin, Z-library integration, digital library, e-ink, bookworm, reading, open source.

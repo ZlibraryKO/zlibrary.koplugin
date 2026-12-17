@@ -472,6 +472,37 @@ r.check("search: any other server error still shows its own text",
 sres = call("search", { "dune", UID, UKEY }, { error = "HTTP Error: 500", status_code = 500, body = "api_failed" })
 r.check("search: and so does another HTTP error",
         sres.error == "HTTP Error: 500" and sres.api_error == "nope", "error=" .. tostring(sres.error))
+-- Since 2026-12-17: a 429 with an empty body to every search, as the real transport hands it over.
+local BUSY_429 = { error = "HTTP Error: 429 (HTTP/1.1 429 Too Many Requests)", status_code = 429, body = "" }
+local BUSY = "Z-library is limiting searches right now"
+sres = call("search", { "dune", UID, UKEY }, BUSY_429)
+r.check("search: a 429 says Z-library is limiting searches and to try again later",
+        tostring(sres.error):find(BUSY, 1, true) == 1
+            and tostring(sres.error):find("try again later", 1, true) ~= nil,
+        "error=" .. tostring(sres.error))
+r.check("search: and is not taken for the refusal, which would sign in again",
+        sres.api_error == nil and sres.status_code == 429,
+        "api_error=" .. tostring(sres.api_error) .. " status=" .. tostring(sres.status_code))
+sres = call("search", { "dune", UID, UKEY }, { error = "Access denied", status_code = 429, body = "search_denied" })
+r.check("search: a refusal still wins when it comes with a 429",
+        tostring(sres.error):find(REFUSED, 1, true) == 1, "error=" .. tostring(sres.error))
+pop = call("getMostPopularBooks", { UID, UKEY, { "english" }, { "epub" } },
+           { _seq = { BUSY_429, { body = "books" } } })
+r.check("getMostPopularBooks: a 429 on the filtered search falls back to the most-popular endpoint",
+        #sent_all == 2 and sent_all[2].method == "GET"
+            and sent_all[2].url == "https://z.example/eapi/getMostPopularBooksUrl",
+        "requests: " .. #sent_all)
+r.check("getMostPopularBooks: its books, flagged as unfiltered so they are not cached",
+        pop.error == nil and type(pop.books) == "table" and #pop.books == 1
+            and pop.filters_ignored == true and not pop.filtered,
+        "error=" .. tostring(pop.error) .. " filters_ignored=" .. tostring(pop.filters_ignored))
+r.check("getMostPopularBooks: but not marked refused, so the list does not sign in again",
+        pop.search_refused == nil, "search_refused=" .. tostring(pop.search_refused))
+pop = call("getMostPopularBooks", { UID, UKEY, { "english" }, {}, 2 },
+           { _seq = { BUSY_429, { body = "books" } } })
+r.check("getMostPopularBooks: a later page that gets a 429 says Z-library is limiting searches",
+        tostring(pop.error):find(BUSY, 1, true) == 1 and pop.books == nil and #sent_all == 1,
+        "error=" .. tostring(pop.error) .. " requests: " .. #sent_all)
 pop = call("getMostPopularBooks", { UID, UKEY, { "english" } },
            { _seq = { { body = "search_denied" }, { body = "books" } } })
 r.check("getMostPopularBooks: a refusal in a 200 answer falls back too",

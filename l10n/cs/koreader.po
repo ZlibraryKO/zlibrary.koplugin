@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 17:41+0000\n"
+"POT-Creation-Date: 2026-12-17 18:26+0000\n"
 "PO-Revision-Date: 2026-11-14 20:11+0100\n"
 "Last-Translator: Wajsar Josef <Wajsar.Josef@hotmail.com>\n"
 "Language-Team: \n"
@@ -115,11 +115,11 @@ msgstr "API vrátilo chybu při přidávání knihy do oblíbených."
 msgid "Z-library refused the search. Z-library has changed something on its side; if a fix is out, Check for updates in Settings will find it."
 msgstr "Z-library hledání odmítla. Z-library na své straně něco změnila; pokud vyjde oprava, najde ji „Zkontrolovat aktualizace“ v Nastavení."
 
-msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
-msgstr "Z-library hledání odmítla, protože vaše přihlášení už nefunguje. Přihlaste se znovu přes „Nastavit přihlašovací údaje“ v Nastavení."
-
 msgid "Z-library is limiting searches right now, probably because many people are searching. This is on Z-library's side, not your settings. Please try again later."
 msgstr "Z-library teď omezuje vyhledávání, nejspíš proto, že vyhledává hodně lidí. Problém je na straně Z-library, ne ve vašem nastavení. Zkuste to prosím později."
+
+msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
+msgstr "Z-library hledání odmítla, protože vaše přihlášení už nefunguje. Přihlaste se znovu přes „Nastavit přihlašovací údaje“ v Nastavení."
 
 msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
 msgstr "Adresa serveru Z-library (URL) není nastavena. Nastavte ji prosím v nastavení pluginu Z-library."

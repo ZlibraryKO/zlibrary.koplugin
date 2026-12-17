@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 17:41+0000\n"
+"POT-Creation-Date: 2026-12-17 18:26+0000\n"
 "PO-Revision-Date: 2026-09-05 13:23+0700\n"
 "Last-Translator: \n"
 "Language-Team: vi <vi@li.org>\n"
@@ -115,11 +115,11 @@ msgstr "API trả về lỗi đối với sách yêu thích."
 msgid "Z-library refused the search. Z-library has changed something on its side; if a fix is out, Check for updates in Settings will find it."
 msgstr "Z-library đã từ chối tìm kiếm. Z-library đã thay đổi điều gì đó ở phía họ; nếu có bản sửa, \"Kiểm tra cập nhật\" trong Cài đặt sẽ tìm thấy."
 
-msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
-msgstr "Z-library đã từ chối tìm kiếm vì phiên đăng nhập của bạn không còn hoạt động. Hãy đăng nhập lại bằng \"Thông tin đăng nhập\" trong Cài đặt."
-
 msgid "Z-library is limiting searches right now, probably because many people are searching. This is on Z-library's side, not your settings. Please try again later."
 msgstr "Z-library đang giới hạn tìm kiếm, có lẽ vì có quá nhiều người đang tìm. Đây là vấn đề phía Z-library, không phải do cài đặt của bạn. Vui lòng thử lại sau."
+
+msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
+msgstr "Z-library đã từ chối tìm kiếm vì phiên đăng nhập của bạn không còn hoạt động. Hãy đăng nhập lại bằng \"Thông tin đăng nhập\" trong Cài đặt."
 
 msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
 msgstr "Chưa thiết lập địa chỉ máy chủ (URL) Z-library. Vui lòng cấu hình trong cài đặt plugin Z-library."

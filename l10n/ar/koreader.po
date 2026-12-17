@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 17:41+0000\n"
+"POT-Creation-Date: 2026-12-17 18:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -114,11 +114,11 @@ msgstr "أرجع API خطأ للكتاب المفضل."
 msgid "Z-library refused the search. Z-library has changed something on its side; if a fix is out, Check for updates in Settings will find it."
 msgstr "رفضت Z-library البحث. غيّرت Z-library شيئًا من جهتها؛ إذا صدر إصلاح، فسيعثر عليه «التحقق من التحديثات» في الإعدادات."
 
-msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
-msgstr "رفضت Z-library البحث لأن تسجيل دخولك لم يعد يعمل. سجّل الدخول مجددًا عبر «تعيين بيانات الاعتماد» في الإعدادات."
-
 msgid "Z-library is limiting searches right now, probably because many people are searching. This is on Z-library's side, not your settings. Please try again later."
 msgstr "تحدّ Z-library من عمليات البحث حاليًا، على الأرجح لأن كثيرين يبحثون في الوقت نفسه. المشكلة من جهة Z-library وليست في إعداداتك. يُرجى المحاولة مرة أخرى لاحقًا."
+
+msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
+msgstr "رفضت Z-library البحث لأن تسجيل دخولك لم يعد يعمل. سجّل الدخول مجددًا عبر «تعيين بيانات الاعتماد» في الإعدادات."
 
 msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
 msgstr "لم يتم تعيين عنوان خادم Z-library (URL). يرجى ضبطه في إعدادات مكون Z-library الإضافي."

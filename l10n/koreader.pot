@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 17:41+0000\n"
+"POT-Creation-Date: 2026-12-17 18:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -37,8 +37,8 @@ msgstr ""
 #: zlibrary/api_account.lua:124 zlibrary/api_account.lua:179
 #: zlibrary/api_account.lua:243 zlibrary/api_account.lua:286
 #: zlibrary/api_account.lua:329 zlibrary/api_account.lua:386
-#: zlibrary/api_account.lua:452 zlibrary/api_books.lua:175
-#: zlibrary/api_books.lua:263 zlibrary/api_books.lua:361
+#: zlibrary/api_account.lua:452 zlibrary/api_books.lua:190
+#: zlibrary/api_books.lua:278 zlibrary/api_books.lua:381
 msgid "Z-library server URL not configured."
 msgstr ""
 
@@ -161,100 +161,107 @@ msgid ""
 "if a fix is out, Check for updates in Settings will find it."
 msgstr ""
 
-#: zlibrary/api_books.lua:40
+#: zlibrary/api_books.lua:45
+msgid ""
+"Z-library is limiting searches right now, probably because many people are "
+"searching. This is on Z-library's side, not your settings. Please try again "
+"later."
+msgstr ""
+
+#: zlibrary/api_books.lua:51
 msgid ""
 "Z-library refused the search because your sign-in no longer works. Sign in "
 "again with Set credentials in Settings."
 msgstr ""
 
-#: zlibrary/api_books.lua:52 zlibrary/api_login.lua:149
+#: zlibrary/api_books.lua:63 zlibrary/api_login.lua:149
 msgid ""
 "The Z-library server address (URL) is not set. Please configure it in the Z-"
 "library plugin settings."
 msgstr ""
 
-#: zlibrary/api_books.lua:123
+#: zlibrary/api_books.lua:138
 msgid "No response received from server - please try again"
 msgstr ""
 
-#: zlibrary/api_books.lua:133
+#: zlibrary/api_books.lua:148
 msgid "Invalid response format from server"
 msgstr ""
 
-#: zlibrary/api_books.lua:141
+#: zlibrary/api_books.lua:156
 msgid "Search API error"
 msgstr ""
 
-#: zlibrary/api_books.lua:196
+#: zlibrary/api_books.lua:211
 msgid "Failed to fetch recommended books (no response body)."
 msgstr ""
 
-#: zlibrary/api_books.lua:202
+#: zlibrary/api_books.lua:217
 msgid "Failed to parse recommended books response."
 msgstr ""
 
-#: zlibrary/api_books.lua:207
+#: zlibrary/api_books.lua:222
 msgid "API returned an error for recommended books."
 msgstr ""
 
-#: zlibrary/api_books.lua:241
+#: zlibrary/api_books.lua:256
 msgid "Failed to fetch most popular books (no response body)."
 msgstr ""
 
-#: zlibrary/api_books.lua:247
+#: zlibrary/api_books.lua:262
 msgid "Failed to parse most popular books response."
 msgstr ""
 
-#: zlibrary/api_books.lua:252
+#: zlibrary/api_books.lua:267
 msgid "API returned an error for most popular books."
 msgstr ""
 
-#: zlibrary/api_books.lua:311 zlibrary/api_books.lua:413
+#: zlibrary/api_books.lua:331 zlibrary/api_books.lua:433
 #: zlibrary/api_downloads.lua:203
 msgid "Z-library server URL not configured or book identifiers missing."
 msgstr ""
 
-#: zlibrary/api_books.lua:334
+#: zlibrary/api_books.lua:354
 msgid "Failed to fetch book details (no response body)."
 msgstr ""
 
-#: zlibrary/api_books.lua:340
+#: zlibrary/api_books.lua:360
 msgid "Failed to parse book details response."
 msgstr ""
 
-#: zlibrary/api_books.lua:345
+#: zlibrary/api_books.lua:365
 msgid "API returned an error for book details."
 msgstr ""
 
-#: zlibrary/api_books.lua:351
+#: zlibrary/api_books.lua:371
 msgid "Failed to process book details."
 msgstr ""
 
-#: zlibrary/api_books.lua:383
+#: zlibrary/api_books.lua:403
 msgid "Failed to fetch similar books (no response body)."
 msgstr ""
 
-#: zlibrary/api_books.lua:389
+#: zlibrary/api_books.lua:409
 msgid "Failed to parse similar books response."
 msgstr ""
 
-#: zlibrary/api_books.lua:394
+#: zlibrary/api_books.lua:414
 msgid "API returned an error for similar books."
 msgstr ""
 
-#: zlibrary/api_books.lua:405 zlibrary/plugin_books.lua:256
+#: zlibrary/api_books.lua:425 zlibrary/plugin_books.lua:256
 msgid "Book ID is required."
 msgstr ""
 
-#: zlibrary/api_books.lua:442
+#: zlibrary/api_books.lua:462
 msgid "Failed to fetch book comments (no response body)."
 msgstr ""
 
-#: zlibrary/api_books.lua:450
+#: zlibrary/api_books.lua:470
 msgid "Failed to parse book comments response."
 msgstr ""
 
-#: zlibrary/api_books.lua:457
+#: zlibrary/api_books.lua:477
 msgid "API returned an error for book comments."
 msgstr ""
 

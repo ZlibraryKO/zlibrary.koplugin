@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 17:41+0000\n"
+"POT-Creation-Date: 2026-12-17 18:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Russian <ru@li.org>\n"
@@ -114,11 +114,11 @@ msgstr "API вернул ошибку при добавлении в избра�
 msgid "Z-library refused the search. Z-library has changed something on its side; if a fix is out, Check for updates in Settings will find it."
 msgstr "Z-library отклонила поиск. Z-library что-то изменила на своей стороне; если выйдет исправление, «Проверить обновления» в Настройках его найдёт."
 
-msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
-msgstr "Z-library отклонила поиск, потому что ваш вход больше не работает. Войдите снова через «Указать учётные данные» в Настройках."
-
 msgid "Z-library is limiting searches right now, probably because many people are searching. This is on Z-library's side, not your settings. Please try again later."
 msgstr "Сейчас Z-library ограничивает поиск — вероятно, потому что ищут очень многие. Проблема на стороне Z-library, а не в ваших настройках. Повторите попытку позже."
+
+msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
+msgstr "Z-library отклонила поиск, потому что ваш вход больше не работает. Войдите снова через «Указать учётные данные» в Настройках."
 
 msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
 msgstr "Адрес сервера Z-library (URL) не задан. Пожалуйста, укажите его в настройках плагина Z-library."

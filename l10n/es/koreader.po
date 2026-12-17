@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 17:41+0000\n"
+"POT-Creation-Date: 2026-12-17 18:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -114,11 +114,11 @@ msgstr "La API devolvió un error para el libro favorito."
 msgid "Z-library refused the search. Z-library has changed something on its side; if a fix is out, Check for updates in Settings will find it."
 msgstr "Z-library rechazó la búsqueda. Z-library ha cambiado algo por su parte; si sale una corrección, «Buscar actualizaciones» en Configuración la encontrará."
 
-msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
-msgstr "Z-library rechazó la búsqueda porque tu inicio de sesión ya no funciona. Vuelve a iniciar sesión con «Establecer credenciales» en Configuración."
-
 msgid "Z-library is limiting searches right now, probably because many people are searching. This is on Z-library's side, not your settings. Please try again later."
 msgstr "Z-library está limitando las búsquedas en este momento, probablemente porque mucha gente está buscando. El problema está en Z-library, no en tu configuración. Vuelve a intentarlo más tarde."
+
+msgid "Z-library refused the search because your sign-in no longer works. Sign in again with Set credentials in Settings."
+msgstr "Z-library rechazó la búsqueda porque tu inicio de sesión ya no funciona. Vuelve a iniciar sesión con «Establecer credenciales» en Configuración."
 
 msgid "The Z-library server address (URL) is not set. Please configure it in the Z-library plugin settings."
 msgstr "La dirección (URL) del servidor de Z-library no está configurada. Por favor, configúrela en los ajustes del plugin de Z-library."

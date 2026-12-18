@@ -408,11 +408,38 @@ r.check("getMostPopularBooks: returns the search's books, flagged as filtered",
             and pop.filtered == true,
         "error=" .. tostring(pop.error) .. " books=" .. tostring(pop.books and #pop.books))
 
-pop = call("getMostPopularBooks", { UID, UKEY, { "japanese" } }, { body = "books_none" })
+pop = call("getMostPopularBooks", { UID, UKEY, { "japanese" }, { "azw3" } },
+           { _seq = { { body = "books_none" }, { body = "books" } } })
 r.check("getMostPopularBooks: nothing in the selected languages is an empty, flagged list",
         pop.error == nil and type(pop.books) == "table" and #pop.books == 0
-            and pop.filtered == true,
-        "error=" .. tostring(pop.error))
+            and pop.filtered == true and not pop.filters_ignored,
+        "error=" .. tostring(pop.error) .. " filters_ignored=" .. tostring(pop.filters_ignored))
+local control = sent_all[2] and sent_all[2].body or ""
+r.check("getMostPopularBooks: after checking that the search still finds popular English books",
+        #sent_all == 2 and sent_all[2].method == "POST"
+            and control:find("languages[0]=english", 1, true) and control:find("order=popular", 1, true)
+            and not control:find("japanese", 1, true) and not control:find("extensions[", 1, true),
+        "requests: " .. #sent_all .. " body: " .. control)
+-- Since 2026-12-18: success and no books for every search. The filters are not what matched nothing.
+pop = call("getMostPopularBooks", { UID, UKEY, { "japanese" } },
+           { _seq = { { body = "books_none" }, { body = "books_none" }, { body = "books" } } })
+r.check("getMostPopularBooks: a search that finds nothing at all falls back to the most-popular endpoint",
+        #sent_all == 3 and sent_all[3].method == "GET"
+            and sent_all[3].url == "https://z.example/eapi/getMostPopularBooksUrl",
+        "requests: " .. #sent_all)
+r.check("getMostPopularBooks: its books, flagged as unfiltered, without signing in again",
+        pop.error == nil and type(pop.books) == "table" and #pop.books == 1
+            and pop.filters_ignored == true and not pop.filtered and pop.search_refused == nil,
+        "error=" .. tostring(pop.error) .. " filters_ignored=" .. tostring(pop.filters_ignored))
+pop = call("getMostPopularBooks", { UID, UKEY, { "japanese" } },
+           { _seq = { { body = "books_none" }, { error = "HTTP Error: 429", status_code = 429, body = "" },
+                      { body = "books" } } })
+r.check("getMostPopularBooks: and so does one whose check fails",
+        #sent_all == 3 and pop.filters_ignored == true, "requests: " .. #sent_all)
+pop = call("getMostPopularBooks", { UID, UKEY, { "japanese" }, {}, 2 }, { body = "books_none" })
+r.check("getMostPopularBooks: an empty later page is just the end of the list",
+        #sent_all == 1 and pop.error == nil and #pop.books == 0 and pop.filtered == true,
+        "requests: " .. #sent_all)
 pop = call("getMostPopularBooks", { UID, UKEY, { "portuguese" } }, { error = "boom" })
 r.check("getMostPopularBooks: a failed language search passes its error through",
         pop.error ~= nil and pop.books == nil, "no error returned")

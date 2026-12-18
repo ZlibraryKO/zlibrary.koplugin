@@ -6,6 +6,16 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.69
+
+### Fixed
+
+**Most popular with language or format filters is no longer empty while Z-library's search finds
+nothing.** Since 2026-12-18 Z-library answers every search with an empty list, whatever you look
+for, and Most popular with filters is a search too: it said no books match your languages and
+formats. It now checks whether the search finds anything at all, and if not, shows Z-library's own
+unfiltered list meanwhile. If it is only your filters that nothing matches, it still says so.
+
 ## 1.0.68
 
 ### Fixed

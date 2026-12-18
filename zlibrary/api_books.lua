@@ -271,6 +271,23 @@ local function _fetchUnfilteredMostPopular(url, user_id, user_key)
     return { books = transformed_books }
 end
 
+-- That list standing in for a filtered one that Z-library's search could not give. filters_ignored
+-- keeps the tab from caching it under the reader's filters.
+local function _unfilteredStandIn(url, user_id, user_key, reason)
+    logger.warn(string.format("Api.getMostPopularBooks - filtered search %s, showing the unfiltered list", reason))
+    local fallback = _fetchUnfilteredMostPopular(url, user_id, user_key)
+    if fallback.books then fallback.filters_ignored = true end
+    return fallback
+end
+
+-- On 2026-12-18 Z-library answered every search, whatever was asked, with success and no books. One
+-- such answer looks just like filters that nothing matches, so ask for something that always has
+-- books: the popular ones in English. No books there either means it is the search that is broken.
+local function _searchFindsNothingAtAll(user_id, user_key)
+    local res = Api.search("", user_id, user_key, { "english" }, nil, { "popular" }, 1)
+    return res.error ~= nil or #(res.results or {}) == 0
+end
+
 function Api.getMostPopularBooks(user_id, user_key, languages, extensions, page)
     local url = Config.getMostPopularBooksUrl()
     if not url then
@@ -297,18 +314,17 @@ function Api.getMostPopularBooks(user_id, user_key, languages, extensions, page)
             local refused = res.api_error == "Access denied"
             local limited = not refused and res.status_code == 429
             if (refused or limited) and page_num == 1 then
-                logger.warn(string.format("Api.getMostPopularBooks - filtered search %s, showing the unfiltered list",
-                    refused and "refused" or "limited (429)"))
-                local fallback = _fetchUnfilteredMostPopular(url, user_id, user_key)
-                if fallback.books then
-                    fallback.filters_ignored = true
-                    fallback.search_refused = refused or nil
-                end
+                local fallback = _unfilteredStandIn(url, user_id, user_key,
+                    refused and "refused" or "limited (429)")
+                if fallback.books then fallback.search_refused = refused or nil end
                 return fallback
             end
             return { error = res.error }
         end
         local books = res.results or {}
+        if #books == 0 and page_num == 1 and _searchFindsNothingAtAll(user_id, user_key) then
+            return _unfilteredStandIn(url, user_id, user_key, "finds nothing at all")
+        end
         -- The search pages, 30 books at a time, up to the 500 the server reports as its total;
         -- fetching only the first page left the tab at 30. Without a total, a full page is the
         -- best sign there is another.

@@ -146,17 +146,22 @@ end
 
 -- Move a downloaded file, tolerating a category folder that turns out to be on another mount:
 -- os.rename cannot cross filesystems, so fall back to copy-then-remove -- the shape
--- BaseCache:_safeCopy uses. Returns true only when the file ends up at `to`.
+-- BaseCache:_safeCopy uses. Returns true only when the file ends up at `to`, whole. `to` must be a
+-- path with no file at it yet, since a failed copy is removed again.
 local function _safeMove(from, to)
     if os.rename(from, to) then return true end
     -- ffiUtil.copyFile returns an error string on failure and nil on success, and never raises;
     -- wrap it in pcall anyway so an unexpected error still counts as a failed move rather than
     -- propagating out and skipping the "book kept in the download folder" fallback.
     local copy_ok, copy_err = pcall(ffiUtil.copyFile, from, to)
-    if copy_ok and copy_err == nil then
+    -- copyFile does not check its writes, so on a full disk it reports success for a partial copy.
+    -- Compare sizes before removing the only whole one.
+    local size = lfs.attributes(from, "size")
+    if copy_ok and copy_err == nil and size and lfs.attributes(to, "size") == size then
         util.removeFile(from)
         return true
     end
+    util.removeFile(to)
     logger.warn("Zlibrary:downloadBook - failed to move " .. tostring(from) .. " -> " .. tostring(to))
     return false
 end

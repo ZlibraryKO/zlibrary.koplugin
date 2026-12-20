@@ -33,7 +33,8 @@ local env = {
         getUserAgent = function() return "UA" end,
         getCoverTimeout = function() return { 5, 10 } end,
     },
-    socketutil = { file_sink = function(f) return { sink_for = f } end },
+    socketutil = { file_sink = function(f) return { sink_for = f } end, SINK_TIMEOUT_CODE = "sink timeout" },
+    lfs = { attributes = function() return rig.size or rig.response.bytes_received end },
     io = {
         open = function(path, mode)
             table.insert(rig.events, "open " .. path .. " " .. mode)
@@ -56,7 +57,7 @@ env.Api = {
 }
 
 local block = support.extract_block(PLUGIN .. "/zlibrary/api_downloads.lua",
-    "(\nfunction Api%.downloadToFile%(.-\nfunction Api%.downloadBookCover%(.-\nend\n)")
+    "(\nlocal function _lostWhileSaving%(.-\nfunction Api%.downloadToFile%(.-\nfunction Api%.downloadBookCover%(.-\nend\n)")
 local chunk = assert(loadstring(block, "=downloadToFile"))
 setfenv(chunk, env)
 chunk()
@@ -110,7 +111,17 @@ end
 do
     local result = download({ status_code = 200, headers = {} })
     r.check("a 200 is a success", result.success == true and result.error == nil)
-    r.check("a 200 removes nothing", #rig.events == 1, events())
+    r.check("a 200 removes nothing", events() == "open " .. PATH .. " wb, close", events())
+end
+
+-- ---------------------------------------------------------------- a full disk
+do
+    reset({ status_code = 200, headers = {}, bytes_received = 5000 })
+    rig.size = 4096
+    local result = env.Api.downloadToFile(URL, PATH, HEADERS, TIMEOUT)
+    r.check("a file that did not fit is an error, and names the storage",
+            not result.success and tostring(result.error):find("storage may be full", 1, true) ~= nil, result.error)
+    r.check("and is closed and removed", events() == "open " .. PATH .. " wb, close, remove " .. PATH, events())
 end
 
 -- ---------------------------------------------------------------- the request itself

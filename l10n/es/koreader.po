@@ -207,6 +207,9 @@ msgstr "Error desconocido"
 msgid "HTTP Error"
 msgstr "Error HTTP"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "No se pudo guardar el archivo. Puede que el almacenamiento del dispositivo esté lleno. Libera espacio e inténtalo de nuevo."
+
 msgid "Download failed: the server sent an empty file"
 msgstr "Descarga fallida: el servidor envió un archivo vacío"
 

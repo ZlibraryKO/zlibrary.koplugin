@@ -207,6 +207,9 @@ msgstr "未知錯誤"
 msgid "HTTP Error"
 msgstr "HTTP 錯誤"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "無法儲存檔案。裝置儲存空間可能已滿。請釋放一些空間後重試。"
+
 msgid "Download failed: the server sent an empty file"
 msgstr "下載失敗：伺服器傳送了空檔案"
 

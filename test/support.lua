@@ -65,6 +65,10 @@ function support.preload_koreader_stubs()
         return { dbg = function() end, info = function() end,
                  warn = function() end, err = function() end }
     end
+    -- No file exists, as far as the plugin can see.
+    package.preload["libs/libkoreader-lfs"] = function()
+        return { attributes = function() return nil end }
+    end
     package.preload["util"] = function()
         return {
             -- KOReader's own util.urlEncode, not a pass-through. It used to be one, which quietly

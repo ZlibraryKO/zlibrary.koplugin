@@ -207,6 +207,9 @@ msgstr "Onbekende fout"
 msgid "HTTP Error"
 msgstr "HTTP-fout"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "Kan het bestand niet opslaan. Mogelijk is de opslag van het apparaat vol. Maak ruimte vrij en probeer het opnieuw."
+
 msgid "Download failed: the server sent an empty file"
 msgstr "Download mislukt: de server stuurde een leeg bestand"
 

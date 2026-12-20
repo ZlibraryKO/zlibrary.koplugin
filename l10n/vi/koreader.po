@@ -208,6 +208,9 @@ msgstr "Lỗi không xác định"
 msgid "HTTP Error"
 msgstr "Lỗi HTTP"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "Không thể lưu tệp. Bộ nhớ của thiết bị có thể đã đầy. Hãy giải phóng dung lượng rồi thử lại."
+
 msgid "Download failed: the server sent an empty file"
 msgstr "Tải về thất bại: máy chủ đã gửi một tệp trống"
 

@@ -22,6 +22,8 @@ local function reset(response)
     rig = {
         response = response,
         opened = {}, closed = 0, removed = {}, renamed = nil, rename_ok = true,
+        -- What reached the disk: everything received, unless a test says otherwise.
+        size = response.bytes_received,
     }
 end
 
@@ -33,7 +35,11 @@ local env = {
         getUserAgent = function() return "UA" end,
         getDownloadTimeout = function() return { 15, -1 } end,
     },
-    socketutil = { file_sink = function(f) return f end },
+    socketutil = { file_sink = function(f) return f end, SINK_TIMEOUT_CODE = "sink timeout" },
+    lfs = { attributes = function(path, what)
+        -- Only a closed file has its final size.
+        if path == TEMP and what == "size" and rig.closed > 0 then return rig.size end
+    end },
     io = {
         open = function(path, mode)
             table.insert(rig.opened, { path = path, mode = mode })
@@ -62,7 +68,7 @@ env._sessionCookie = support.extract_function(PLUGIN .. "/zlibrary/api_shared.lu
 env._loggableUrl = function(url) return tostring(url) end
 
 local block = support.extract_block(PLUGIN .. "/zlibrary/api_downloads.lua",
-    "(\nfunction Api%.downloadBook%(.-\nend\n)")
+    "(\nlocal function _lostWhileSaving%(.-\nfunction Api%.downloadBook%(.-\nend\n)")
 local chunk = assert(loadstring(block, "=downloadBook"))
 setfenv(chunk, env)
 chunk()
@@ -112,5 +118,37 @@ res = download()
 r.check("a rename that fails is reported, not silently swallowed",
         res.success ~= true and res.error ~= nil and was_removed(TEMP),
         "error = " .. tostring(res.error))
+
+-- ---------------------------------------------------------------- a full disk
+local function full_disk_result(res)
+    return res.success ~= true and tostring(res.error):find("storage may be full", 1, true) ~= nil
+        and rig.renamed == nil and was_removed(TEMP)
+end
+reset{ status_code = 200, headers = { ["content-type"] = "application/epub+zip" }, bytes_received = 409600 }
+rig.size = 32768
+res = download()
+r.check("a book that did not fit is not a download, though every write claimed to work",
+        full_disk_result(res), "error = " .. tostring(res.error) .. ", renamed = " .. tostring(rig.renamed ~= nil))
+
+reset{ error = "Network connection error", transport_error = "No space left on device", bytes_received = 41060 }
+rig.size = 40960
+res = download()
+r.check("a write that did report the full disk is not called a network error",
+        full_disk_result(res), "error = " .. tostring(res.error))
+
+reset{ error = "Request timed out", transport_error = "closed", bytes_received = 20000 }
+res = download()
+r.check("a transfer that broke off is still a network error", res.error == "Request timed out" and was_removed(TEMP),
+        "error = " .. tostring(res.error))
+
+reset{ error = "Request timed out", transport_error = "sink timeout", bytes_received = 20000 }
+rig.size = 18000
+res = download()
+r.check("running out of total time is still a timeout, not a full disk", res.error == "Request timed out",
+        "error = " .. tostring(res.error))
+
+reset{ error = "Request timed out", transport_error = "timeout", bytes_received = 0 }
+res = download()
+r.check("so is a server that never answered", res.error == "Request timed out", "error = " .. tostring(res.error))
 
 r.finish()

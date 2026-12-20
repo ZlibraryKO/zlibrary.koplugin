@@ -39,7 +39,8 @@ local env = {
         getUserAgent = function() return "UA" end,
         getDownloadTimeout = function() return { 15, -1 } end,
     },
-    socketutil = { file_sink = function() return function() return 1 end end },
+    socketutil = { file_sink = function() return function() return 1 end end, SINK_TIMEOUT_CODE = "sink timeout" },
+    lfs = { attributes = function() return 512 end },
     io = { open = function() return { close = function() end } end },
     os = { remove = function() return true end, rename = function() return true end },
     _sessionCookie = function() return nil end,
@@ -52,7 +53,7 @@ Api.makeHttpRequest = function()
              bytes_received = 512 }
 end
 local block = support.extract_block(PLUGIN .. "/zlibrary/api_downloads.lua",
-    "(\nfunction Api%.downloadBook%(.-\nend\n)\n")
+    "(\nlocal function _lostWhileSaving%(.-\nfunction Api%.downloadBook%(.-\nend\n)\n")
 local chunk = assert(loadstring(block, "=downloadBook"))
 setfenv(chunk, env)
 chunk()

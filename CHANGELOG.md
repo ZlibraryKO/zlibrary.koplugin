@@ -22,6 +22,13 @@ keep it awake cancelled it. The plugin now holds off automatic sleep until the d
 fails or is cancelled. The power button still works. One exception: a Kindle that is charging can
 still go to sleep, because KOReader cannot safely reset its sleep timer then.
 
+**A book that does not fit on the device is no longer saved half.** With the storage full, the
+plugin usually said the download had succeeded and left a truncated book, which also replaced a
+good copy you already had; at other times it blamed your internet connection. It now checks that
+the whole file was saved, removes it if not, leaves your copy alone, and says the storage may be
+full. Moving a book into a category folder on another drive is checked the same way, so a full
+drive there can no longer lose the book.
+
 ## 1.0.68
 
 ### Fixed

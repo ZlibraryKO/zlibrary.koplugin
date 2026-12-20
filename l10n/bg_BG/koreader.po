@@ -213,6 +213,9 @@ msgstr "Непозната грешка"
 msgid "HTTP Error"
 msgstr "HTTP грешка"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "Файлът не можа да бъде запазен. Паметта на устройството може да е пълна. Освободете място и опитайте отново."
+
 msgid "Download failed: the server sent an empty file"
 msgstr "Изтеглянето неуспешно: сървърът изпрати празен файл"
 

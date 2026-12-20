@@ -10,11 +10,12 @@ to `main` — so the top section is the one about to ship.
 
 ### Fixed
 
-**Most popular with language or format filters is no longer empty while Z-library's search finds
-nothing.** Since 2026-12-18 Z-library answers every search with an empty list, whatever you look
-for, and Most popular with filters is a search too: it said no books match your languages and
-formats. It now checks whether the search finds anything at all, and if not, shows Z-library's own
-unfiltered list meanwhile. If it is only your filters that nothing matches, it still says so.
+**Most popular with language or format filters is no longer empty when Z-library's search finds
+nothing.** For part of 2026-12-18 Z-library answered every search with an empty list, whatever you
+looked for. Most popular with filters is a search too, so it said no books match your languages and
+formats. Search works again, but if this comes back, the plugin now checks whether the search finds
+anything at all, and if not, shows Z-library's own unfiltered list meanwhile. If it is only your
+filters that nothing matches, it still says so.
 
 **The device no longer falls asleep during a book download.** On a slow connection a Kindle could
 reach its sleep timeout before the book was in, which broke the download, and tapping the screen to

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 18:26+0000\n"
+"POT-Creation-Date: 2026-12-20 19:59+0000\n"
 "PO-Revision-Date: 2026-07-22 00:39+0100\n"
 "Last-Translator: CookieCaptainD\n"
 "Language-Team: pt_PT\n"
@@ -204,6 +204,9 @@ msgstr "Credenciais rejeitadas ou resposta inválida"
 msgid "Download limit reached or file is an HTML page"
 msgstr "Limite de transferências atingido ou o ficheiro é uma página HTML"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "Não foi possível guardar o ficheiro. O armazenamento do dispositivo pode estar cheio. Liberte espaço e tente novamente."
+
 msgid "Failed to open target file"
 msgstr "Falha ao abrir o ficheiro de destino"
 
@@ -212,9 +215,6 @@ msgstr "Erro desconhecido"
 
 msgid "HTTP Error"
 msgstr "Erro HTTP"
-
-msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
-msgstr "Não foi possível guardar o ficheiro. O armazenamento do dispositivo pode estar cheio. Liberte espaço e tente novamente."
 
 msgid "Download failed: the server sent an empty file"
 msgstr "A transferência falhou: o servidor enviou um ficheiro vazio"

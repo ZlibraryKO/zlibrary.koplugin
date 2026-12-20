@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 18:26+0000\n"
+"POT-Creation-Date: 2026-12-20 19:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -198,6 +198,9 @@ msgstr "Identifiants refusés ou réponse invalide"
 msgid "Download limit reached or file is an HTML page"
 msgstr "Limite de téléchargement atteinte ou le fichier est une page HTML"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "Impossible d'enregistrer le fichier. Le stockage de l'appareil est peut-être plein. Libérez de l'espace et réessayez."
+
 msgid "Failed to open target file"
 msgstr "Échec de l'ouverture du fichier cible"
 
@@ -206,9 +209,6 @@ msgstr "Erreur inconnue"
 
 msgid "HTTP Error"
 msgstr "Erreur HTTP"
-
-msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
-msgstr "Impossible d'enregistrer le fichier. Le stockage de l'appareil est peut-être plein. Libérez de l'espace et réessayez."
 
 msgid "Download failed: the server sent an empty file"
 msgstr "Échec du téléchargement : le serveur a envoyé un fichier vide"

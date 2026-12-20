@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zlibrary.koplugin\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 18:26+0000\n"
+"POT-Creation-Date: 2026-12-20 19:59+0000\n"
 "PO-Revision-Date: 2026-05-15 21:20+0300\n"
 "Last-Translator: d0nizam\n"
 "Language-Team: Bulgarian\n"
@@ -204,6 +204,9 @@ msgstr "Отхвърлени идентификационни данни или 
 msgid "Download limit reached or file is an HTML page"
 msgstr "Достигнат лимит за изтегляне или файлът е HTML страница"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "Файлът не можа да бъде запазен. Паметта на устройството може да е пълна. Освободете място и опитайте отново."
+
 msgid "Failed to open target file"
 msgstr "Неуспешно отваряне на целевия файл"
 
@@ -212,9 +215,6 @@ msgstr "Непозната грешка"
 
 msgid "HTTP Error"
 msgstr "HTTP грешка"
-
-msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
-msgstr "Файлът не можа да бъде запазен. Паметта на устройството може да е пълна. Освободете място и опитайте отново."
 
 msgid "Download failed: the server sent an empty file"
 msgstr "Изтеглянето неуспешно: сървърът изпрати празен файл"

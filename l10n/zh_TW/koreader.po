@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 18:26+0000\n"
+"POT-Creation-Date: 2026-12-20 19:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Chinese <zh@li.org>\n"
@@ -198,6 +198,9 @@ msgstr "憑證被拒絕或響應無效"
 msgid "Download limit reached or file is an HTML page"
 msgstr "已達下載上限或文件為 HTML 頁面"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "無法儲存檔案。裝置儲存空間可能已滿。請釋放一些空間後重試。"
+
 msgid "Failed to open target file"
 msgstr "打開目標文件失敗"
 
@@ -206,9 +209,6 @@ msgstr "未知錯誤"
 
 msgid "HTTP Error"
 msgstr "HTTP 錯誤"
-
-msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
-msgstr "無法儲存檔案。裝置儲存空間可能已滿。請釋放一些空間後重試。"
 
 msgid "Download failed: the server sent an empty file"
 msgstr "下載失敗：伺服器傳送了空檔案"

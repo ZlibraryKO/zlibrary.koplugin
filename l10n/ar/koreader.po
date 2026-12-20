@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 18:26+0000\n"
+"POT-Creation-Date: 2026-12-20 19:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -198,6 +198,9 @@ msgstr "تم رفض بيانات الاعتماد أو استجابة غير ص�
 msgid "Download limit reached or file is an HTML page"
 msgstr "تم بلوغ حد التنزيل أو الملف صفحة HTML"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "تعذّر حفظ الملف. قد تكون مساحة التخزين في الجهاز ممتلئة. حرّر بعض المساحة وحاول مرة أخرى."
+
 msgid "Failed to open target file"
 msgstr "فشل فتح الملف الهدف"
 
@@ -206,9 +209,6 @@ msgstr "خطأ غير معروف"
 
 msgid "HTTP Error"
 msgstr "خطأ HTTP"
-
-msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
-msgstr "تعذّر حفظ الملف. قد تكون مساحة التخزين في الجهاز ممتلئة. حرّر بعض المساحة وحاول مرة أخرى."
 
 msgid "Download failed: the server sent an empty file"
 msgstr "فشل التنزيل: أرسل الخادم ملفًا فارغًا"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 18:26+0000\n"
+"POT-Creation-Date: 2026-12-20 19:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -198,6 +198,9 @@ msgstr "인증 정보가 거부되었거나 응답이 잘못되었습니다"
 msgid "Download limit reached or file is an HTML page"
 msgstr "다운로드 한도에 도달했거나 파일이 HTML 페이지입니다"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "파일을 저장할 수 없습니다. 기기의 저장 공간이 가득 찼을 수 있습니다. 공간을 확보한 후 다시 시도하세요."
+
 msgid "Failed to open target file"
 msgstr "대상 파일을 열지 못했습니다"
 
@@ -206,9 +209,6 @@ msgstr "알 수 없는 오류"
 
 msgid "HTTP Error"
 msgstr "HTTP 오류"
-
-msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
-msgstr "파일을 저장할 수 없습니다. 기기의 저장 공간이 가득 찼을 수 있습니다. 공간을 확보한 후 다시 시도하세요."
 
 msgid "Download failed: the server sent an empty file"
 msgstr "다운로드 실패: 서버가 빈 파일을 보냈습니다"

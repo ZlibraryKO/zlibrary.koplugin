@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 18:26+0000\n"
+"POT-Creation-Date: 2026-12-20 19:59+0000\n"
 "PO-Revision-Date: 2026-09-05 13:23+0700\n"
 "Last-Translator: \n"
 "Language-Team: vi <vi@li.org>\n"
@@ -199,6 +199,9 @@ msgstr "Thông tin xác thực bị từ chối hoặc phản hồi không hợp
 msgid "Download limit reached or file is an HTML page"
 msgstr "Đã đạt giới hạn tải về hoặc tệp là trang HTML"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "Không thể lưu tệp. Bộ nhớ của thiết bị có thể đã đầy. Hãy giải phóng dung lượng rồi thử lại."
+
 msgid "Failed to open target file"
 msgstr "Không thể mở tệp đích"
 
@@ -207,9 +210,6 @@ msgstr "Lỗi không xác định"
 
 msgid "HTTP Error"
 msgstr "Lỗi HTTP"
-
-msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
-msgstr "Không thể lưu tệp. Bộ nhớ của thiết bị có thể đã đầy. Hãy giải phóng dung lượng rồi thử lại."
 
 msgid "Download failed: the server sent an empty file"
 msgstr "Tải về thất bại: máy chủ đã gửi một tệp trống"

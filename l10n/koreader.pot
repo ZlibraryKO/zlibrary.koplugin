@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 18:26+0000\n"
+"POT-Creation-Date: 2026-12-20 19:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,7 +38,7 @@ msgstr ""
 #: zlibrary/api_account.lua:243 zlibrary/api_account.lua:286
 #: zlibrary/api_account.lua:329 zlibrary/api_account.lua:386
 #: zlibrary/api_account.lua:452 zlibrary/api_books.lua:190
-#: zlibrary/api_books.lua:278 zlibrary/api_books.lua:381
+#: zlibrary/api_books.lua:295 zlibrary/api_books.lua:397
 msgid "Z-library server URL not configured."
 msgstr ""
 
@@ -216,52 +216,52 @@ msgstr ""
 msgid "API returned an error for most popular books."
 msgstr ""
 
-#: zlibrary/api_books.lua:331 zlibrary/api_books.lua:433
-#: zlibrary/api_downloads.lua:203
+#: zlibrary/api_books.lua:347 zlibrary/api_books.lua:449
+#: zlibrary/api_downloads.lua:235
 msgid "Z-library server URL not configured or book identifiers missing."
 msgstr ""
 
-#: zlibrary/api_books.lua:354
+#: zlibrary/api_books.lua:370
 msgid "Failed to fetch book details (no response body)."
 msgstr ""
 
-#: zlibrary/api_books.lua:360
+#: zlibrary/api_books.lua:376
 msgid "Failed to parse book details response."
 msgstr ""
 
-#: zlibrary/api_books.lua:365
+#: zlibrary/api_books.lua:381
 msgid "API returned an error for book details."
 msgstr ""
 
-#: zlibrary/api_books.lua:371
+#: zlibrary/api_books.lua:387
 msgid "Failed to process book details."
 msgstr ""
 
-#: zlibrary/api_books.lua:403
+#: zlibrary/api_books.lua:419
 msgid "Failed to fetch similar books (no response body)."
 msgstr ""
 
-#: zlibrary/api_books.lua:409
+#: zlibrary/api_books.lua:425
 msgid "Failed to parse similar books response."
 msgstr ""
 
-#: zlibrary/api_books.lua:414
+#: zlibrary/api_books.lua:430
 msgid "API returned an error for similar books."
 msgstr ""
 
-#: zlibrary/api_books.lua:425 zlibrary/plugin_books.lua:256
+#: zlibrary/api_books.lua:441 zlibrary/plugin_books.lua:256
 msgid "Book ID is required."
 msgstr ""
 
-#: zlibrary/api_books.lua:462
+#: zlibrary/api_books.lua:478
 msgid "Failed to fetch book comments (no response body)."
 msgstr ""
 
-#: zlibrary/api_books.lua:470
+#: zlibrary/api_books.lua:486
 msgid "Failed to parse book comments response."
 msgstr ""
 
-#: zlibrary/api_books.lua:477
+#: zlibrary/api_books.lua:493
 msgid "API returned an error for book comments."
 msgstr ""
 
@@ -281,50 +281,56 @@ msgstr ""
 msgid "Download limit reached or file is an HTML page"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:46 zlibrary/api_downloads.lua:138
+#: zlibrary/api_downloads.lua:48
+msgid ""
+"Could not save the file. The device's storage may be full. Free up some "
+"space and try again."
+msgstr ""
+
+#: zlibrary/api_downloads.lua:63 zlibrary/api_downloads.lua:162
 msgid "Failed to open target file"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:46 zlibrary/api_downloads.lua:118
-#: zlibrary/api_downloads.lua:138 zlibrary/discovery.lua:247
+#: zlibrary/api_downloads.lua:63 zlibrary/api_downloads.lua:142
+#: zlibrary/api_downloads.lua:162 zlibrary/discovery.lua:247
 #: zlibrary/discovery.lua:418
 msgid "Unknown error"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:94 zlibrary/api_transport.lua:540
+#: zlibrary/api_downloads.lua:120 zlibrary/api_transport.lua:540
 #: zlibrary/ui_core.lua:313
 msgid "HTTP Error"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:106
+#: zlibrary/api_downloads.lua:130
 msgid "Download failed: the server sent an empty file"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:118
+#: zlibrary/api_downloads.lua:142
 msgid "Failed to save downloaded file"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:175
+#: zlibrary/api_downloads.lua:207
 msgid "Download HTTP Error"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:226
+#: zlibrary/api_downloads.lua:258
 msgid "Failed to fetch download link (no response body)."
 msgstr ""
 
-#: zlibrary/api_downloads.lua:232
+#: zlibrary/api_downloads.lua:264
 msgid "Failed to parse download link response."
 msgstr ""
 
-#: zlibrary/api_downloads.lua:237
+#: zlibrary/api_downloads.lua:269
 msgid "API returned an error for download link."
 msgstr ""
 
-#: zlibrary/api_downloads.lua:250 zlibrary/download.lua:451
+#: zlibrary/api_downloads.lua:282 zlibrary/download.lua:457
 msgid "Download limit reached. Please try again later or check your account."
 msgstr ""
 
-#: zlibrary/api_downloads.lua:252
+#: zlibrary/api_downloads.lua:284
 msgid "No download link provided in API response."
 msgstr ""
 
@@ -552,68 +558,68 @@ msgstr ""
 msgid "Refresh Dynamic Domains"
 msgstr ""
 
-#: zlibrary/download.lua:184 zlibrary/plugin_books.lua:164
+#: zlibrary/download.lua:190 zlibrary/plugin_books.lua:164
 #: zlibrary/plugin_books.lua:196
 msgid "Fetching book details..."
 msgstr ""
 
-#: zlibrary/download.lua:194 zlibrary/plugin_books.lua:174
+#: zlibrary/download.lua:200 zlibrary/plugin_books.lua:174
 #: zlibrary/plugin_books.lua:211
 msgid "Could not retrieve book details."
 msgstr ""
 
-#: zlibrary/download.lua:200
+#: zlibrary/download.lua:206
 msgid "This book's file type is unknown, so it cannot be downloaded."
 msgstr ""
 
-#: zlibrary/download.lua:207 zlibrary/plugin_books.lua:166
+#: zlibrary/download.lua:213 zlibrary/plugin_books.lua:166
 #: zlibrary/plugin_books.lua:223 zlibrary/ui_settings.lua:288
 msgid "Book details"
 msgstr ""
 
-#: zlibrary/download.lua:238
+#: zlibrary/download.lua:244
 msgid "Book identifiers missing. Cannot download."
 msgstr ""
 
-#: zlibrary/download.lua:279
+#: zlibrary/download.lua:285
 #, lua-format
 msgid "Cannot create downloads directory: %s"
 msgstr ""
 
-#: zlibrary/download.lua:377
+#: zlibrary/download.lua:383
 #, lua-format
 msgid ""
 "Couldn't create the folder for \"%s\". The book is in the download folder."
 msgstr ""
 
-#: zlibrary/download.lua:386
+#: zlibrary/download.lua:392
 #, lua-format
 msgid "Moved to \"%s\"."
 msgstr ""
 
-#: zlibrary/download.lua:391
+#: zlibrary/download.lua:397
 #, lua-format
 msgid "Couldn't move the book into \"%s\". It's in the download folder."
 msgstr ""
 
-#: zlibrary/download.lua:409
+#: zlibrary/download.lua:415
 msgid "Could not open reader UI."
 msgstr ""
 
-#: zlibrary/download.lua:433 zlibrary/download.lua:499
-#: zlibrary/download.lua:511 zlibrary/download.lua:517
+#: zlibrary/download.lua:439 zlibrary/download.lua:507
+#: zlibrary/download.lua:519 zlibrary/download.lua:525
 msgid "Download failed: Unknown error"
 msgstr ""
 
-#: zlibrary/download.lua:456 zlibrary/ui_settings.lua:318
+#: zlibrary/download.lua:462 zlibrary/ui_settings.lua:318
 msgid "Book download"
 msgstr ""
 
-#: zlibrary/download.lua:460
+#: zlibrary/download.lua:466
 msgid "Retrying download… (tap to cancel)"
 msgstr ""
 
-#: zlibrary/download.lua:510
+#: zlibrary/download.lua:518
 msgid "Download cancelled."
 msgstr ""
 

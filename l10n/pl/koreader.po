@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 18:26+0000\n"
+"POT-Creation-Date: 2026-12-20 19:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -198,6 +198,9 @@ msgstr "Odrzucono dane logowania lub nieprawidłowa odpowiedź"
 msgid "Download limit reached or file is an HTML page"
 msgstr "Osiągnięto limit pobrań lub plik jest stroną HTML"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "Nie udało się zapisać pliku. Pamięć urządzenia może być pełna. Zwolnij trochę miejsca i spróbuj ponownie."
+
 msgid "Failed to open target file"
 msgstr "Nie udało się otworzyć pliku docelowego"
 
@@ -206,9 +209,6 @@ msgstr "Nieznany błąd"
 
 msgid "HTTP Error"
 msgstr "Błąd HTTP"
-
-msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
-msgstr "Nie udało się zapisać pliku. Pamięć urządzenia może być pełna. Zwolnij trochę miejsca i spróbuj ponownie."
 
 msgid "Download failed: the server sent an empty file"
 msgstr "Pobieranie nie powiodło się: serwer wysłał pusty plik"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 18:26+0000\n"
+"POT-Creation-Date: 2026-12-20 19:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -198,6 +198,9 @@ msgstr "Inloggegevens geweigerd of ongeldig antwoord"
 msgid "Download limit reached or file is an HTML page"
 msgstr "Downloadlimiet bereikt of bestand is een HTML-pagina"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "Kan het bestand niet opslaan. Mogelijk is de opslag van het apparaat vol. Maak ruimte vrij en probeer het opnieuw."
+
 msgid "Failed to open target file"
 msgstr "Kan doelbestand niet openen"
 
@@ -206,9 +209,6 @@ msgstr "Onbekende fout"
 
 msgid "HTTP Error"
 msgstr "HTTP-fout"
-
-msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
-msgstr "Kan het bestand niet opslaan. Mogelijk is de opslag van het apparaat vol. Maak ruimte vrij en probeer het opnieuw."
 
 msgid "Download failed: the server sent an empty file"
 msgstr "Download mislukt: de server stuurde een leeg bestand"

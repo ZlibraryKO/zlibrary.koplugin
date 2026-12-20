@@ -18,6 +18,7 @@ local Device = require("device")
 local ffiUtil = require("ffi/util")
 local NetworkMgr = require("ui/network/manager")
 local ReaderUI = require("apps/reader/readerui")
+local StayAwake = require("zlibrary.stay_awake")
 local Trapper = require("ui/trapper")
 local UIManager = require("ui/uimanager")
 local Ui = require("zlibrary.ui")
@@ -488,7 +489,9 @@ function Download.run(self, book)
             local stop_poll = startProgressPoll(target_filepath, progress_callback, tonumber(book.filesize))
             -- Counted across the pcall only, so a throw cannot leave a download "running" for good.
             active_downloads = active_downloads + 1
+            StayAwake.start()
             local ok, completed, api_result = pcall(runDownloadInSubprocess, user_session, referer_url)
+            StayAwake.stop()
             active_downloads = active_downloads - 1
             -- After the pcall, so a throw cannot leave the poll rescheduling against a closed dialog.
             stop_poll()

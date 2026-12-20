@@ -4,6 +4,7 @@
 
 local Config = require("zlibrary.config")
 local util = require("util")
+local AuthorName = require("zlibrary.author_name")
 local logger = require("zlibrary.log")
 local json = require("json")
 local socket_url = require("socket.url")
@@ -96,7 +97,7 @@ local function _transformApiBookData(api_books)
                 id =book.id,
                 hash =book.hash,
                 title = _safeTrim(book.title, "Unknown Title"),
-                author = _safeTrim(book.author, "Unknown Author"),
+                author = AuthorName.clean(_safeTrim(book.author, "Unknown Author")),
                 year = book.year or "N/A",
                 format = book.extension or "N/A",
                 size = book.filesizeString or book.filesize or "N/A",

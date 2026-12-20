@@ -207,6 +207,9 @@ msgstr "不明なエラー"
 msgid "HTTP Error"
 msgstr "HTTPエラー"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "ファイルを保存できませんでした。端末のストレージがいっぱいの可能性があります。空き容量を増やしてから、もう一度お試しください。"
+
 msgid "Download failed: the server sent an empty file"
 msgstr "ダウンロードに失敗しました：サーバーが空のファイルを送信しました"
 

@@ -6,6 +6,29 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.69
+
+### Fixed
+
+**Most popular with language or format filters is no longer empty when Z-library's search finds
+nothing.** For part of 2026-12-18 Z-library answered every search with an empty list, whatever you
+looked for. Most popular with filters is a search too, so it said no books match your languages and
+formats. Search works again, but if this comes back, the plugin now checks whether the search finds
+anything at all, and if not, shows Z-library's own unfiltered list meanwhile. If it is only your
+filters that nothing matches, it still says so.
+
+**The device no longer falls asleep during a book download.** On a slow connection a Kindle could
+reach its sleep timeout before the book was in, which broke the download, and tapping the screen to
+keep it awake cancelled it. The plugin now holds off automatic sleep until the download finishes,
+fails or is cancelled. The power button still works.
+
+**A book that does not fit on the device is no longer saved half.** With the storage full, the
+plugin usually said the download had succeeded and left a truncated book, which also replaced a
+good copy you already had; at other times it blamed your internet connection. It now checks that
+the whole file was saved, removes it if not, leaves your copy alone, and says the storage may be
+full. Moving a book into a category folder on another drive is checked the same way, so a full
+drive there can no longer lose the book.
+
 ## 1.0.68
 
 ### Fixed

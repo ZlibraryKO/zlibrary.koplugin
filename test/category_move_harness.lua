@@ -120,6 +120,10 @@ local function newMoveRig(opts)
             table.insert(rig.removed, path)
             return true
         end },
+        lfs = { attributes = function(path)
+            if path == TO then return opts.to_size or 5000 end
+            return 5000
+        end },
         logger = { warn = function() rig.warnings = rig.warnings + 1 end },
     }
     rig.move = extract("_safeMove", env)
@@ -153,7 +157,8 @@ do
     local rig = newMoveRig({ rename_ok = false, copy_result = "No space left on device" })
     local ok = rig.move(FROM, TO)
     r.check("a failed copy reports failure", ok == false, "returned " .. tostring(ok))
-    r.check("a failed copy leaves the source file alone", #rig.removed == 0,
+    r.check("a failed copy leaves the source file alone, and nothing half-written",
+            #rig.removed == 1 and rig.removed[1] == TO,
             "removed " .. table.concat(rig.removed, ", "))
     r.check("a failed copy is logged", rig.warnings == 1, "warned " .. rig.warnings .. " times")
 end
@@ -163,7 +168,19 @@ do
     local rig = newMoveRig({ rename_ok = false, copy_raises = true })
     local ok = rig.move(FROM, TO)
     r.check("a raising copy reports failure", ok == false, "returned " .. tostring(ok))
-    r.check("a raising copy leaves the source file alone", #rig.removed == 0,
+    r.check("a raising copy leaves the source file alone",
+            #rig.removed == 1 and rig.removed[1] == TO,
+            "removed " .. table.concat(rig.removed, ", "))
+end
+
+-- A full disk: KOReader's copyFile does not check its writes, so it reports success for a partial
+-- copy. Removing the source then would lose the book.
+do
+    local rig = newMoveRig({ rename_ok = false, copy_result = nil, to_size = 4096 })
+    local ok = rig.move(FROM, TO)
+    r.check("a partial copy that claims success is a failed move", ok == false, "returned " .. tostring(ok))
+    r.check("the partial copy is removed, the source is kept",
+            #rig.removed == 1 and rig.removed[1] == TO,
             "removed " .. table.concat(rig.removed, ", "))
 end
 

@@ -4,6 +4,7 @@
 local Config = require("zlibrary.config")
 local logger = require("zlibrary.log")
 local json = require("json")
+local lfs = require("libs/libkoreader-lfs")
 local socketutil = require("socketutil")
 local T = require("zlibrary.gettext")
 local Api = require("zlibrary.api_core")
@@ -31,6 +32,22 @@ function Api.discardDownloadTempFile(target_filepath)
     end
 end
 
+-- Whether part of what the server sent never reached the file, which is what a full disk looks like.
+-- The write itself cannot be relied on to say so: C's buffered write reports success when only the
+-- flush of its last full buffer fails, and the sink ignores what closing the file returns. Depending
+-- on how the chunks line up, a full disk used to come out as a finished download of a truncated book,
+-- or as a network error. Call it after closing the file. Every byte received was counted before it
+-- was written, so a transfer that merely broke off has a file that matches.
+local function _lostWhileSaving(filepath, http_result)
+    -- Here the last chunk was counted and then dropped on purpose: the total timeout ran out.
+    if http_result.transport_error == socketutil.SINK_TIMEOUT_CODE then return false end
+    return (lfs.attributes(filepath, "size") or 0) < (http_result.bytes_received or 0)
+end
+
+local function _storageErrorText()
+    return T("Could not save the file. The device's storage may be full. Free up some space and try again.")
+end
+
 function Api.downloadBook(download_url, target_filepath, user_id, user_key, referer_url, progress_callback)
     logger.dbg(string.format("Zlibrary:Api.downloadBook - START - URL: %s, Target: %s", _loggableUrl(download_url), target_filepath))
 
@@ -48,10 +65,7 @@ function Api.downloadBook(download_url, target_filepath, user_id, user_key, refe
         return result
     end
 
-    -- The sink closes the handle at end of stream, but not when the request fails before it is ever
-    -- called, so close defensively; a double close is harmless here.
     local function discardTempFile()
-        pcall(function() file:close() end)
         pcall(os.remove, temp_filepath)
     end
 
@@ -75,6 +89,18 @@ function Api.downloadBook(download_url, target_filepath, user_id, user_key, refe
         redirect = true,
     }
 
+    -- The sink closes the handle at end of stream, but not when the request fails, so close
+    -- defensively; a double close is harmless here.
+    pcall(function() file:close() end)
+
+    if _lostWhileSaving(temp_filepath, http_result) then
+        result.error = _storageErrorText()
+        logger.err(string.format("Zlibrary:Api.downloadBook - END (Write error) - %s bytes received, %s written, transport error: %s",
+            tostring(http_result.bytes_received), tostring(lfs.attributes(temp_filepath, "size")), tostring(http_result.transport_error)))
+        discardTempFile()
+        return result
+    end
+
     if http_result.error and not (http_result.status_code and http_result.headers) then
         result.error = http_result.error
         discardTempFile()
@@ -96,8 +122,6 @@ function Api.downloadBook(download_url, target_filepath, user_id, user_key, refe
         logger.err(string.format("Zlibrary:Api.downloadBook - END (Download error) - Error: %s, Status: %s", result.error, tostring(http_result.status_code)))
         return result
     else
-        pcall(function() file:close() end)
-
         -- A 200 with nothing in it is not a book. These mirrors answer with empty bodies often
         -- enough (the same servers hand out 502s and challenge interstitials), and renaming that
         -- into place would report a successful download, hand the reader a file that opens in
@@ -140,10 +164,7 @@ function Api.downloadToFile(download_url, target_filepath, headers, timeout)
         return result
     end
 
-    -- As in downloadBook: the sink closes the handle at end of stream, but not when the request
-    -- fails before it is ever called, so close defensively; a double close is harmless here.
     local function discardPartialFile()
-        pcall(function() file:close() end)
         pcall(os.remove, target_filepath)
     end
 
@@ -155,6 +176,17 @@ function Api.downloadToFile(download_url, target_filepath, headers, timeout)
         timeout = timeout,
         redirect = true,
     }
+
+    -- As in downloadBook: close before looking at the file, also when the sink never got to.
+    pcall(function() file:close() end)
+
+    if _lostWhileSaving(target_filepath, http_result) then
+        result.error = _storageErrorText()
+        logger.err(string.format("Zlibrary:Api.downloadToFile - END (Write error) - %s bytes received, %s written, transport error: %s",
+            tostring(http_result.bytes_received), tostring(lfs.attributes(target_filepath, "size")), tostring(http_result.transport_error)))
+        discardPartialFile()
+        return result
+    end
 
     if http_result.error and not (http_result.status_code and http_result.headers) then
         result.error = http_result.error

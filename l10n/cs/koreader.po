@@ -208,6 +208,9 @@ msgstr "Neznámá chyba"
 msgid "HTTP Error"
 msgstr "Chyba HTTP"
 
+msgid "Could not save the file. The device's storage may be full. Free up some space and try again."
+msgstr "Soubor se nepodařilo uložit. Úložiště zařízení může být plné. Uvolněte místo a zkuste to znovu."
+
 msgid "Download failed: the server sent an empty file"
 msgstr "Stahování selhalo: server odeslal prázdný soubor"
 

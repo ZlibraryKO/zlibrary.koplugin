@@ -20,8 +20,7 @@ filters that nothing matches, it still says so.
 **The device no longer falls asleep during a book download.** On a slow connection a Kindle could
 reach its sleep timeout before the book was in, which broke the download, and tapping the screen to
 keep it awake cancelled it. The plugin now holds off automatic sleep until the download finishes,
-fails or is cancelled. The power button still works. One exception: a Kindle that is charging can
-still go to sleep, because KOReader cannot safely reset its sleep timer then.
+fails or is cancelled. The power button still works.
 
 **A book that does not fit on the device is no longer saved half.** With the storage full, the
 plugin usually said the download had succeeded and left a truncated book, which also replaced a

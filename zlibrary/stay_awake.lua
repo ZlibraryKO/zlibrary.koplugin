@@ -12,8 +12,7 @@
 --   * PluginShare.pause_auto_suspend: once AutoSuspend's timeout has passed while paused, its Kindle
 --     timer reschedules itself in the past and KOReader freezes, for twice as long each time.
 --   * The preventScreenSaver property, which the KeepAlive plugin sets: it stays on if KOReader
---     dies, and AutoSuspend resetting the system's timer while it is on crashes the Kindle
---     (koreader#14594).
+--     dies, and it led AutoSuspend into that same loop (koreader#14548).
 
 local Device = require("device")
 local PluginShare = require("pluginshare")
@@ -34,14 +33,19 @@ local ticks = 0
 local function _resetKindleTimer()
     local powerd = Device:getPowerDevice()
     if not powerd or type(powerd.resetT1Timeout) ~= "function" then return end
-    -- The two cases in which AutoSuspend leaves the timer alone, because a reset crashes the Kindle.
-    if PluginShare.keepalive or (powerd:isCharging() and not powerd:isCharged()) then return end
-    powerd:resetT1Timeout()
+    if PluginShare.keepalive then return end -- it already holds the system's timer off
+    -- Also while charging, when the timer runs as well. AutoSuspend skips that case to stay out of
+    -- the loop described above, not because the reset itself does harm.
+    local ok, err = pcall(powerd.resetT1Timeout, powerd)
+    if not ok then logger.warn("Zlibrary:StayAwake - could not reset the sleep timer: " .. tostring(err)) end
 end
 
 local _tick
 _tick = function()
     UIManager:scheduleIn(TICK_SECONDS, _tick)
+    -- The reader pressed the power button. KOReader keeps running for a while behind the sleep screen,
+    -- where the Kindle refuses the reset.
+    if Device.screen_saver_mode then return end
     UIManager.event_hook:execute("InputEvent")
     if Device:isKindle() and ticks % TICKS_PER_KINDLE_RESET == 0 then _resetKindleTimer() end
     ticks = ticks + 1

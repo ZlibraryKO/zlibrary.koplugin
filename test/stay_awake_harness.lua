@@ -92,7 +92,10 @@ local function fresh(opts)
     local powerd = {
         isCharging = function() return rig.charging end,
         isCharged = function() return rig.charged end,
-        resetT1Timeout = function() table.insert(rig.resets, rig.clock) end,
+        resetT1Timeout = function()
+            if opts.reset_raises then error("simulated lipc failure") end
+            table.insert(rig.resets, rig.clock)
+        end,
     }
     if opts.old_koreader then powerd.resetT1Timeout = nil end
     package.loaded["device"] = {
@@ -156,6 +159,7 @@ for _, case in ipairs({
     { "Kindle, 1 minute", { suspend_after = 60, kindle = true } },
     { "Kindle, 15 minutes", { suspend_after = 900, kindle = true } },
     { "Kindle, auto-suspend off", { suspend_after = -1, kindle = true } },
+    { "Kindle, charging", { suspend_after = 300, kindle = true, charging = true } },
     { "Kobo, 5 minutes", { suspend_after = 300 } },
 }) do
     local name, opts = case[1], case[2]
@@ -174,7 +178,11 @@ for _, case in ipairs({
     end
     StayAwake.stop()
     local ended = rig.clock
-    if opts.suspend_after > 0 then
+    if opts.charging then
+        -- KOReader doesn't sleep by itself on the charger, only the Kindle does.
+        pass(600)
+        r.check(name .. ": and the system's timer runs out again afterwards", longest_gap(ended, rig.clock) == 600)
+    elseif opts.suspend_after > 0 then
         pass(opts.suspend_after * 2 + 10)
         r.check(name .. ": and it sleeps again afterwards", rig.slept_at and rig.slept_at >= ended,
                 "slept at " .. tostring(rig.slept_at))
@@ -196,21 +204,25 @@ StayAwake.start()
 r.check("a stop too many does not break the next start", #rig.tasks == 1)
 
 -- ---------------------------------------------------------------- when not to reset a Kindle's timer
-StayAwake = fresh{ kindle = true, charging = true }
+StayAwake = fresh{ kindle = true }
 StayAwake.start()
+package.loaded["device"].screen_saver_mode = true
+local touches = 0
+UIManager.event_hook.hooks = { { name = "InputEvent", fn = function() touches = touches + 1 end } }
 pass(600)
-r.check("no reset while charging: it crashes the Kindle (koreader#14604)", #rig.resets == 0)
-rig.charging = false
+r.check("nothing is reset behind the sleep screen, after the power button", #rig.resets == 1 and touches == 0,
+        #rig.resets .. " resets, " .. touches .. " touches")
+package.loaded["device"].screen_saver_mode = false
 pass(300)
-r.check("but it resumes once unplugged", #rig.resets > 0)
+r.check("but it resumes once the reader is back", #rig.resets > 1 and touches > 0)
 
-StayAwake = fresh{ kindle = true, charging = true, charged = true }
-StayAwake.start()
-r.check("a full battery on the charger is reset as usual", #rig.resets == 1)
+StayAwake = fresh{ kindle = true, reset_raises = true }
+local survived = pcall(function() StayAwake.start() pass(600) end)
+r.check("a reset that raises does not take KOReader down, and the rest goes on", survived and #rig.tasks == 1)
 
 StayAwake = fresh{ kindle = true, keepalive = true }
 StayAwake.start()
-r.check("no reset while KeepAlive is on (koreader#14594)", #rig.resets == 0)
+r.check("no reset while KeepAlive holds the timer already", #rig.resets == 0)
 
 StayAwake = fresh{ kindle = true, old_koreader = true }
 r.check("a KOReader without resetT1Timeout is no error", pcall(StayAwake.start))

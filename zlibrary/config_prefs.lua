@@ -67,6 +67,28 @@ function Config.getSearchLanguages()
     return Config.getSetting(Config.SETTINGS_SEARCH_LANGUAGES_KEY, {})
 end
 
+-- What was last switched on or off in a long picker, the last first: values of that setting. Kept beside it.
+local MAX_RECENT = 10
+
+function Config.getRecentOptions(setting_key)
+    local recent = Config.getSetting(setting_key .. "_recent", {})
+    return type(recent) == "table" and recent or {}
+end
+
+function Config.addRecentOptions(setting_key, values)
+    if #values == 0 then return end
+    local recent, seen = {}, {}
+    for _, list in ipairs({ values, Config.getRecentOptions(setting_key) }) do
+        for _, value in ipairs(list) do
+            if not seen[value] and #recent < MAX_RECENT then
+                seen[value] = true
+                recent[#recent + 1] = value
+            end
+        end
+    end
+    Config.saveSetting(setting_key .. "_recent", recent)
+end
+
 -- The multi-search cache key for the most-popular list. That list is narrowed to the search
 -- languages and formats, so each selection gets its own entry: changing either must not serve
 -- the list cached under the old one. No selection keeps the plain "popular" key.

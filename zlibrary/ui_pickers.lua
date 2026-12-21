@@ -47,6 +47,12 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
     -- A long list (the ~190 languages) earns a title-bar search that filters by substring; the
     -- short ones (formats, order) do not, so their title bar stays uncluttered.
     local searchable = #options_list > 30
+    -- Such a list also remembers what was used last: unchecked, a language would go back to its place
+    -- among all the others, and most readers switch between the same few.
+    local recent_place = {}
+    for i, value in ipairs(searchable and not is_single and Config.getRecentOptions(setting_key) or {}) do
+        recent_place[value] = i
+    end
 
     local function _matches(option_info)
         if not filter_query then return true end
@@ -62,7 +68,7 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
         return {
             text = option_info.name,
             mandatory_func = function()
-                return current_selection_state[option_value] and "\u{2714}" or ""
+                return current_selection_state[option_value] and "\u{2714}" or recent_place[option_value] and "\u{F017}" or ""
             end,
             callback = function()
                 current_selection_state[option_value] = not current_selection_state[option_value]
@@ -80,7 +86,7 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
     end
 
     -- The rows to show for the current filter. For a multi-select the selected entries are hoisted
-    -- to the top, so a handful of choices are not lost among ~190 rows; a radio list keeps its
+    -- to the top, with the recently used ones below them, so a handful of choices are not lost among ~190 rows; a radio list keeps its
     -- given order so the options can be compared in place. This runs on open and on a filter
     -- change, never on a toggle, so an entry never jumps out from under the finger that tapped it.
     local function _buildItems()
@@ -92,8 +98,16 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
                 end
             end
         end
+        local recent = {}
         for _, option_info in ipairs(options_list) do
-            if (is_single or not current_selection_state[option_info.value]) and _matches(option_info) then
+            if recent_place[option_info.value] and not current_selection_state[option_info.value] and _matches(option_info) then
+                recent[#recent + 1] = option_info
+            end
+        end
+        table.sort(recent, function(a, b) return recent_place[a.value] < recent_place[b.value] end)
+        for _, option_info in ipairs(recent) do items[#items + 1] = _buildItem(option_info) end
+        for _, option_info in ipairs(options_list) do
+            if (is_single or not current_selection_state[option_info.value]) and not recent_place[option_info.value] and _matches(option_info) then
                 items[#items + 1] = _buildItem(option_info)
             end
         end
@@ -109,6 +123,7 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
         title_bar_fm_style = true,
         title_bar_left_icon = searchable and "appbar.search" or nil,
         onClose = function()
+            local used
             local ok, err = pcall(function()
                 local new_selected_values = {}
                 for value, is_selected in pairs(current_selection_state) do
@@ -123,6 +138,19 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
                     for i = #new_selected_values, 1, -1 do
                         if new_selected_values[i] ~= value_to_keep then
                             table.remove(new_selected_values, i)
+                        end
+                    end
+                end
+
+                if searchable and not is_single then
+                    -- Switched on, switched off, and then what stayed on.
+                    used = {}
+                    for _, state in ipairs({ { true, false }, { false, true }, { true, true } }) do
+                        for _, option_info in ipairs(options_list) do
+                            local value = option_info.value
+                            if current_selection_state[value] == state[1] and (selected_values_set[value] or false) == state[2] then
+                                used[#used + 1] = value
+                            end
                         end
                     end
                 end
@@ -154,6 +182,9 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
                     return 0
                 end
             end)
+
+            -- After the choice itself, which matters more should the device stop in between.
+            if ok and used then Config.addRecentOptions(setting_key, used) end
 
             UIManager:close(selection_menu)
             if ok then

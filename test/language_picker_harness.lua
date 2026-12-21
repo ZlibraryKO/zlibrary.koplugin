@@ -37,6 +37,8 @@ local function make()
         getSetting = function(_, default) return rig.saved or default end,
         saveSetting = function(_, value) rig.written = value end,
         deleteSetting = function() rig.deleted = true end,
+        getRecentOptions = function() rig.asked_recent = true return rig.recent or {} end,
+        addRecentOptions = function(_, values) rig.used, rig.choice_first = values, rig.written ~= nil or rig.deleted ~= nil end,
     }
     env.Ui = { showInfoMessage = function() end }
     env.InputDialog = {
@@ -61,7 +63,7 @@ local function make()
     rig.open = function(options, saved, is_single)
         rig.saved = saved or {}
         rig.spec = nil
-        rig.written, rig.deleted = nil, nil
+        rig.written, rig.deleted, rig.used, rig.asked_recent = nil, nil, nil, nil
         pick({}, "Pick", "some_key", options, nil, is_single)
         return rig.spec
     end
@@ -222,6 +224,55 @@ do
             "got " .. order(items))
     r.check("and the selection survives the rebuild", has(items, "Irish").mandatory_func() == "\u{2714}",
             "the selected row lost its tick after filtering")
+end
+
+-- ---------------------------------------------------------------- recently used
+do
+    local CLOCK = "\u{F017}"
+    local function top(items, n) return table.concat(names(items), ",", 1, n) end
+    rig.recent = { "japanese", "gone", "irish", "filler3" }
+    local m = rig.open(BIG, { "irish" })
+    r.check("below the selected ones, the last used first", top(m.item_table, 4) == "Irish,日本語,Filler3,Filler1", top(m.item_table, 4))
+    r.check("each language once", #m.item_table == #BIG, #m.item_table .. " of " .. #BIG)
+    r.check("with a clock, unless it is selected", m.item_table[1].mandatory_func() == "\u{2714}" and m.item_table[2].mandatory_func() == CLOCK
+            and m.item_table[4].mandatory_func() == "")
+    r.check("the filter goes for them too", order(rig.filter("fill")):find("^Filler3,Filler1,Filler2,Filler4") ~= nil)
+
+    m = rig.open(BIG, { "irish", "cornish" })
+    has(m.item_table, "Irish").callback()
+    has(m.item_table, "日本語").callback()
+    m.onClose()
+    r.check("switched on, then switched off, then what stayed", table.concat(rig.used, ",") == "japanese,irish,cornish", table.concat(rig.used, ","))
+    r.check("saved after the choice itself", rig.choice_first)
+    rig.open(BIG, {}).onClose()
+    r.check("nothing used, nothing to remember", #rig.used == 0)
+
+    m = rig.open(SMALL, { "c" })
+    m.onClose()
+    r.check("a short list does without", order(m.item_table) == "c,a,b,d,e" and not rig.used and not rig.asked_recent)
+    rig.recent = nil
+
+    -- What is kept, by the real functions.
+    local store = {}
+    local Config = { getSetting = function(key, default) if store[key] == nil then return default end return store[key] end,
+        saveSetting = function(key, value) store[key] = value end }
+    local block = support.extract_block(PLUGIN .. "/zlibrary/config_prefs.lua",
+        "(\nlocal MAX_RECENT = .-\nfunction Config%.addRecentOptions%(.-\nend\n)")
+    local chunk = assert(loadstring("local Config = ...\n" .. block))
+    setfenv(chunk, { ipairs = ipairs, type = type })
+    chunk(Config)
+    local function kept() return table.concat(Config.getRecentOptions("k"), ",") end
+    r.check("nothing at first", kept() == "")
+    Config.addRecentOptions("k", { "a", "b" })
+    Config.addRecentOptions("k", { "c", "a" })
+    r.check("the last used first, each once", kept() == "c,a,b", kept())
+    Config.addRecentOptions("k", {})
+    r.check("using none forgets none", kept() == "c,a,b")
+    Config.addRecentOptions("k", { "1", "2", "3", "4", "5", "6", "7", "8" })
+    r.check("ten at most", kept() == "1,2,3,4,5,6,7,8,c,a", kept())
+    store.k_recent = "damaged"
+    r.check("a damaged setting is no list", kept() == "")
+    r.check("beside the setting itself, not in it", store.k == nil)
 end
 
 -- ---------------------------------------------------------------- the real language table

@@ -8,6 +8,10 @@ to `main` — so the top section is the one about to ship.
 
 ## 1.0.71
 
+**Recently used languages.** The list of search languages shows the ones you used last below your
+current choice, marked with a clock, so switching between the same few no longer means looking them up
+among all the others.
+
 ### Changed
 
 **Clearer wording about what the plugin is.** The README now says it is an independent client that

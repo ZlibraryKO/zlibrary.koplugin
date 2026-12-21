@@ -148,11 +148,14 @@ pass(400)
 r.check("the simulation is right: untouched, KOReader sleeps after its timeout",
         rig.slept_at and rig.slept_at - 1000 < 310, "slept at " .. tostring(rig.slept_at))
 
--- What the first version did. If this stops freezing, KOReader fixed it.
+-- What the first version did. Up to KOReader 2026.07 it freezes; koreader#16567 fixed that, but the
+-- Kindle's own timer still runs out after ten minutes.
 fresh{ suspend_after = 300, kindle = true }
 share.pause_auto_suspend = true
 pass(1800)
-r.check("and it shows why pause_auto_suspend is not used: AutoSuspend freezes a Kindle", rig.frozen)
+local gap = longest_gap(1000, rig.clock)
+r.check("and it shows why pause_auto_suspend is not used: KOReader freezes, or the Kindle sleeps anyway",
+        rig.frozen or gap > 600, "not frozen, gap = " .. gap)
 
 for _, case in ipairs({
     { "Kindle, 5 minutes", { suspend_after = 300, kindle = true } },

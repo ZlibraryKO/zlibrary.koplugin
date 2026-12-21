@@ -66,11 +66,12 @@ local next_cdn_index = 1
 
 function Api.fetchDynamicDomains()
      -- Data reference: https://z-lib.gd/eapi/info/domains
+    -- Only this project's own file: the list decides which server gets the sign-in, so no proxies run
+    -- by others. test/server_list_sources_harness.lua holds it to that.
     local cdn_urls = {
         "https://fastly.jsdelivr.net/gh/ZlibraryKO/zlibrary.koplugin@main/assets/domains.json",
         "https://cdn.jsdelivr.net/gh/ZlibraryKO/zlibrary.koplugin@main/assets/domains.json",
         "https://raw.githubusercontent.com/ZlibraryKO/zlibrary.koplugin/main/assets/domains.json",
-        "https://gh.xxooo.cf/https://raw.githubusercontent.com/ZlibraryKO/zlibrary.koplugin/main/assets/domains.json"
     }
 
     -- Last resort, appended so the CDNs are always tried first. They serve the curated

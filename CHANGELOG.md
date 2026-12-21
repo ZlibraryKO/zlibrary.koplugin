@@ -6,6 +6,16 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.70
+
+### Security
+
+**The list of Z-library servers no longer comes from a third-party proxy.** The plugin gets this
+list from its own GitHub page, over several routes. One of them was a public GitHub proxy whose
+domain has expired. There is no sign that anyone has taken it over, but whoever did could have
+pointed the plugin at a fake server, which would then have been sent your email and password.
+That route is gone; the others give the same list.
+
 ## 1.0.69
 
 ### Fixed

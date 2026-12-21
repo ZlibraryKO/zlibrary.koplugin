@@ -39,11 +39,13 @@ function Ui.showDownloadDirectoryDialog()
 end
 
 function Ui.showLanguageSelectionDialog(parent_ui)
-    _showMultiSelectionDialog(parent_ui, T("Select search languages"), Config.SETTINGS_SEARCH_LANGUAGES_KEY, Config.SUPPORTED_LANGUAGES)
+    _showMultiSelectionDialog(parent_ui, T("Select search languages"), Config.SETTINGS_SEARCH_LANGUAGES_KEY, Config.SUPPORTED_LANGUAGES,
+        nil, nil, { chosen = T("Search languages: %s"), none = T("Search languages: all") })
 end
 
 function Ui.showExtensionSelectionDialog(parent_ui)
-    _showMultiSelectionDialog(parent_ui, T("Select search formats"), Config.SETTINGS_SEARCH_EXTENSIONS_KEY, Config.SUPPORTED_EXTENSIONS)
+    _showMultiSelectionDialog(parent_ui, T("Select search formats"), Config.SETTINGS_SEARCH_EXTENSIONS_KEY, Config.SUPPORTED_EXTENSIONS,
+        nil, nil, { chosen = T("Search formats: %s"), none = T("Search formats: all") })
 end
 
 function Ui.showOrdersSelectionDialog(parent_ui, ok_callback)
@@ -51,7 +53,8 @@ function Ui.showOrdersSelectionDialog(parent_ui, ok_callback)
     for _, option_info in ipairs(Config.SUPPORTED_ORDERS) do
         options[#options + 1] = option_info
     end
-    _showRadioSelectionDialog(parent_ui, T("Select search order"), Config.SETTINGS_SEARCH_ORDERS_KEY, options, ok_callback)
+    _showRadioSelectionDialog(parent_ui, T("Select search order"), Config.SETTINGS_SEARCH_ORDERS_KEY, options, ok_callback,
+        { chosen = T("Search order: %s"), none = string.format(T("Search order: %s"), T("Default")) })
 end
 
 function Ui.showGenericInputDialog(title, setting_key, current_value_or_default, is_password, validate_and_save_callback, description)

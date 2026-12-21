@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 06:28+0000\n"
+"POT-Creation-Date: 2026-12-21 15:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -989,14 +989,6 @@ msgstr "تعذر إكمال \"%s\" بسبب مشكلة مؤقتة. هل تريد
 msgid "Retry"
 msgstr "إعادة المحاولة"
 
-#, lua-format
-msgid "%d items selected for %s."
-msgstr "تم تحديد %d عنصر لـ %s."
-
-#, lua-format
-msgid "Filter cleared for %s."
-msgstr "تم مسح الفلتر لـ %s."
-
 msgid "Filter"
 msgstr "فلترة"
 
@@ -1080,6 +1072,24 @@ msgstr "تم تعيين دليل التنزيل إلى: %s"
 
 msgid "No directory selected."
 msgstr "لم يتم تحديد دليل."
+
+#, lua-format
+msgid "Search languages: %s"
+msgstr "لغات البحث: %s"
+
+msgid "Search languages: all"
+msgstr "لغات البحث: الكل"
+
+#, lua-format
+msgid "Search formats: %s"
+msgstr "تنسيقات البحث: %s"
+
+msgid "Search formats: all"
+msgstr "تنسيقات البحث: الكل"
+
+#, lua-format
+msgid "Search order: %s"
+msgstr "ترتيب البحث: %s"
 
 msgid "Set"
 msgstr "تعيين"
@@ -1188,6 +1198,14 @@ msgstr "تعيين وتحقّق"
 
 msgid "Please fill in all fields"
 msgstr "يرجى ملء جميع الحقول"
+
+#, lua-format
+#~ msgid "%d items selected for %s."
+#~ msgstr "تم تحديد %d عنصر لـ %s."
+
+#, lua-format
+#~ msgid "Filter cleared for %s."
+#~ msgstr "تم مسح الفلتر لـ %s."
 
 #~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
 #~ msgstr "يرفض Z-library عمليات البحث حاليًا. المشكلة من جهة Z-library وليست من الإضافة: قوائمك و«الأكثر شعبية» والتنزيلات لا تزال تعمل."

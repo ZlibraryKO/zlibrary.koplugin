@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zlibrary.koplugin\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 06:28+0000\n"
+"POT-Creation-Date: 2026-12-21 15:07+0100\n"
 "PO-Revision-Date: 2026-05-15 21:20+0300\n"
 "Last-Translator: d0nizam\n"
 "Language-Team: Bulgarian\n"
@@ -995,14 +995,6 @@ msgstr "Заявката „%s“ е неуспешна поради време�
 msgid "Retry"
 msgstr "Повторен опит"
 
-#, lua-format
-msgid "%d items selected for %s."
-msgstr "Избрани са %d елемента за %s."
-
-#, lua-format
-msgid "Filter cleared for %s."
-msgstr "Филтърът за %s е изчистен."
-
 msgid "Filter"
 msgstr "Филтър"
 
@@ -1086,6 +1078,24 @@ msgstr "Папката за изтегляне е зададена на: %s"
 
 msgid "No directory selected."
 msgstr "Не е избрана папка."
+
+#, lua-format
+msgid "Search languages: %s"
+msgstr "Езици за търсене: %s"
+
+msgid "Search languages: all"
+msgstr "Езици за търсене: всички"
+
+#, lua-format
+msgid "Search formats: %s"
+msgstr "Формати за търсене: %s"
+
+msgid "Search formats: all"
+msgstr "Формати за търсене: всички"
+
+#, lua-format
+msgid "Search order: %s"
+msgstr "Подредба на търсенето: %s"
 
 msgid "Set"
 msgstr "Задаване"
@@ -1194,6 +1204,14 @@ msgstr "Задаване и проверка"
 
 msgid "Please fill in all fields"
 msgstr "Попълнете всички полета"
+
+#, lua-format
+#~ msgid "%d items selected for %s."
+#~ msgstr "Избрани са %d елемента за %s."
+
+#, lua-format
+#~ msgid "Filter cleared for %s."
+#~ msgstr "Филтърът за %s е изчистен."
 
 #~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
 #~ msgstr "В момента Z-library отказва търсенията. Проблемът е от страна на Z-library, не на приставката: вашите списъци, „Най-популярни“ и изтеглянията продължават да работят."

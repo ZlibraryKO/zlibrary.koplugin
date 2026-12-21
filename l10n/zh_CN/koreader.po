@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 06:28+0000\n"
+"POT-Creation-Date: 2026-12-21 15:07+0100\n"
 "PO-Revision-Date: 2026-04-03 00:00+0800\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: zh <zh@li.org>\n"
@@ -989,14 +989,6 @@ msgstr "无法完成“%s”：出现临时问题。是否重试？"
 msgid "Retry"
 msgstr "重试"
 
-#, lua-format
-msgid "%d items selected for %s."
-msgstr "%d个%s选择的項目。"
-
-#, lua-format
-msgid "Filter cleared for %s."
-msgstr "已清除%s的筛选条件。"
-
 msgid "Filter"
 msgstr "筛选"
 
@@ -1080,6 +1072,24 @@ msgstr "下载目录设置为：%s"
 
 msgid "No directory selected."
 msgstr "未选择目录。"
+
+#, lua-format
+msgid "Search languages: %s"
+msgstr "搜索语言：%s"
+
+msgid "Search languages: all"
+msgstr "搜索语言：全部"
+
+#, lua-format
+msgid "Search formats: %s"
+msgstr "搜索格式：%s"
+
+msgid "Search formats: all"
+msgstr "搜索格式：全部"
+
+#, lua-format
+msgid "Search order: %s"
+msgstr "搜索排序：%s"
 
 msgid "Set"
 msgstr "设置"
@@ -1188,6 +1198,14 @@ msgstr "设置并验证"
 
 msgid "Please fill in all fields"
 msgstr "请填写所有字段"
+
+#, lua-format
+#~ msgid "%d items selected for %s."
+#~ msgstr "%d个%s选择的項目。"
+
+#, lua-format
+#~ msgid "Filter cleared for %s."
+#~ msgstr "已清除%s的筛选条件。"
 
 #~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
 #~ msgstr "Z-library 目前拒绝搜索请求。这是 Z-library 方面的问题，不是插件的问题：你的列表、“最受欢迎”和下载仍可正常使用。"

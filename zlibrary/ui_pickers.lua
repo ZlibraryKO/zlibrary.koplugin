@@ -18,7 +18,12 @@ local Shared = require("zlibrary.ui_shared")
 local _showAndTrackDialog = Shared._showAndTrackDialog
 local _closeAndUntrackDialog = Shared._closeAndUntrackDialog
 
-local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback, is_single)
+-- How many names the message after closing gives, before it counts the rest.
+local MAX_NAMED = 5
+
+-- summary: what to say after closing when there is no ok_callback: { chosen = "Search languages: %s",
+-- none = "Search languages: all" }.
+local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback, is_single, summary)
     local selected_values_table = Config.getSetting(setting_key, {})
     local selected_values_set = {}
     for _, value in ipairs(selected_values_table) do
@@ -124,6 +129,7 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
         title_bar_left_icon = searchable and "appbar.search" or nil,
         onClose = function()
             local used
+            local names = {}
             local ok, err = pcall(function()
                 local new_selected_values = {}
                 for value, is_selected in pairs(current_selection_state) do
@@ -172,6 +178,13 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
                     return (name_a or "") < (name_b or "")
                 end)
 
+                for i, value in ipairs(new_selected_values) do
+                    for _, info in ipairs(options_list) do
+                        if info.value == value then names[i] = info.name end
+                    end
+                    names[i] = names[i] or value
+                end
+
                 if #new_selected_values > 0 then
                     Config.saveSetting(setting_key, new_selected_values)
                     return #new_selected_values
@@ -191,14 +204,14 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
                 local selected_count = err or 0
                 if type(ok_callback) == "function" then
                     ok_callback(selected_count)
-                elseif selected_count > 0 then
-                    Ui.showInfoMessage(string.format(T("%d items selected for %s."), selected_count, title))
-                else
-                    Ui.showInfoMessage(string.format(T("Filter cleared for %s."), title))
+                elseif summary then
+                    local text = table.concat(names, ", ", 1, math.min(#names, MAX_NAMED))
+                    if #names > MAX_NAMED then text = string.format("%s, +%d", text, #names - MAX_NAMED) end
+                    Ui.showInfoMessage(#names > 0 and string.format(summary.chosen, text) or summary.none)
                 end
             else
-                logger.err("Zlibrary:Ui._editConfigOptionsDialog - Error during onClose for %s: %s", title, tostring(err))
-                Ui.showInfoMessage(string.format(T("Filter cleared for %s."), title))
+                logger.err(string.format("Zlibrary:_showMultiSelectionDialog - closing \"%s\": %s", title, tostring(err)))
+                Ui.showErrorMessage(T("Operation failed, please retry."))
             end
         end,
     }
@@ -249,8 +262,8 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
     _showAndTrackDialog(selection_menu)
 end
 
-local function  _showRadioSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback)
-    _showMultiSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback, true)
+local function  _showRadioSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback, summary)
+    _showMultiSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback, true, summary)
 end
 
 return {

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 06:28+0000\n"
+"POT-Creation-Date: 2026-12-21 15:07+0100\n"
 "PO-Revision-Date: 2026-11-14 20:11+0100\n"
 "Last-Translator: Wajsar Josef <Wajsar.Josef@hotmail.com>\n"
 "Language-Team: \n"
@@ -990,14 +990,6 @@ msgstr "Operaci „%s“ se nepodařilo dokončit kvůli dočasnému problému. 
 msgid "Retry"
 msgstr "Zkusit znovu"
 
-#, lua-format
-msgid "%d items selected for %s."
-msgstr "%d položek vybráno pro %s."
-
-#, lua-format
-msgid "Filter cleared for %s."
-msgstr "Filtr pro %s byl vymazán."
-
 msgid "Filter"
 msgstr "Filtr"
 
@@ -1081,6 +1073,24 @@ msgstr "Složka pro stahování byla nastavena na: %s"
 
 msgid "No directory selected."
 msgstr "Nebyla vybrána žádná složka."
+
+#, lua-format
+msgid "Search languages: %s"
+msgstr "Jazyky vyhledávání: %s"
+
+msgid "Search languages: all"
+msgstr "Jazyky vyhledávání: všechny"
+
+#, lua-format
+msgid "Search formats: %s"
+msgstr "Formáty vyhledávání: %s"
+
+msgid "Search formats: all"
+msgstr "Formáty vyhledávání: všechny"
+
+#, lua-format
+msgid "Search order: %s"
+msgstr "Řazení vyhledávání: %s"
 
 msgid "Set"
 msgstr "Nastavit"
@@ -1189,6 +1199,14 @@ msgstr "Nastavit a ověřit"
 
 msgid "Please fill in all fields"
 msgstr "Vyplňte prosím všechna pole"
+
+#, lua-format
+#~ msgid "%d items selected for %s."
+#~ msgstr "%d položek vybráno pro %s."
+
+#, lua-format
+#~ msgid "Filter cleared for %s."
+#~ msgstr "Filtr pro %s byl vymazán."
 
 #~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
 #~ msgstr "Z-library teď odmítá vyhledávání. Problém je na straně Z-library, ne pluginu: vaše seznamy, Nejoblíbenější a stahování dál fungují."

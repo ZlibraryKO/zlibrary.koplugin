@@ -25,7 +25,7 @@ local function make()
     local rig = { saved = {}, typed = "" }
     local env = {
         pairs = pairs, ipairs = ipairs, table = table, string = string, next = next, pcall = pcall,
-        type = type, tostring = tostring,
+        type = type, tostring = tostring, math = math, MAX_NAMED = 5,
         T = function(s) return s end,
         util = { trim = function(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end },
         logger = { err = function() end },
@@ -40,7 +40,7 @@ local function make()
         getRecentOptions = function() rig.asked_recent = true return rig.recent or {} end,
         addRecentOptions = function(_, values) rig.used, rig.choice_first = values, rig.written ~= nil or rig.deleted ~= nil end,
     }
-    env.Ui = { showInfoMessage = function() end }
+    env.Ui = { showInfoMessage = function(text) rig.said = text end, showErrorMessage = function(text) rig.failed = text end }
     env.InputDialog = {
         new = function(_, spec)
             rig.input_dialog = spec
@@ -60,11 +60,12 @@ local function make()
     }
 
     local pick = support.extract_function(support.ui_files(PLUGIN), "_showMultiSelectionDialog", env)
-    rig.open = function(options, saved, is_single)
+    rig.open = function(options, saved, is_single, ok_callback, summary)
         rig.saved = saved or {}
         rig.spec = nil
         rig.written, rig.deleted, rig.used, rig.asked_recent = nil, nil, nil, nil
-        pick({}, "Pick", "some_key", options, nil, is_single)
+        rig.said, rig.failed = nil, nil
+        pick({}, "Pick", "some_key", options, ok_callback, is_single, summary)
         return rig.spec
     end
     -- Tap the title-bar search, type a query, press one of its buttons.
@@ -224,6 +225,23 @@ do
             "got " .. order(items))
     r.check("and the selection survives the rebuild", has(items, "Irish").mandatory_func() == "\u{2714}",
             "the selected row lost its tick after filtering")
+end
+
+-- ---------------------------------------------------------------- what it says afterwards
+do
+    local SUMMARY = { chosen = "Search languages: %s", none = "Search languages: all" }
+    local function said(options, saved, is_single, callback)
+        rig.open(options, saved, is_single, callback, SUMMARY).onClose()
+        return rig.said
+    end
+    r.check("one: by its name", said(BIG, { "japanese" }) == "Search languages: 日本語", tostring(rig.said))
+    r.check("several: all of them", said(BIG, { "irish", "cornish" }) == "Search languages: Cornish, Irish", tostring(rig.said))
+    r.check("many: five, and how many more", said(BIG, { "filler1", "filler2", "filler3", "filler4", "filler5", "irish", "cornish" })
+            == "Search languages: Cornish, Filler1, Filler2, Filler3, Filler4, +2", tostring(rig.said))
+    r.check("none: that it is all of them", said(BIG, {}) == "Search languages: all", tostring(rig.said))
+    r.check("a value that is not in the list any more is not chosen", said(BIG, { "gone" }) == "Search languages: all", tostring(rig.said))
+    local count
+    r.check("nothing when the search box shows it itself", said(BIG, { "irish" }, false, function(n) count = n end) == nil and count == 1)
 end
 
 -- ---------------------------------------------------------------- recently used

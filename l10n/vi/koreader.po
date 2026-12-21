@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 06:28+0000\n"
+"POT-Creation-Date: 2026-12-21 15:07+0100\n"
 "PO-Revision-Date: 2026-09-05 13:23+0700\n"
 "Last-Translator: \n"
 "Language-Team: vi <vi@li.org>\n"
@@ -990,14 +990,6 @@ msgstr "Không thể hoàn thành \"%s\" do sự cố tạm thời. Bạn có mu
 msgid "Retry"
 msgstr "Thử lại"
 
-#, lua-format
-msgid "%d items selected for %s."
-msgstr "Đã chọn %d mục cho %s."
-
-#, lua-format
-msgid "Filter cleared for %s."
-msgstr "Đã xóa bộ lọc cho %s."
-
 msgid "Filter"
 msgstr "Bộ lọc"
 
@@ -1081,6 +1073,24 @@ msgstr "Thư mục tải về được đặt thành: %s"
 
 msgid "No directory selected."
 msgstr "Chưa chọn thư mục nào."
+
+#, lua-format
+msgid "Search languages: %s"
+msgstr "Ngôn ngữ tìm kiếm: %s"
+
+msgid "Search languages: all"
+msgstr "Ngôn ngữ tìm kiếm: tất cả"
+
+#, lua-format
+msgid "Search formats: %s"
+msgstr "Định dạng tìm kiếm: %s"
+
+msgid "Search formats: all"
+msgstr "Định dạng tìm kiếm: tất cả"
+
+#, lua-format
+msgid "Search order: %s"
+msgstr "Thứ tự tìm kiếm: %s"
 
 msgid "Set"
 msgstr "Đặt"
@@ -1189,6 +1199,14 @@ msgstr "Thiết lập và xác minh"
 
 msgid "Please fill in all fields"
 msgstr "Vui lòng điền đầy đủ các trường"
+
+#, lua-format
+#~ msgid "%d items selected for %s."
+#~ msgstr "Đã chọn %d mục cho %s."
+
+#, lua-format
+#~ msgid "Filter cleared for %s."
+#~ msgstr "Đã xóa bộ lọc cho %s."
 
 #~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
 #~ msgstr "Z-library hiện đang từ chối các lượt tìm kiếm. Lỗi nằm ở phía Z-library, không phải plugin: danh sách, Phổ biến nhất và tải xuống vẫn hoạt động."

@@ -57,6 +57,8 @@ local http_stub = { request = function(params) return server.handler(params) end
 package.preload["socket.http"] = function() return http_stub end
 
 local Api = require("zlibrary.api")
+-- Every server here is a Z-library server; redirect_block_page_harness has the check for that.
+Api.healthCheck = function() return { success = true } end
 
 local function reset(routes, handler)
     server.routes, server.seen, pinned = routes or {}, {}, nil

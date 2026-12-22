@@ -60,6 +60,8 @@ end
 
 local Config = require("zlibrary.config")
 local Api = require("zlibrary.api")
+-- Every server here is a Z-library server; redirect_block_page_harness has the check for that.
+Api.healthCheck = function() return { success = true } end
 
 -- As a fork: the guard replaces methods on the cache object, so give the parent its own back after.
 local function inChild(task)

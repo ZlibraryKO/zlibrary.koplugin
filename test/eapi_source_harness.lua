@@ -39,6 +39,8 @@ end }
 package.preload["socket.http"] = function() return http_stub end
 
 local Api = require("zlibrary.api")
+-- Every server here is a Z-library server; redirect_block_page_harness has the check for that.
+Api.healthCheck = function() return { success = true } end
 local SOURCE = "zlibrary.koplugin"   -- the plugin names itself, like its User-Agent
 
 local function send(url, headers, routes)

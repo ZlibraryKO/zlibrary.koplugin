@@ -456,6 +456,21 @@ function Api.makeHttpRequest(options)
     if redir_res.has_redirect then
         if redir_res.real_url then
             if redir_res.real_url_base and not options.skipRedirectCache then
+                -- Before anything is stored or sent there: is it a Z-library server? A provider that
+                -- blocks a mirror redirects it to a page of its own, which must not get the session or
+                -- the password. healthCheck sends neither, and sets skipRedirectCache itself.
+                local check = Api.healthCheck(redir_res.real_url_base, true)
+                if not check.success then
+                    logger.warn(string.format("Zlibrary:Api.makeHttpRequest - %s redirects to %s, which is not a Z-library server",
+                        _loggableUrl(options.url), redir_res.real_url_base))
+                    local parsed = socket_url.parse(options.url or "")
+                    -- As when the address does not resolve, for which the reader is offered another server.
+                    -- No status: callers take one for an answer from Z-library, and a sign-in would go on
+                    -- to its other endpoint.
+                    return { elapsed = result.elapsed, error = Api.isBlockedError(check.error) and check.error
+                        or string.format("%s (%s). %s", Api.DNS_ERROR_TEXT, (parsed and parsed.host) or tostring(options.url),
+                            T("The Z-library address may be wrong or no longer exist.")) }
+                end
                 Config.setCacheRealUrl(options.url, redir_res.real_url_base)
             end
             -- A mirror move, and the caller offered a rebuild: only it can reconstruct the API

@@ -8,6 +8,13 @@ to `main` — so the top section is the one about to ship.
 
 ## 1.0.72
 
+### Security
+
+**Your sign-in is not sent on to a block page.** An internet provider that blocks a Z-library server
+redirects it to a page of its own. The plugin took that page for the server's new address and sent it
+your session, or your email and password when signing in. It now first checks, without sending anything
+of yours, that the new address is a Z-library server. If it is not, you can have the plugin find another one.
+
 ### Fixed
 
 **Searches keep working when a Z-library server moves.** A server that sent the search on to a new

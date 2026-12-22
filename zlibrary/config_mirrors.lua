@@ -78,6 +78,25 @@ function Config.clearCacheRealUrlIfPinned(url)
     return true
 end
 
+-- A request in a forked child can find out that the mirror moved, or that the address it moved to stopped
+-- working, but cannot store that (Config.disableSubprocessWrites). So the parent takes the state before the
+-- fork, and hands it to adoptRealUrl with what the child's Config.getCacheRealUrl() says at the end.
+function Config.getRealUrlState()
+    return { base_url = Config.getBaseUrl(true), real_url = Config.getCacheRealUrl() }
+end
+
+function Config.adoptRealUrl(before, real_url)
+    -- Unchanged: storing it again would only make its ten minutes start over.
+    if real_url == before.real_url then return end
+    -- The parent has moved on, for instance to another server: what the child found is about the old one.
+    if Config.getBaseUrl(true) ~= before.base_url or Config.getCacheRealUrl() ~= before.real_url then return end
+    if real_url then
+        Config.getConfigRuntimeCache():insert("api_real_url", real_url)
+    else
+        Config.clearCacheRealUrl()
+    end
+end
+
 function Config.getBaseUrl(is_original)
     local configured_url = (not is_original and Config.getCacheRealUrl()) or Config.getSetting(Config.SETTINGS_BASE_URL_KEY)
     if configured_url == nil or configured_url == "" then

@@ -6,6 +6,14 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.72
+
+### Fixed
+
+**Searches keep working when a Z-library server moves.** A server that sent the search on to a new
+address could get an empty request there, so the search failed or found nothing. The search now arrives
+whole, and the plugin goes to the new address directly for the next ten minutes.
+
 ## 1.0.71
 
 ### Added

@@ -1,11 +1,13 @@
--- Does what a discovery run finds end up where the reader can use it?
+-- Does what a discovery run finds end up where the reader can use it -- and only when they want it?
 --
--- It did not:
+-- Two bugs, both between Discovery.run and the background tasks it starts:
 --
 --   * The fetched list of servers was written to the cache by the forked child. The parent has its own
 --     copy of that cache in memory and never saw it, so "Refresh Dynamic Domains" added nothing until
 --     KOReader restarted, and each run fetched the list again. With a list over five days old it was
 --     worse: the parent then removed the expired entry, and with it the file the child had just written.
+--   * Closing the "Set base URL" screen during a check still set one of the servers found so far. The
+--     close handler forgot first_working_url, but not the list on_batch_end picks from.
 --
 -- Drives the real Discovery.run. A pushed task runs against a copy of the caches, as in a fork, and only
 -- its return value comes back; clearTasks aborts the batch the way the real channel does.
@@ -136,5 +138,25 @@ for _, case in ipairs({ { "a failed fetch", { success = false } },
             rig.errors == 1 and table.concat(rig.offered, ",") == "old.example",
             rig.errors .. " error(s), offered: " .. table.concat(rig.offered, ","))
 end
+
+-- ---------------------------------------------------------------- closing the screen changes nothing
+local function answer(at, url)
+    rig.batch.on_item_end(at, { url = url }, true, { success = true, elapsed = 50 })
+end
+
+rig = build({ "old.example" }, LIST)
+rig.plugin:autoDiscoverAndSetBaseUrl(true)
+press(rig, "Auto-discover base URL")
+answer(1, "https://one.example")
+rig.close()
+r.check("closing the screen during a check keeps the reader's server", rig.base == "https://mine.example", rig.base)
+
+-- The other side of it: a check that is left to finish still picks one.
+rig = build({ "old.example" }, LIST)
+rig.plugin:autoDiscoverAndSetBaseUrl(true)
+press(rig, "Auto-discover base URL")
+answer(1, "https://one.example")
+rig.batch.on_batch_end(false, {})
+r.check("a check that runs to the end sets a server that answered", rig.base == "https://one.example", rig.base)
 
 r.finish()

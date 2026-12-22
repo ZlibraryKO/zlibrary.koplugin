@@ -17,6 +17,9 @@ whole, and the plugin goes to the new address directly for the next ten minutes.
 **Refresh Dynamic Domains works right away.** New servers only appeared after restarting KOReader, and
 sometimes not at all. They are now in the list as soon as it has been fetched.
 
+**Closing "Set base URL" during a check keeps your server.** If a server had already answered, closing
+the screen switched you to it.
+
 ## 1.0.71
 
 ### Added

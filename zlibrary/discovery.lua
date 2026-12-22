@@ -437,8 +437,10 @@ function Discovery.run(self, is_interactive, retry_callback)
         connection_menu = Ui.showUrlCheckProgress(self, menu_items, function()
             -- Clear the state BEFORE clearTasks: it runs the session abort hooks synchronously, and
             -- the batch hook calls on_batch_end -> finishDiscovery, which would otherwise still see
-            -- first_working_url and set the base URL the user just walked away from.
+            -- first_working_url and set the base URL the user just walked away from. `working` too:
+            -- on_batch_end picks from it again.
             first_working_url = nil
+            working = {}
             best_elapsed = nil
             is_discovering = false
             self.discover_channel:clearTasks()

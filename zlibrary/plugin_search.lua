@@ -146,9 +146,12 @@ function Zlibrary:performSearch(query)
             logger.dbg(string.format("Zlibrary:performSearch - Fetch successful. Results: %d", #api_result.results))
             Config.addSearchHistory(query)
             self.current_search_query = query
-            -- Kept with the results rather than read again for the next page: switching the
-            -- dialog's toggle and cancelling would otherwise append articles to a list of books.
+            -- Kept with the results rather than read again for the next page: changing these in the
+            -- search dialog and closing it would otherwise append articles to a list of books, or
+            -- books in another language or order.
             self.current_search_content_type = content_type
+            self.current_search_filters = {
+                languages = selected_languages, extensions = selected_extensions, order = selected_order }
             self.current_search_api_page_loaded = current_page_to_search
             self.all_search_results_data = api_result.results
             self.has_more_api_results = true
@@ -205,12 +208,10 @@ function Zlibrary:displaySearchResults(initial_book_data_list, query_string)
             local loading_msg_more = Ui.showCancellableLoadingMessage(string.format(T("Loading more results (Page %s)..."), next_api_page_to_fetch))
 
             local user_session_more = Config.getUserSession()
-            local selected_languages_more = Config.getSearchLanguages()
-            local selected_extensions_more = Config.getSearchExtensions()
-            local selected_order_more = Config.getSearchOrder()
+            local filters = self.current_search_filters
 
             local task_load_more = function()
-                return Api.search(self.current_search_query, user_session_more.user_id, user_session_more.user_key, selected_languages_more, selected_extensions_more, selected_order_more, next_api_page_to_fetch, self.current_search_content_type)
+                return Api.search(self.current_search_query, user_session_more.user_id, user_session_more.user_key, filters.languages, filters.extensions, filters.order, next_api_page_to_fetch, self.current_search_content_type)
             end
 
             local on_success_load_more

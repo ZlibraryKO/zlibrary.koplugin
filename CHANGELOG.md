@@ -24,6 +24,10 @@ the screen switched you to it.
 and format was saved over the first one. It is now saved next to it, as "Title - Author (2).epub", and
 the question before the download shows that name.
 
+**More results come from the same search.** After changing the languages, formats or order in the search
+box and closing it, the next page of the results on screen used the new choice. It now keeps to the one
+you searched with.
+
 ## 1.0.71
 
 ### Added

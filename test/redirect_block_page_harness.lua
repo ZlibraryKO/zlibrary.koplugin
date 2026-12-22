@@ -5,6 +5,9 @@
 -- took its address for the mirror's for ten minutes. Now the new address first has to answer as a
 -- Z-library server, to a request without cookies or anything else of the reader's.
 --
+-- Signing in goes further. With a provider's DNS the blocked address itself already is the provider's, so
+-- the password was gone before any redirect: the server has to answer the same check first.
+--
 -- Drives the real sign-in, search and details calls against scripted servers. redirect_follow_harness has
 -- the rules for following a redirect once the address is trusted.
 
@@ -90,6 +93,9 @@ for _, status in ipairs({ 404, 200 }) do
             ["www.provider.example"] = function() return status, "<html>This site is blocked</html>" end,
         }, case[2])
         r.check(label .. ": gets nothing of the reader's", got("www.provider.example") == "", "got " .. got("www.provider.example"))
+        if case[1] == "sign-in" then
+            r.check(label .. ": nor does the blocked address itself", got("mirror.example") == "", "got " .. got("mirror.example"))
+        end
         r.check(label .. ": is not taken for the mirror's new address", pinned == nil, tostring(pinned))
         r.check(label .. ": the reader is offered another server",
             tostring(result.error):find(Api.DNS_ERROR_TEXT, 1, true) == 1
@@ -107,7 +113,9 @@ for _, case in ipairs(CALLS) do
     r.check(case[1] .. ", mirror moved: asked first, without anything of the reader's",
         seen[2].host == "new.example" and seen[2].path == "/eapi/info/ok" and not seen[2].cookie and not seen[2].body,
         seen[2].host .. seen[2].path)
-    r.check(case[1] .. ", mirror moved: three requests in all", #seen == 3, #seen .. " requests")
+    -- Signing in checks the mirror itself first, which is redirected as well.
+    local expected = case[1] == "sign-in" and 5 or 3
+    r.check(case[1] .. ", mirror moved: " .. expected .. " requests in all", #seen == expected, #seen .. " requests")
 end
 
 -- An address that does not answer at all is no Z-library server either.
@@ -121,6 +129,18 @@ result = run({ ["mirror.example"] = movedTo("https://walled.example"),
     ["walled.example"] = function() return 513, "<html>Verifying your browser</html>" end }, CALLS[1][2])
 r.check("a new address behind a browser check: says so, and gets nothing",
     Api.isBlockedError(result.error) and got("walled.example") == "", tostring(result.error))
+
+-- Signing in at an address that is not, or not now, a Z-library server.
+for _, case in ipairs({
+    { "a page of someone else's", function() return 404, "<html>This site is blocked</html>" end, Api.DNS_ERROR_TEXT },
+    { "one that is out of order", function() return 503, "" end, "HTTP Error: 503" },
+    { "one that does not answer", function() return nil, "timeout" end, "Request timed out" },
+}) do
+    result = run({ ["mirror.example"] = case[2] }, CALLS[1][2])
+    r.check("sign-in at " .. case[1] .. ": the password stays here", got("mirror.example") == "", got("mirror.example"))
+    r.check("sign-in at " .. case[1] .. ": says what is wrong, and not that the password is",
+        tostring(result.error):find(case[3], 1, true) == 1 and not Api.isCredentialRejection(result.error), tostring(result.error))
+end
 
 -- A redirect within the mirror itself needs no check.
 run({ ["mirror.example"] = function(path)

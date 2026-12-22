@@ -14,6 +14,7 @@ local Api = require("zlibrary.api_core")
 local Shared = require("zlibrary.api_shared")
 local _extractErrorFromJsonBody = Shared._extractErrorFromJsonBody
 local _loggableUrl = Shared._loggableUrl
+local _wrongAddressError = Shared._wrongAddressError
 
 -- Reads the mirror's new address out of a 30x that the caller has already received. The headers
 -- come from that very response: makeHttpRequest only asks for this check when options.redirect was
@@ -431,11 +432,7 @@ function Api.makeHttpRequest(options)
             -- connection itself is usually fine, and telling the user to check it sends them
             -- after the wrong problem: the base URL is dead or misspelled. LuaSocket returns
             -- these strings as fixed C literals, so matching them is locale-safe.
-            local parsed = socket_url.parse(options.url or "")
-            result.error = string.format("%s (%s). %s",
-                Api.DNS_ERROR_TEXT,
-                (parsed and parsed.host) or tostring(options.url),
-                T("The Z-library address may be wrong or no longer exist."))
+            result.error = _wrongAddressError(options.url)
         else
             result.error = T("Network connection error - please check your internet connection and try again")
         end
@@ -463,13 +460,11 @@ function Api.makeHttpRequest(options)
                 if not check.success then
                     logger.warn(string.format("Zlibrary:Api.makeHttpRequest - %s redirects to %s, which is not a Z-library server",
                         _loggableUrl(options.url), redir_res.real_url_base))
-                    local parsed = socket_url.parse(options.url or "")
                     -- As when the address does not resolve, for which the reader is offered another server.
                     -- No status: callers take one for an answer from Z-library, and a sign-in would go on
                     -- to its other endpoint.
                     return { elapsed = result.elapsed, error = Api.isBlockedError(check.error) and check.error
-                        or string.format("%s (%s). %s", Api.DNS_ERROR_TEXT, (parsed and parsed.host) or tostring(options.url),
-                            T("The Z-library address may be wrong or no longer exist.")) }
+                        or _wrongAddressError(options.url) }
                 end
                 Config.setCacheRealUrl(options.url, redir_res.real_url_base)
             end

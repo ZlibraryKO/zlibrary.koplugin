@@ -14,6 +14,7 @@ to `main` — so the top section is the one about to ship.
 redirects it to a page of its own. The plugin took that page for the server's new address and sent it
 your session, or your email and password when signing in. It now first checks, without sending anything
 of yours, that the new address is a Z-library server. If it is not, you can have the plugin find another one.
+When you sign in, it checks the server itself the same way before your password leaves the device.
 
 ### Fixed
 

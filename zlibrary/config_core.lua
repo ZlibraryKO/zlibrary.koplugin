@@ -117,13 +117,31 @@ end
 -- Anything it writes is invisible to the parent, is clobbered by the parent's next flush, and can
 -- destroy it outright: KVCache:remove purges the file when its last key goes, and LuaSettings:flush
 -- renames the file aside before rewriting it, which is not atomic across processes. Children run to
--- os.exit, so their writes are worthless anyway. Neuter the writes and keep the reads: `get` still
--- resolves through the metatable, so the child can still read the base URL it inherited.
+-- os.exit, so their writes are worthless anyway. Keep them beside the cache instead, for this process
+-- only: a redirect stores the mirror's new address, and the request is then built again from it.
 function Config.disableRuntimeCacheWrites()
     local cache = Config.getConfigRuntimeCache()
-    cache.insert = function() return false end
-    cache.remove = function() return false end
-    cache.clear = function() return true end
+    local inherited_get = cache.get
+    local own, cleared = {}, false -- key -> { value }, or false once removed
+    cache.get = function(self, key, ...)
+        if own[key] then return own[key][1] end
+        if cleared or own[key] == false then return nil end
+        return inherited_get(self, key, ...)
+    end
+    cache.insert = function(_, key, value)
+        if type(key) ~= "string" or value == nil then return false end
+        own[key] = { value }
+        return true
+    end
+    cache.remove = function(_, key)
+        if type(key) ~= "string" then return false end
+        own[key] = false
+        return true
+    end
+    cache.clear = function()
+        own, cleared = {}, true
+        return true
+    end
 end
 
 -- Everything a forked child must not write. Called first thing in every child this plugin forks.
@@ -136,8 +154,8 @@ end
 --
 -- The in-memory effect of a write is kept, because code in the child may read back what it just
 -- set; only the flush goes. Anything a child genuinely needs to persist has to come back in its
--- result and be written by the parent -- see ApiHelper.fetchWithAuth for a session, and
--- discovery's on_item_end for a blocked mirror.
+-- result and be written by the parent -- see ApiHelper.fetchWithAuth for a session,
+-- discovery's on_item_end for a blocked mirror, and Config.adoptRealUrl for a mirror that moved.
 --
 -- Per-book cache files are deliberately left writable: a child writing <hash>_info.lua or a cover
 -- is how the preloader warms those caches, and each of those files belongs to one book.

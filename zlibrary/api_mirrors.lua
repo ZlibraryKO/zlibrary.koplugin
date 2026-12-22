@@ -29,7 +29,9 @@ function Api.healthCheck(baseUrl, skip_redir_cache, redir_url)
     if is_redir_callback then return http_result end
     if http_result.error then
         logger.dbg("Api.healthCheck - Failed for " .. baseUrl .. ": " .. tostring(http_result.error))
-        return { success = false, error = http_result.error, elapsed = http_result.elapsed}
+        return { success = false, error = http_result.error, elapsed = http_result.elapsed,
+            status_code = type(http_result.status_code) == "number" and http_result.status_code or nil,
+            unanswered = type(http_result.status_code) ~= "number" }
     end
 
     if not http_result.status_code or http_result.status_code < 200 or http_result.status_code >= 300 then

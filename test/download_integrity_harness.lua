@@ -62,8 +62,10 @@ env.Api = {
 
 -- The real one, not a copy: downloadBook builds its Cookie header with it, and a stand-in here
 -- would stop telling the truth the moment the session format changed.
-env._sessionCookie = support.extract_function(PLUGIN .. "/zlibrary/api_shared.lua", "_sessionCookie",
+local sessionCookie = support.extract_function(PLUGIN .. "/zlibrary/api_shared.lua", "_sessionCookie",
     { string = string })
+env._sessionCookieFor = function(_, user_id, user_key) return sessionCookie(user_id, user_key) end
+env.MAX_REDIRECTS = 5
 -- Only used to keep the signed query out of the log; log_redaction_harness checks what it does.
 env._loggableUrl = function(url) return tostring(url) end
 

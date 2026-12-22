@@ -36,6 +36,7 @@ package.preload["zlibrary.config"] = function()
         getCacheRealUrl = function() return nil end,
         clearCacheRealUrlIfPinned = function() return false end,
         markMirrorBlocked = function() end,
+        getBaseUrl = function() return "https://mirror.example" end,
         getUserAgent = function() return "UA" end,
         getDownloadTimeout = function() return { 15, -1 } end,
         getSearchTimeout = function() return { 15, 15 } end,

@@ -57,6 +57,8 @@ local http_stub = { request = function(params) return server.handler(params) end
 package.preload["socket.http"] = function() return http_stub end
 
 local Api = require("zlibrary.api")
+-- Every server here is a Z-library server; redirect_block_page_harness has the check for that.
+Api.healthCheck = function() return { success = true } end
 
 local function reset(routes, handler)
     server.routes, server.seen, pinned = routes or {}, {}, nil
@@ -256,6 +258,30 @@ local cross = server.seen[2] and server.seen[2].cookie or ""
 r.check("cookie is NOT replayed to another host",
         string.find(cross, "SECRET", 1, true) == nil,
         "leaked to " .. tostring(server.seen[2] and server.seen[2].url) .. ": " .. cross)
+
+-- The same after that host has had its cookie back once: by then it is in the request's own header,
+-- which went along to the next host. The caller's session does go along.
+reset(nil, function(params)
+    local cookie = params.headers and params.headers["Cookie"]
+    table.insert(server.seen, { url = params.url, cookie = cookie })
+    if params.url:find("^https://b%.example/") then
+        if params.sink then params.sink("{}") end
+        return 1, 200, {}, "HTTP/1.1 200"
+    elseif tostring(cookie):find("SECRET", 1, true) then
+        return 1, 307, { location = "https://b.example/eapi/user/login" }, "HTTP/1.1 307"
+    end
+    return 1, 307, { location = A, ["set-cookie"] = "SECRET=leakme; Path=/" }, "HTTP/1.1 307"
+end)
+for _, case in ipairs({ { "with a session", "remix_userid=42" }, { "without one", nil } }) do
+    server.seen = {}
+    Api.makeHttpRequest{ url = A, method = "GET", headers = { ["Cookie"] = case[2] } }
+    local second, third = server.seen[2] or {}, server.seen[3] or {}
+    r.check("challenge, then another host, " .. case[1] .. ": the first host got its cookie back",
+            tostring(second.cookie):find("SECRET=leakme", 1, true) ~= nil, "Cookie: " .. tostring(second.cookie))
+    r.check("challenge, then another host, " .. case[1] .. ": the other host gets only what the caller sent",
+            third.url == "https://b.example/eapi/user/login" and third.cookie == case[2],
+            tostring(third.url) .. " Cookie: " .. tostring(third.cookie))
+end
 
 -- ---------------------------------------------------------------- onRedirect still owns moves
 -- A cross-host hop must still hand control to the caller's rebuild: only it can reconstruct the

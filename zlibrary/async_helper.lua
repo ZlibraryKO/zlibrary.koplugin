@@ -551,17 +551,20 @@ function AsyncHelper.runCancellable(task_func, on_success, on_error, loading_msg
     end
 
     Trapper:wrap(function()
+        -- Required here to keep async_helper out of a require cycle with zlibrary.config.
+        local Config = require("zlibrary.config")
+        local real_url_before = Config.getRealUrlState()
         local function child_task()
             -- This process exists only to return a result, and it shares the runtime cache file
             -- with the parent. Nothing it writes there can help, and some of it would destroy the
-            -- parent's copy (same reasoning as the download child). Lazy require: fine after
-            -- fork, and keeps async_helper out of a require cycle with zlibrary.config.
-            require("zlibrary.config").disableSubprocessWrites()
+            -- parent's copy (same reasoning as the download child). The one thing worth keeping,
+            -- where the mirror moved to, goes back with the result.
+            Config.disableSubprocessWrites()
             local ok, result = pcall(task_func)
             if ok then
-                return { ok = true, data = result }
+                return { ok = true, data = result, real_url = Config.getCacheRealUrl() }
             end
-            return { ok = false, err = tostring(result) }
+            return { ok = false, err = tostring(result), real_url = Config.getCacheRealUrl() }
         end
 
         -- dismissableRunInSubprocess returns completed=false both for "user dismissed" and for
@@ -599,6 +602,9 @@ function AsyncHelper.runCancellable(task_func, on_success, on_error, loading_msg
             deliver(false, T("Network request failed") .. ": no result from the background request")
             return
         end
+
+        -- Before the callbacks: they may send the next request.
+        Config.adoptRealUrl(real_url_before, envelope.real_url)
 
         if envelope.ok then
             deliver(true, envelope.data)

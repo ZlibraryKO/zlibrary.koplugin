@@ -129,7 +129,7 @@ local function _filingDestDir(download_dir, target, author)
 end
 
 -- A path in dir for filename that does not clash: "Book.epub", then "Book (2).epub",
--- "Book (3).epub"... Filing keeps both copies rather than overwriting an existing book.
+-- "Book (3).epub"... Downloading and filing keep both copies rather than overwriting an existing book.
 local function _uniqueDestPath(dir, filename)
     local candidate = dir .. "/" .. filename
     if not util.fileExists(candidate) then return candidate end
@@ -288,7 +288,11 @@ function Download.run(self, book)
         logger.dbg(string.format("Zlibrary:downloadBook - Created downloads directory: %s", target_dir))
     end
 
-    local target_filepath = target_dir .. "/" .. filename
+    -- Editions often share title, author and format, so a file of that name can be another book, or the
+    -- reader's own copy: never write over it. `filename` stays the plain name, for filing the book into a
+    -- folder where that one is free.
+    local target_filepath = _uniqueDestPath(target_dir, filename)
+    local target_filename = target_filepath:sub(#target_dir + 2)
     logger.dbg(string.format("Zlibrary:downloadBook - Target filepath: %s", target_filepath))
 
     local attemptDownload
@@ -398,7 +402,7 @@ function Download.run(self, book)
                     return target_filepath
                 end
 
-                Ui.confirmOpenBook(filename, has_wifi_toggle, default_turn_off_wifi, function(should_turn_off_wifi, chosen_target)
+                Ui.confirmOpenBook(target_filename, has_wifi_toggle, default_turn_off_wifi, function(should_turn_off_wifi, chosen_target)
                     if should_turn_off_wifi then
                         NetworkMgr:disableWifi(function()
                             logger.dbg("Zlibrary:downloadBook - Wi-Fi disabled after download as requested by user")
@@ -532,7 +536,7 @@ function Download.run(self, book)
         end)
     end
 
-    Ui.confirmDownload(filename, function()
+    Ui.confirmDownload(target_filename, function()
         attemptDownload()
     end)
 end

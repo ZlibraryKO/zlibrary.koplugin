@@ -14,6 +14,7 @@ local Api = require("zlibrary.api_core")
 local Shared = require("zlibrary.api_shared")
 local _extractErrorFromJsonBody = Shared._extractErrorFromJsonBody
 local _loggableUrl = Shared._loggableUrl
+local _wrongAddressError = Shared._wrongAddressError
 
 -- Reads the mirror's new address out of a 30x that the caller has already received. The headers
 -- come from that very response: makeHttpRequest only asks for this check when options.redirect was
@@ -185,8 +186,10 @@ local function _applyCookies(options)
         return
     end
     local parsed = socket_url.parse(options.url or "")
-    local cookies = parsed and parsed.host and jar[parsed.host]
-    if not cookies or not next(cookies) then
+    local cookies = parsed and parsed.host and jar[parsed.host] or {}
+    -- Nothing to add. But once a cookie has been added (there is a base then), the header still holds it,
+    -- and has to be rebuilt for a host it is not for.
+    if not next(cookies) and options._cookie_header_base == nil then
         return
     end
 
@@ -209,7 +212,7 @@ local function _applyCookies(options)
             headers[k] = v
         end
     end
-    headers["Cookie"] = table.concat(parts, "; ")
+    headers["Cookie"] = #parts > 0 and table.concat(parts, "; ") or nil
     options.headers = headers
 end
 
@@ -265,6 +268,8 @@ local function _applyRedirectMethod(options, status_code)
     end
 end
 
+-- options.follow = false: do not follow a redirect, but return where it leads as result.redirect_to. For a
+-- caller with a sink of its own, which has the body of the redirect in it by then.
 function Api.makeHttpRequest(options)
     logger.dbg(string.format("Zlibrary:Api.makeHttpRequest - START - URL: %s, Method: %s", _loggableUrl(options.url), options.method or "GET"))
     
@@ -429,11 +434,7 @@ function Api.makeHttpRequest(options)
             -- connection itself is usually fine, and telling the user to check it sends them
             -- after the wrong problem: the base URL is dead or misspelled. LuaSocket returns
             -- these strings as fixed C literals, so matching them is locale-safe.
-            local parsed = socket_url.parse(options.url or "")
-            result.error = string.format("%s (%s). %s",
-                Api.DNS_ERROR_TEXT,
-                (parsed and parsed.host) or tostring(options.url),
-                T("The Z-library address may be wrong or no longer exist."))
+            result.error = _wrongAddressError(options.url)
         else
             result.error = T("Network connection error - please check your internet connection and try again")
         end
@@ -452,8 +453,24 @@ function Api.makeHttpRequest(options)
     local skip_redirect_check = options.redirect and true or false
     local redir_res = _checkAndHandleRedirect(skip_redirect_check, result.status_code, options.url, result.headers)
     if redir_res.has_redirect then
-        if redir_res.real_url then
+        if redir_res.real_url and options.follow == false then
+            result.redirect_to = redir_res.real_url
+            return result
+        elseif redir_res.real_url then
             if redir_res.real_url_base and not options.skipRedirectCache then
+                -- Before anything is stored or sent there: is it a Z-library server? A provider that
+                -- blocks a mirror redirects it to a page of its own, which must not get the session or
+                -- the password. healthCheck sends neither, and sets skipRedirectCache itself.
+                local check = Api.healthCheck(redir_res.real_url_base, true)
+                if not check.success then
+                    logger.warn(string.format("Zlibrary:Api.makeHttpRequest - %s redirects to %s, which is not a Z-library server",
+                        _loggableUrl(options.url), redir_res.real_url_base))
+                    -- As when the address does not resolve, for which the reader is offered another server.
+                    -- No status: callers take one for an answer from Z-library, and a sign-in would go on
+                    -- to its other endpoint.
+                    return { elapsed = result.elapsed, error = Api.isBlockedError(check.error) and check.error
+                        or _wrongAddressError(options.url) }
+                end
                 Config.setCacheRealUrl(options.url, redir_res.real_url_base)
             end
             -- A mirror move, and the caller offered a rebuild: only it can reconstruct the API

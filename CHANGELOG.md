@@ -6,6 +6,44 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.72
+
+### Security
+
+**Your sign-in is not sent on to a block page.** An internet provider that blocks a Z-library server
+redirects it to a page of its own. The plugin took that page for the server's new address and sent it
+your session, or your email and password when signing in. It now first checks, without sending anything
+of yours, that the new address is a Z-library server. If it is not, you can have the plugin find another one.
+When you sign in, it checks the server itself the same way before your password leaves the device.
+
+**Download servers no longer get your session.** Books come from separate servers that do not need it, so
+the plugin now only sends it to the Z-library server itself.
+
+### Fixed
+
+**Searches keep working when a Z-library server moves.** A server that sent the search on to a new
+address could get an empty request there, so the search failed or found nothing. The search now arrives
+whole, and the plugin goes to the new address directly for the next ten minutes.
+
+**Refresh Dynamic Domains works right away.** New servers only appeared after restarting KOReader, and
+sometimes not at all. They are now in the list as soon as it has been fetched.
+
+**Closing "Set base URL" during a check keeps your server.** If a server had already answered, closing
+the screen switched you to it.
+
+**A download no longer replaces a book you already have.** Another edition with the same title, author
+and format was saved over the first one. It is now saved next to it, as "Title - Author (2).epub", and
+the question before the download shows that name.
+
+**More results come from the same search.** After changing the languages, formats or order in the search
+box and closing it, the next page of the results on screen used the new choice. It now keeps to the one
+you searched with.
+
+**Comments no longer appear twice.** This happened with books whose comments are all replies.
+
+**Cookies stay with the server that set them.** After two redirects in a row, a server's own cookie
+could go along to the next server.
+
 ## 1.0.71
 
 ### Added

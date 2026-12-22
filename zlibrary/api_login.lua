@@ -7,6 +7,8 @@ local logger = require("zlibrary.log")
 local json = require("json")
 local T = require("zlibrary.gettext")
 local Api = require("zlibrary.api_core")
+local Shared = require("zlibrary.api_shared")
+local _wrongAddressError = Shared._wrongAddressError
 
 -- The sign-in endpoints, in the order they are tried.
 --
@@ -245,6 +247,21 @@ end
 
 function Api.login(email, password)
     logger.dbg(string.format("Zlibrary:Api.login - START"))
+
+    -- Is there a Z-library server at this address? Where a provider blocks it, its DNS sends the name to a
+    -- server of its own, which would get the password. The check carries nothing of the reader's.
+    local base = Config.getBaseUrl()
+    if base then
+        local check = Api.healthCheck(base, true)
+        if not check.success then
+            -- No answer, a browser check or a server out of order: say that. Any other answer is not Z-library's.
+            local status = check.status_code or 0
+            local as_is = check.unanswered or status >= 500 or status == 429 or Api.isBlockedError(check.error)
+            local err = as_is and check.error or _wrongAddressError(base)
+            logger.warn(string.format("Zlibrary:Api.login - not signing in, no Z-library server at %s: %s", base, tostring(check.error)))
+            return { user_id = nil, user_key = nil, error = err }
+        end
+    end
 
     local primary, secondary = Api.LOGIN_ENDPOINTS[1], Api.LOGIN_ENDPOINTS[2]
     local result, outcome = _attemptLogin(primary, email, password)

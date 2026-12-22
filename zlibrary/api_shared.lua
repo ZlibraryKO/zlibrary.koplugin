@@ -8,6 +8,8 @@ local AuthorName = require("zlibrary.author_name")
 local logger = require("zlibrary.log")
 local json = require("json")
 local socket_url = require("socket.url")
+local T = require("zlibrary.gettext")
+local Api = require("zlibrary.api_core")
 
 -- util.trim indexes its argument directly, with no nil guard, so a missing field raises instead of
 -- falling back. Json null decodes to a function sentinel, which raises the same way, and a trimmed
@@ -61,6 +63,27 @@ local function _sessionCookie(user_id, user_key)
         return nil
     end
     return string.format("remix_userid=%s; remix_userkey=%s", user_id, user_key)
+end
+
+-- The session for a request to this address, or nil when it is not the Z-library server's: a download
+-- comes from servers with names of their own, and those have no business with it.
+local function _sessionCookieFor(url, user_id, user_key)
+    local host = (socket_url.parse(url or "") or {}).host
+    if not host then return nil end
+    for _, base in ipairs({ Config.getBaseUrl() or "", Config.getBaseUrl(true) or "" }) do
+        local own = (socket_url.parse(base) or {}).host
+        if own and ("." .. host:lower()):sub(-#own - 1) == "." .. own:lower() then
+            return _sessionCookie(user_id, user_key)
+        end
+    end
+    return nil
+end
+
+-- For an address where there is no Z-library server. Ui.showRetryErrorDialog offers another one.
+local function _wrongAddressError(url)
+    local parsed = socket_url.parse(url or "")
+    return string.format("%s (%s). %s", Api.DNS_ERROR_TEXT, (parsed and parsed.host) or tostring(url),
+        T("The Z-library address may be wrong or no longer exist."))
 end
 
 local function _authedHeaders(user_id, user_key)
@@ -171,6 +194,8 @@ return {
     _safeTrim = _safeTrim,
     _usableCoverUrl = _usableCoverUrl,
     _sessionCookie = _sessionCookie,
+    _sessionCookieFor = _sessionCookieFor,
+    _wrongAddressError = _wrongAddressError,
     _authedHeaders = _authedHeaders,
     _transformApiBookData = _transformApiBookData,
     _extractErrorFromJsonBody = _extractErrorFromJsonBody,

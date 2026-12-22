@@ -9,7 +9,7 @@ local socketutil = require("socketutil")
 local T = require("zlibrary.gettext")
 local Api = require("zlibrary.api_core")
 local Shared = require("zlibrary.api_shared")
-local _sessionCookie = Shared._sessionCookie
+local _sessionCookieFor = Shared._sessionCookieFor
 local _authedHeaders = Shared._authedHeaders
 local _loggableUrl = Shared._loggableUrl
 
@@ -48,6 +48,8 @@ local function _storageErrorText()
     return T("Could not save the file. The device's storage may be full. Free up some space and try again.")
 end
 
+local MAX_REDIRECTS = 5
+
 function Api.downloadBook(download_url, target_filepath, user_id, user_key, referer_url, progress_callback)
     logger.dbg(string.format("Zlibrary:Api.downloadBook - START - URL: %s, Target: %s", _loggableUrl(download_url), target_filepath))
 
@@ -58,40 +60,57 @@ function Api.downloadBook(download_url, target_filepath, user_id, user_key, refe
     -- is fetched, and every failure below would then delete it -- so a quota-blocked re-download of a
     -- book the user already owns would destroy their copy. CoverCache does the same thing for covers.
     local temp_filepath = Api.getDownloadTempPath(target_filepath)
-    local file, err_open = io.open(temp_filepath, "wb")
-    if not file then
-        result.error = T("Failed to open target file") .. ": " .. (err_open or T("Unknown error"))
-        logger.err(string.format("Zlibrary:Api.downloadBook - END (File open error) - Error: %s", result.error))
-        return result
-    end
-
     local function discardTempFile()
         pcall(os.remove, temp_filepath)
     end
 
-    local headers = { ["User-Agent"] = Config.getUserAgent() }
-    headers["Cookie"] = _sessionCookie(user_id, user_key)
-    if referer_url then
-        headers["Referer"] = referer_url
+    -- Redirects are followed here and not by LuaSocket, which sends the same headers to every server: the
+    -- session is only for Z-library's own.
+    local http_result
+    local url = download_url
+    for hop = 0, MAX_REDIRECTS do
+        -- Opened again for each: what came with a redirect is not part of the book.
+        local file, err_open = io.open(temp_filepath, "wb")
+        if not file then
+            result.error = T("Failed to open target file") .. ": " .. (err_open or T("Unknown error"))
+            logger.err(string.format("Zlibrary:Api.downloadBook - END (File open error) - Error: %s", result.error))
+            return result
+        end
+
+        local headers = { ["User-Agent"] = Config.getUserAgent() }
+        headers["Cookie"] = _sessionCookieFor(url, user_id, user_key)
+        if referer_url then
+            headers["Referer"] = referer_url
+        end
+
+        local handle = socketutil.file_sink(file)
+        if type(progress_callback) == "function" and type(socketutil.chainSinkWithProgressCallback) == "function" then
+            handle = socketutil.chainSinkWithProgressCallback(handle, progress_callback)
+        end
+
+        http_result = Api.makeHttpRequest{
+            url = url,
+            method = "GET",
+            headers = headers,
+            sink = handle,
+            timeout = Config.getDownloadTimeout(),
+            follow = false,
+        }
+
+        -- The sink closes the handle at end of stream, but not when the request fails, so close
+        -- defensively; a double close is harmless here.
+        pcall(function() file:close() end)
+
+        if not http_result.redirect_to then break end
+        logger.dbg(string.format("Zlibrary:Api.downloadBook - redirect %d to %s", hop + 1, _loggableUrl(http_result.redirect_to)))
+        url = http_result.redirect_to
     end
-
-    local handle = socketutil.file_sink(file)
-    if type(progress_callback) == "function" and type(socketutil.chainSinkWithProgressCallback) == "function" then
-        handle = socketutil.chainSinkWithProgressCallback(handle, progress_callback)
+    if http_result.redirect_to then
+        result.error = T("Too many redirects")
+        discardTempFile()
+        logger.err(string.format("Zlibrary:Api.downloadBook - END (Redirects) - gave up at %s", _loggableUrl(url)))
+        return result
     end
-
-    local http_result = Api.makeHttpRequest{
-        url = download_url,
-        method = "GET",
-        headers = headers,
-        sink = handle,
-        timeout = Config.getDownloadTimeout(),
-        redirect = true,
-    }
-
-    -- The sink closes the handle at end of stream, but not when the request fails, so close
-    -- defensively; a double close is harmless here.
-    pcall(function() file:close() end)
 
     if _lostWhileSaving(temp_filepath, http_result) then
         result.error = _storageErrorText()

@@ -38,7 +38,7 @@ end
 local function runScenario(scenario, task_func, with_on_cancel)
     local rig = {
         ticks = {}, closed = {}, shown = {}, fallbacks = {},
-        successes = {}, errors = {}, cancels = 0,
+        successes = {}, errors = {}, adopted = {}, cancels = 0,
         child_ran = false, cache_disabled = false,
     }
 
@@ -53,7 +53,15 @@ local function runScenario(scenario, task_func, with_on_cancel)
         InfoMessage = { new = function(_, opts) return { text = opts.text, timeout = opts.timeout } end },
         require = function(mod)
             assert(mod == "zlibrary.config", "unexpected require: " .. tostring(mod))
-            return { disableSubprocessWrites = function() rig.cache_disabled = true end }
+            return {
+                disableSubprocessWrites = function() rig.cache_disabled = true end,
+                getRealUrlState = function() return "state before" end,
+                getCacheRealUrl = function() return "https://moved.example" end,
+                adoptRealUrl = function(before, real_url)
+                    table.insert(rig.adopted, { before = before, real_url = real_url,
+                        callbacks_run = #rig.successes + #rig.errors })
+                end,
+            }
         end,
     }
 
@@ -126,6 +134,10 @@ do
             string.format("errors=%d cancels=%d fallbacks=%d", #rig.errors, rig.cancels, #rig.fallbacks))
     r.check("the loading widget is closed on success", closed_loading(rig))
     r.check("the child disabled every shared write before running the task", rig.cache_disabled)
+    r.check("where the mirror moved to comes back from the child, before the callbacks run",
+            #rig.adopted == 1 and rig.adopted[1].before == "state before"
+                and rig.adopted[1].real_url == "https://moved.example" and rig.adopted[1].callbacks_run == 0,
+            #rig.adopted .. " time(s)")
     r.check("no cancelled notice is shown on success", #rig.shown == 0,
             "shown: " .. #rig.shown)
 end

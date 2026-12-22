@@ -1,11 +1,11 @@
 -- Comment replies whose parent_id points at a comment missing from the fetched page used to be
--- dropped silently: the "flatten if parent not found" fallback only fired when NO root comment
--- existed at all, so with at least one root present the orphan replies sat in the children map
--- forever and were never rendered. _renderComments now appends such orphans at the end as
--- top-level comments.
+-- dropped silently, except when no top-level comment existed at all: then every comment was rendered as
+-- one, and a reply to another reply appeared twice, once more below the one it answers. _renderComments
+-- now appends such orphans at the end as top-level comments, with their own replies below them, whether
+-- there are others or not.
 --
 -- This harness compiles the real _renderComments out of bookdetails_comments.lua and checks that
--- threaded replies, orphans, and the flatten fallback all render exactly once.
+-- threaded replies, orphans, and a page of nothing but replies all render exactly once.
 --
 -- usage: luajit bookdetails_orphans_harness.lua <plugin-root> <luasocket-src>
 
@@ -109,12 +109,20 @@ r.check("orphan not indented as a reply",
     not string.find(orphan_opening, "margin-left", 1, true),
     orphan_opening)
 
--- The flatten fallback (no root at all) still renders every comment, and the orphan pass must
--- not render them a second time.
+-- No top-level comment at all: every comment is still there, once.
 html = render({}, { comment(10, 999, "LONE-E") })
-r.check("flatten fallback renders the comment exactly once",
+r.check("a page with only an orphan renders it exactly once",
     count_occurrences(html, "LONE-E") == 1,
     string.format("found %d", count_occurrences(html, "LONE-E")))
+
+html = render({}, { comment(12, 11, "REPLY-G"), comment(11, 10, "REPLY-F"), comment(10, 999, "ORPHAN-E") })
+for _, text in ipairs({ "ORPHAN-E", "REPLY-F", "REPLY-G" }) do
+    r.check("a page of only replies: " .. text .. " rendered exactly once",
+        count_occurrences(html, text) == 1, string.format("found %d", count_occurrences(html, text)))
+end
+r.check("with each reply below the one it answers",
+    (html:find("ORPHAN-E", 1, true) or 0) < (html:find("REPLY-F", 1, true) or 0)
+        and (html:find("REPLY-F", 1, true) or 0) < (html:find("REPLY-G", 1, true) or 0), "")
 
 -- A fully threaded page appends nothing: one node per comment, no duplicates.
 html = render({}, { comment(2, 1, "CHILD-B"), comment(1, nil, "ROOT-A") })

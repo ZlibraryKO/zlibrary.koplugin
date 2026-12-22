@@ -111,6 +111,8 @@ local function logged(needle)
 end
 
 local Api = require("zlibrary.api")
+-- The server is there; redirect_block_page_harness has what happens when it is not.
+Api.healthCheck = function() return { success = true } end
 
 local function login_returning(script)
     serve = script

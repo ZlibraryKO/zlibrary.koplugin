@@ -43,7 +43,7 @@ local env = {
     lfs = { attributes = function() return 512 end },
     io = { open = function() return { close = function() end } end },
     os = { remove = function() return true end, rename = function() return true end },
-    _sessionCookie = function() return nil end,
+    _sessionCookieFor = function() return nil end, MAX_REDIRECTS = 5,
     _loggableUrl = function(u) return u end,
     Api = Api,
 }

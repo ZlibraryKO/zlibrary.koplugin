@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 06:28+0000\n"
+"POT-Creation-Date: 2026-12-22 13:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -413,8 +413,8 @@ msgid "Description"
 msgstr ""
 
 #: zlibrary/bookdetails_buttons.lua:71 zlibrary/bookdetails_content.lua:273
-#: zlibrary/plugin_books.lua:279 zlibrary/ui_settings.lua:333
-#: zlibrary/ui_settings.lua:338
+#: zlibrary/plugin_books.lua:279 zlibrary/ui_settings.lua:336
+#: zlibrary/ui_settings.lua:341
 msgid "Comments"
 msgstr ""
 
@@ -472,26 +472,27 @@ msgstr ""
 msgid "File size"
 msgstr ""
 
-#: zlibrary/config_prefs.lua:97 zlibrary/ui_settings.lua:50
+#: zlibrary/config_prefs.lua:119 zlibrary/ui_settings.lua:52
+#: zlibrary/ui_settings.lua:57
 msgid "Default"
 msgstr ""
 
-#: zlibrary/config_prefs.lua:227
+#: zlibrary/config_prefs.lua:249
 #, lua-format
 msgid "%ds"
 msgstr ""
 
-#: zlibrary/config_prefs.lua:234 zlibrary/ui_settings.lua:139
-#: zlibrary/ui_settings.lua:172
+#: zlibrary/config_prefs.lua:256 zlibrary/ui_settings.lua:142
+#: zlibrary/ui_settings.lua:175
 msgid "infinite"
 msgstr ""
 
-#: zlibrary/config_prefs.lua:235
+#: zlibrary/config_prefs.lua:257
 #, lua-format
 msgid "Block: %ds, Total: %s"
 msgstr ""
 
-#: zlibrary/discovery.lua:104
+#: zlibrary/discovery.lua:104 zlibrary/ui_pickers.lua:214
 msgid "Operation failed, please retry."
 msgstr ""
 
@@ -517,7 +518,7 @@ msgstr ""
 
 #: zlibrary/discovery.lua:238 zlibrary/discovery.lua:343
 #: zlibrary/discovery.lua:409 zlibrary/plugin_menu.lua:33
-#: zlibrary/ui_settings.lua:395
+#: zlibrary/ui_settings.lua:398
 msgid "Set base URL"
 msgstr ""
 
@@ -573,7 +574,7 @@ msgid "This book's file type is unknown, so it cannot be downloaded."
 msgstr ""
 
 #: zlibrary/download.lua:213 zlibrary/plugin_books.lua:166
-#: zlibrary/plugin_books.lua:223 zlibrary/ui_settings.lua:288
+#: zlibrary/plugin_books.lua:223 zlibrary/ui_settings.lua:291
 msgid "Book details"
 msgstr ""
 
@@ -611,7 +612,7 @@ msgstr ""
 msgid "Download failed: Unknown error"
 msgstr ""
 
-#: zlibrary/download.lua:462 zlibrary/ui_settings.lua:318
+#: zlibrary/download.lua:462 zlibrary/ui_settings.lua:321
 msgid "Book download"
 msgstr ""
 
@@ -729,12 +730,12 @@ msgstr ""
 #: zlibrary/ota.lua:558 zlibrary/ui_books.lua:37 zlibrary/ui_books.lua:44
 #: zlibrary/ui_books.lua:55 zlibrary/ui_books.lua:62
 #: zlibrary/ui_categories.lua:66 zlibrary/ui_categories.lua:277
-#: zlibrary/ui_core.lua:364 zlibrary/ui_pickers.lua:184
-#: zlibrary/ui_search.lua:160 zlibrary/ui_settings.lua:67
-#: zlibrary/ui_settings.lua:113 zlibrary/ui_settings.lua:120
-#: zlibrary/ui_settings.lua:214 zlibrary/ui_settings.lua:221
-#: zlibrary/ui_settings.lua:366 zlibrary/ui_settings.lua:373
-#: zlibrary/ui_settings.lua:469
+#: zlibrary/ui_core.lua:364 zlibrary/ui_pickers.lua:228
+#: zlibrary/ui_search.lua:160 zlibrary/ui_settings.lua:70
+#: zlibrary/ui_settings.lua:116 zlibrary/ui_settings.lua:123
+#: zlibrary/ui_settings.lua:217 zlibrary/ui_settings.lua:224
+#: zlibrary/ui_settings.lua:369 zlibrary/ui_settings.lua:376
+#: zlibrary/ui_settings.lua:471
 msgid "Cancel"
 msgstr ""
 
@@ -852,7 +853,7 @@ msgstr ""
 msgid "Failed to fetch recommended books"
 msgstr ""
 
-#: zlibrary/plugin_browse.lua:90 zlibrary/ui_settings.lua:298
+#: zlibrary/plugin_browse.lua:90 zlibrary/ui_settings.lua:301
 msgid "Recommended books"
 msgstr ""
 
@@ -928,7 +929,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: zlibrary/plugin_menu.lua:40 zlibrary/ui_settings.lua:457
+#: zlibrary/plugin_menu.lua:40 zlibrary/ui_settings.lua:459
 msgid "Set credentials"
 msgstr ""
 
@@ -992,11 +993,11 @@ msgid "Select search languages"
 msgstr ""
 
 #: zlibrary/plugin_menu.lua:153 zlibrary/ui_search.lua:321
-#: zlibrary/ui_settings.lua:46
+#: zlibrary/ui_settings.lua:47
 msgid "Select search formats"
 msgstr ""
 
-#: zlibrary/plugin_menu.lua:159 zlibrary/ui_settings.lua:54
+#: zlibrary/plugin_menu.lua:159 zlibrary/ui_settings.lua:56
 msgid "Select search order"
 msgstr ""
 
@@ -1135,7 +1136,7 @@ msgstr ""
 msgid "Please set both username and password first."
 msgstr ""
 
-#: zlibrary/plugin_signin.lua:271 zlibrary/ui_settings.lua:268
+#: zlibrary/plugin_signin.lua:271 zlibrary/ui_settings.lua:271
 msgid "Sign-in"
 msgstr ""
 
@@ -1389,21 +1390,11 @@ msgstr ""
 msgid "Retry"
 msgstr ""
 
-#: zlibrary/ui_pickers.lua:164
-#, lua-format
-msgid "%d items selected for %s."
-msgstr ""
-
-#: zlibrary/ui_pickers.lua:166 zlibrary/ui_pickers.lua:170
-#, lua-format
-msgid "Filter cleared for %s."
-msgstr ""
-
-#: zlibrary/ui_pickers.lua:180 zlibrary/ui_pickers.lua:199
+#: zlibrary/ui_pickers.lua:224 zlibrary/ui_pickers.lua:243
 msgid "Filter"
 msgstr ""
 
-#: zlibrary/ui_pickers.lua:191
+#: zlibrary/ui_pickers.lua:235
 msgid "Show all"
 msgstr ""
 
@@ -1423,8 +1414,8 @@ msgstr ""
 msgid "Clear your search history?"
 msgstr ""
 
-#: zlibrary/ui_search.lua:159 zlibrary/ui_settings.lua:111
-#: zlibrary/ui_settings.lua:118
+#: zlibrary/ui_search.lua:159 zlibrary/ui_settings.lua:114
+#: zlibrary/ui_settings.lua:121
 msgid "Clear"
 msgstr ""
 
@@ -1494,7 +1485,7 @@ msgstr ""
 msgid "Retrying search for \"%s\"..."
 msgstr ""
 
-#: zlibrary/ui_search.lua:431 zlibrary/ui_settings.lua:278
+#: zlibrary/ui_search.lua:431 zlibrary/ui_settings.lua:281
 msgid "Book search"
 msgstr ""
 
@@ -1511,146 +1502,168 @@ msgstr ""
 msgid "No directory selected."
 msgstr ""
 
-#: zlibrary/ui_settings.lua:72
+#: zlibrary/ui_settings.lua:43
+#, lua-format
+msgid "Search languages: %s"
+msgstr ""
+
+#: zlibrary/ui_settings.lua:43
+msgid "Search languages: all"
+msgstr ""
+
+#: zlibrary/ui_settings.lua:48
+#, lua-format
+msgid "Search formats: %s"
+msgstr ""
+
+#: zlibrary/ui_settings.lua:48
+msgid "Search formats: all"
+msgstr ""
+
+#: zlibrary/ui_settings.lua:57
+#, lua-format
+msgid "Search order: %s"
+msgstr ""
+
+#: zlibrary/ui_settings.lua:75
 msgid "Set"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:79 zlibrary/ui_settings.lua:86
-#: zlibrary/ui_settings.lua:426 zlibrary/ui_settings.lua:488
-#: zlibrary/ui_settings.lua:496
+#: zlibrary/ui_settings.lua:82 zlibrary/ui_settings.lua:89
+#: zlibrary/ui_settings.lua:490 zlibrary/ui_settings.lua:498
 msgid "Setting saved successfully!"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:89
+#: zlibrary/ui_settings.lua:92
 msgid "Setting cleared."
 msgstr ""
 
-#: zlibrary/ui_settings.lua:107
+#: zlibrary/ui_settings.lua:110
 msgid "Clear your stored username and password?"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:138 zlibrary/ui_settings.lua:148
+#: zlibrary/ui_settings.lua:141 zlibrary/ui_settings.lua:151
 #, lua-format
 msgid "Block timeout: %s"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:139 zlibrary/ui_settings.lua:172
+#: zlibrary/ui_settings.lua:142 zlibrary/ui_settings.lua:175
 #, lua-format
 msgid "Total timeout: %s"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:152
+#: zlibrary/ui_settings.lua:155
 #, lua-format
 msgid "Set %s block timeout (seconds)"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:163
+#: zlibrary/ui_settings.lua:166
 msgid "Please enter a valid number (minimum 1 second)"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:176
+#: zlibrary/ui_settings.lua:179
 #, lua-format
 msgid "Set %s total timeout (seconds, -1 for infinite)"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:187
+#: zlibrary/ui_settings.lua:190
 msgid "Please enter a valid number (minimum 1 second or -1 for infinite)"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:200
+#: zlibrary/ui_settings.lua:203
 msgid "Reset to defaults"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:204
+#: zlibrary/ui_settings.lua:207
 #, lua-format
 msgid "Reset %s timeouts to default values?"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:208
+#: zlibrary/ui_settings.lua:211
 msgid "Timeout settings reset to defaults"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:213 zlibrary/ui_settings.lua:220
+#: zlibrary/ui_settings.lua:216 zlibrary/ui_settings.lua:223
 msgid "Reset"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:229
+#: zlibrary/ui_settings.lua:232
 #, lua-format
 msgid "%s Timeout Settings"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:263
+#: zlibrary/ui_settings.lua:266
 msgid "Login timeouts"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:273
+#: zlibrary/ui_settings.lua:276
 msgid "Search timeouts"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:283
+#: zlibrary/ui_settings.lua:286
 msgid "Book details timeouts"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:293
+#: zlibrary/ui_settings.lua:296
 msgid "Recommended books timeouts"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:303
+#: zlibrary/ui_settings.lua:306
 msgid "Popular books timeouts"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:308
+#: zlibrary/ui_settings.lua:311
 msgid "Popular books"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:313
+#: zlibrary/ui_settings.lua:316
 msgid "Download timeouts"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:323
+#: zlibrary/ui_settings.lua:326
 msgid "Cover download timeouts"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:328
+#: zlibrary/ui_settings.lua:331
 msgid "Cover download"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:346
+#: zlibrary/ui_settings.lua:349
 msgid "Reset all timeouts to defaults"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:349
+#: zlibrary/ui_settings.lua:352
 msgid "Reset all timeout settings to default values?"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:359
+#: zlibrary/ui_settings.lua:362
 msgid "All timeout settings reset to defaults"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:365 zlibrary/ui_settings.lua:372
+#: zlibrary/ui_settings.lua:368 zlibrary/ui_settings.lua:375
 msgid "Reset All"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:382
+#: zlibrary/ui_settings.lua:385
 msgid "Timeout Settings"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:459
+#: zlibrary/ui_settings.lua:461
 msgid "Email Address"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:463
+#: zlibrary/ui_settings.lua:465
 msgid "Password"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:465
+#: zlibrary/ui_settings.lua:467
 msgid "Enter password"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:475
+#: zlibrary/ui_settings.lua:477
 msgid "Set and verify"
 msgstr ""
 
-#: zlibrary/ui_settings.lua:481
+#: zlibrary/ui_settings.lua:483
 msgid "Please fill in all fields"
 msgstr ""

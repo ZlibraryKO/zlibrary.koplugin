@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 13:41+0000\n"
+"POT-Creation-Date: 2026-12-22 14:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -207,6 +207,9 @@ msgstr "Nie udało się otworzyć pliku docelowego"
 msgid "Unknown error"
 msgstr "Nieznany błąd"
 
+msgid "Too many redirects"
+msgstr "Zbyt wiele przekierowań"
+
 msgid "HTTP Error"
 msgstr "Błąd HTTP"
 
@@ -243,20 +246,17 @@ msgstr "Logowanie nie powiodło się: Pusta odpowiedź serwera"
 msgid "Login failed: Invalid response format"
 msgstr "Logowanie nie powiodło się: Nieprawidłowy format odpowiedzi"
 
+msgid "The Z-library address may be wrong or no longer exist."
+msgstr "Adres Z-library może być nieprawidłowy lub już nie istnieć."
+
 msgid "Request timed out - please check your connection and try again"
 msgstr "Przekroczono limit czasu – sprawdź połączenie i spróbuj ponownie"
 
 msgid "Network request failed"
 msgstr "Żądanie sieciowe nie powiodło się"
 
-msgid "The Z-library address may be wrong or no longer exist."
-msgstr "Adres Z-library może być nieprawidłowy lub już nie istnieć."
-
 msgid "Network connection error - please check your internet connection and try again"
 msgstr "Błąd połączenia sieciowego – sprawdź połączenie z internetem i spróbuj ponownie"
-
-msgid "Too many redirects"
-msgstr "Zbyt wiele przekierowań"
 
 msgid "Try a different Z-library server."
 msgstr "Spróbuj innego serwera Z-library."

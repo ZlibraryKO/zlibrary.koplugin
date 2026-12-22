@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 13:41+0000\n"
+"POT-Creation-Date: 2026-12-22 14:35+0000\n"
 "PO-Revision-Date: 2026-04-03 00:00+0800\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: zh <zh@li.org>\n"
@@ -207,6 +207,9 @@ msgstr "无法打开目标文件"
 msgid "Unknown error"
 msgstr "未知错误"
 
+msgid "Too many redirects"
+msgstr "重定向次数过多"
+
 msgid "HTTP Error"
 msgstr "HTTP 错误"
 
@@ -243,20 +246,17 @@ msgstr "登录失败：服务器返回空响应"
 msgid "Login failed: Invalid response format"
 msgstr "登录失败：响应格式无效"
 
+msgid "The Z-library address may be wrong or no longer exist."
+msgstr "Z-library 地址可能有误或已不存在。"
+
 msgid "Request timed out - please check your connection and try again"
 msgstr "请求超时 - 请检查您的连接后重试"
 
 msgid "Network request failed"
 msgstr "网络请求失败"
 
-msgid "The Z-library address may be wrong or no longer exist."
-msgstr "Z-library 地址可能有误或已不存在。"
-
 msgid "Network connection error - please check your internet connection and try again"
 msgstr "网络连接错误 - 请检查您的网络连接后重试"
-
-msgid "Too many redirects"
-msgstr "重定向次数过多"
 
 msgid "Try a different Z-library server."
 msgstr "请尝试其他 Z-library 服务器。"

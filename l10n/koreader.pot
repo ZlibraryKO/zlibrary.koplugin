@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 13:41+0000\n"
+"POT-Creation-Date: 2026-12-22 14:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -174,7 +174,7 @@ msgid ""
 "again with Set credentials in Settings."
 msgstr ""
 
-#: zlibrary/api_books.lua:63 zlibrary/api_login.lua:149
+#: zlibrary/api_books.lua:63 zlibrary/api_login.lua:151
 msgid ""
 "The Z-library server address (URL) is not set. Please configure it in the Z-"
 "library plugin settings."
@@ -217,7 +217,7 @@ msgid "API returned an error for most popular books."
 msgstr ""
 
 #: zlibrary/api_books.lua:347 zlibrary/api_books.lua:449
-#: zlibrary/api_downloads.lua:235
+#: zlibrary/api_downloads.lua:254
 msgid "Z-library server URL not configured or book identifiers missing."
 msgstr ""
 
@@ -287,97 +287,98 @@ msgid ""
 "space and try again."
 msgstr ""
 
-#: zlibrary/api_downloads.lua:63 zlibrary/api_downloads.lua:162
+#: zlibrary/api_downloads.lua:75 zlibrary/api_downloads.lua:181
 msgid "Failed to open target file"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:63 zlibrary/api_downloads.lua:142
-#: zlibrary/api_downloads.lua:162 zlibrary/discovery.lua:247
-#: zlibrary/discovery.lua:418
+#: zlibrary/api_downloads.lua:75 zlibrary/api_downloads.lua:161
+#: zlibrary/api_downloads.lua:181 zlibrary/discovery.lua:248
+#: zlibrary/discovery.lua:419
 msgid "Unknown error"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:120 zlibrary/api_transport.lua:540
+#: zlibrary/api_downloads.lua:109 zlibrary/api_transport.lua:509
+#: zlibrary/api_transport.lua:519
+msgid "Too many redirects"
+msgstr ""
+
+#: zlibrary/api_downloads.lua:139 zlibrary/api_transport.lua:557
 #: zlibrary/ui_core.lua:313
 msgid "HTTP Error"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:130
+#: zlibrary/api_downloads.lua:149
 msgid "Download failed: the server sent an empty file"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:142
+#: zlibrary/api_downloads.lua:161
 msgid "Failed to save downloaded file"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:207
+#: zlibrary/api_downloads.lua:226
 msgid "Download HTTP Error"
 msgstr ""
 
-#: zlibrary/api_downloads.lua:258
+#: zlibrary/api_downloads.lua:277
 msgid "Failed to fetch download link (no response body)."
 msgstr ""
 
-#: zlibrary/api_downloads.lua:264
+#: zlibrary/api_downloads.lua:283
 msgid "Failed to parse download link response."
 msgstr ""
 
-#: zlibrary/api_downloads.lua:269
+#: zlibrary/api_downloads.lua:288
 msgid "API returned an error for download link."
 msgstr ""
 
-#: zlibrary/api_downloads.lua:282 zlibrary/download.lua:457
+#: zlibrary/api_downloads.lua:301 zlibrary/download.lua:461
 msgid "Download limit reached. Please try again later or check your account."
 msgstr ""
 
-#: zlibrary/api_downloads.lua:284
+#: zlibrary/api_downloads.lua:303
 msgid "No download link provided in API response."
 msgstr ""
 
-#: zlibrary/api_login.lua:161 zlibrary/api_login.lua:241
+#: zlibrary/api_login.lua:163 zlibrary/api_login.lua:243
 msgid "Login failed"
 msgstr ""
 
-#: zlibrary/api_login.lua:179 zlibrary/api_login.lua:191
+#: zlibrary/api_login.lua:181 zlibrary/api_login.lua:193
 msgid "Login failed: Empty response from server"
 msgstr ""
 
-#: zlibrary/api_login.lua:203
+#: zlibrary/api_login.lua:205
 msgid "Login failed: Invalid response format"
 msgstr ""
 
-#: zlibrary/api_transport.lua:364 zlibrary/api_transport.lua:425
+#: zlibrary/api_shared.lua:86
+msgid "The Z-library address may be wrong or no longer exist."
+msgstr ""
+
+#: zlibrary/api_transport.lua:369 zlibrary/api_transport.lua:430
 msgid "Request timed out - please check your connection and try again"
 msgstr ""
 
-#: zlibrary/api_transport.lua:366 zlibrary/async_helper.lua:599
+#: zlibrary/api_transport.lua:371 zlibrary/async_helper.lua:602
 #: zlibrary/ui_core.lua:321
 msgid "Network request failed"
 msgstr ""
 
-#: zlibrary/api_transport.lua:436
-msgid "The Z-library address may be wrong or no longer exist."
-msgstr ""
-
-#: zlibrary/api_transport.lua:438
+#: zlibrary/api_transport.lua:439
 msgid ""
 "Network connection error - please check your internet connection and try "
 "again"
 msgstr ""
 
-#: zlibrary/api_transport.lua:492 zlibrary/api_transport.lua:502
-msgid "Too many redirects"
-msgstr ""
-
-#: zlibrary/api_transport.lua:531 zlibrary/api_transport.lua:551
+#: zlibrary/api_transport.lua:548 zlibrary/api_transport.lua:568
 msgid "Try a different Z-library server."
 msgstr ""
 
-#: zlibrary/api_transport.lua:540
+#: zlibrary/api_transport.lua:557
 msgid "Unknown Status"
 msgstr ""
 
-#: zlibrary/async_helper.lua:581
+#: zlibrary/async_helper.lua:584
 msgid "Request cancelled."
 msgstr ""
 
@@ -386,7 +387,7 @@ msgid "pages"
 msgstr ""
 
 #: zlibrary/bookdetails_buttons.lua:19 zlibrary/bookdetails_buttons.lua:115
-#: zlibrary/discovery.lua:432 zlibrary/ui_books.lua:218
+#: zlibrary/discovery.lua:433 zlibrary/ui_books.lua:218
 msgid "Back"
 msgstr ""
 
@@ -438,7 +439,7 @@ msgstr ""
 msgid "No description available"
 msgstr ""
 
-#: zlibrary/bookdetails_content.lua:389 zlibrary/discovery.lua:171
+#: zlibrary/bookdetails_content.lua:389 zlibrary/discovery.lua:172
 msgid "Selection copied to clipboard."
 msgstr ""
 
@@ -492,70 +493,70 @@ msgstr ""
 msgid "Block: %ds, Total: %s"
 msgstr ""
 
-#: zlibrary/discovery.lua:104 zlibrary/ui_pickers.lua:214
+#: zlibrary/discovery.lua:105 zlibrary/ui_pickers.lua:214
 msgid "Operation failed, please retry."
 msgstr ""
 
-#: zlibrary/discovery.lua:112
+#: zlibrary/discovery.lua:113
 msgid "Fetching domains..."
 msgstr ""
 
-#: zlibrary/discovery.lua:153
+#: zlibrary/discovery.lua:154
 msgid "Successfully set base URL to: "
 msgstr ""
 
-#: zlibrary/discovery.lua:160
+#: zlibrary/discovery.lua:161
 msgid "Failed to find a working base URL."
 msgstr ""
 
-#: zlibrary/discovery.lua:166
+#: zlibrary/discovery.lua:167
 msgid "Queued"
 msgstr ""
 
-#: zlibrary/discovery.lua:206
+#: zlibrary/discovery.lua:207
 msgid "Checking"
 msgstr ""
 
-#: zlibrary/discovery.lua:238 zlibrary/discovery.lua:343
-#: zlibrary/discovery.lua:409 zlibrary/plugin_menu.lua:33
+#: zlibrary/discovery.lua:239 zlibrary/discovery.lua:344
+#: zlibrary/discovery.lua:410 zlibrary/plugin_menu.lua:33
 #: zlibrary/ui_settings.lua:398
 msgid "Set base URL"
 msgstr ""
 
-#: zlibrary/discovery.lua:241 zlibrary/discovery.lua:346
-#: zlibrary/discovery.lua:412
+#: zlibrary/discovery.lua:242 zlibrary/discovery.lua:347
+#: zlibrary/discovery.lua:413
 msgid "Invalid Base URL."
 msgstr ""
 
-#: zlibrary/discovery.lua:245 zlibrary/discovery.lua:416
+#: zlibrary/discovery.lua:246 zlibrary/discovery.lua:417
 msgid "Failed"
 msgstr ""
 
-#: zlibrary/discovery.lua:320
+#: zlibrary/discovery.lua:321
 msgid "Searching for working Z-library server..."
 msgstr ""
 
-#: zlibrary/discovery.lua:327 zlibrary/discovery.lua:335
+#: zlibrary/discovery.lua:328 zlibrary/discovery.lua:336
 msgid "Current Base URL:"
 msgstr ""
 
-#: zlibrary/discovery.lua:350 zlibrary/discovery.lua:365
+#: zlibrary/discovery.lua:351 zlibrary/discovery.lua:366
 msgid "Mirror site redirected to: "
 msgstr ""
 
-#: zlibrary/discovery.lua:380 zlibrary/ui_core.lua:379
+#: zlibrary/discovery.lua:381 zlibrary/ui_core.lua:379
 msgid "Auto-discover base URL"
 msgstr ""
 
-#: zlibrary/discovery.lua:383 zlibrary/discovery.lua:428
+#: zlibrary/discovery.lua:384 zlibrary/discovery.lua:429
 msgid "Network unavailable."
 msgstr ""
 
-#: zlibrary/discovery.lua:384 zlibrary/discovery.lua:427
+#: zlibrary/discovery.lua:385 zlibrary/discovery.lua:428
 msgid "Discovery is already running..."
 msgstr ""
 
-#: zlibrary/discovery.lua:426
+#: zlibrary/discovery.lua:427
 msgid "Refresh Dynamic Domains"
 msgstr ""
 
@@ -587,40 +588,40 @@ msgstr ""
 msgid "Cannot create downloads directory: %s"
 msgstr ""
 
-#: zlibrary/download.lua:383
+#: zlibrary/download.lua:387
 #, lua-format
 msgid ""
 "Couldn't create the folder for \"%s\". The book is in the download folder."
 msgstr ""
 
-#: zlibrary/download.lua:392
+#: zlibrary/download.lua:396
 #, lua-format
 msgid "Moved to \"%s\"."
 msgstr ""
 
-#: zlibrary/download.lua:397
+#: zlibrary/download.lua:401
 #, lua-format
 msgid "Couldn't move the book into \"%s\". It's in the download folder."
 msgstr ""
 
-#: zlibrary/download.lua:415
+#: zlibrary/download.lua:419
 msgid "Could not open reader UI."
 msgstr ""
 
-#: zlibrary/download.lua:439 zlibrary/download.lua:507
-#: zlibrary/download.lua:519 zlibrary/download.lua:525
+#: zlibrary/download.lua:443 zlibrary/download.lua:511
+#: zlibrary/download.lua:523 zlibrary/download.lua:529
 msgid "Download failed: Unknown error"
 msgstr ""
 
-#: zlibrary/download.lua:462 zlibrary/ui_settings.lua:321
+#: zlibrary/download.lua:466 zlibrary/ui_settings.lua:321
 msgid "Book download"
 msgstr ""
 
-#: zlibrary/download.lua:466
+#: zlibrary/download.lua:470
 msgid "Retrying download… (tap to cancel)"
 msgstr ""
 
-#: zlibrary/download.lua:518
+#: zlibrary/download.lua:522
 msgid "Download cancelled."
 msgstr ""
 
@@ -1111,16 +1112,16 @@ msgstr ""
 msgid "No results found for \"%s\"."
 msgstr ""
 
-#: zlibrary/plugin_search.lua:205
+#: zlibrary/plugin_search.lua:208
 #, lua-format
 msgid "Loading more results (Page %s)..."
 msgstr ""
 
-#: zlibrary/plugin_search.lua:227 zlibrary/plugin_search.lua:256
+#: zlibrary/plugin_search.lua:228 zlibrary/plugin_search.lua:257
 msgid "Failed to load more results"
 msgstr ""
 
-#: zlibrary/plugin_search.lua:248
+#: zlibrary/plugin_search.lua:249
 msgid "No more results found."
 msgstr ""
 

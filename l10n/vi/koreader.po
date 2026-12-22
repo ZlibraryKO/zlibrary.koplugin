@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 13:41+0000\n"
+"POT-Creation-Date: 2026-12-22 14:35+0000\n"
 "PO-Revision-Date: 2026-09-05 13:23+0700\n"
 "Last-Translator: \n"
 "Language-Team: vi <vi@li.org>\n"
@@ -208,6 +208,9 @@ msgstr "Không thể mở tệp đích"
 msgid "Unknown error"
 msgstr "Lỗi không xác định"
 
+msgid "Too many redirects"
+msgstr "Quá nhiều lần chuyển hướng"
+
 msgid "HTTP Error"
 msgstr "Lỗi HTTP"
 
@@ -244,20 +247,17 @@ msgstr "Đăng nhập thất bại: Phản hồi trống từ máy chủ"
 msgid "Login failed: Invalid response format"
 msgstr "Đăng nhập thất bại: Định dạng phản hồi không hợp lệ"
 
+msgid "The Z-library address may be wrong or no longer exist."
+msgstr "Địa chỉ Z-library có thể bị sai hoặc không còn tồn tại."
+
 msgid "Request timed out - please check your connection and try again"
 msgstr "Hết thời gian yêu cầu - vui lòng kiểm tra kết nối và thử lại"
 
 msgid "Network request failed"
 msgstr "Yêu cầu mạng thất bại"
 
-msgid "The Z-library address may be wrong or no longer exist."
-msgstr "Địa chỉ Z-library có thể bị sai hoặc không còn tồn tại."
-
 msgid "Network connection error - please check your internet connection and try again"
 msgstr "Lỗi kết nối mạng - vui lòng kiểm tra kết nối internet và thử lại"
-
-msgid "Too many redirects"
-msgstr "Quá nhiều lần chuyển hướng"
 
 msgid "Try a different Z-library server."
 msgstr "Hãy thử một máy chủ Z-library khác."

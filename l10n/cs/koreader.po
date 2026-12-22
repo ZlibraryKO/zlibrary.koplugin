@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 13:41+0000\n"
+"POT-Creation-Date: 2026-12-22 14:35+0000\n"
 "PO-Revision-Date: 2026-11-14 20:11+0100\n"
 "Last-Translator: Wajsar Josef <Wajsar.Josef@hotmail.com>\n"
 "Language-Team: \n"
@@ -208,6 +208,9 @@ msgstr "Nepodařilo se otevřít cílový soubor"
 msgid "Unknown error"
 msgstr "Neznámá chyba"
 
+msgid "Too many redirects"
+msgstr "Příliš mnoho přesměrování"
+
 msgid "HTTP Error"
 msgstr "Chyba HTTP"
 
@@ -244,20 +247,17 @@ msgstr "Přihlášení se nezdařilo: server odeslal prázdnou odpověď"
 msgid "Login failed: Invalid response format"
 msgstr "Přihlášení se nezdařilo: neplatný formát odpovědi"
 
+msgid "The Z-library address may be wrong or no longer exist."
+msgstr "Adresa Z-library může být chybná nebo již nemusí existovat."
+
 msgid "Request timed out - please check your connection and try again"
 msgstr "Požadavek vypršel - zkontrolujte prosím připojení a zkuste to znovu"
 
 msgid "Network request failed"
 msgstr "Síťový požadavek selhal"
 
-msgid "The Z-library address may be wrong or no longer exist."
-msgstr "Adresa Z-library může být chybná nebo již nemusí existovat."
-
 msgid "Network connection error - please check your internet connection and try again"
 msgstr "Chyba síťového připojení - zkontrolujte prosím připojení k internetu a zkuste to znovu"
-
-msgid "Too many redirects"
-msgstr "Příliš mnoho přesměrování"
 
 msgid "Try a different Z-library server."
 msgstr "Zkuste jiný server Z-library."

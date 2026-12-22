@@ -422,11 +422,10 @@ function Ui.createPerPageSettingCallback(title_text, setting_key)
             value_min = 4,
             value_max = 16,
             default_value = 6,
-            keep_shown_on_apply = true,
+            keep_shown_on_apply = true, -- it shows the number itself, so no message says it again
             callback = function(spin)
                 opts[setting_key] = tonumber(spin.value)
                 Config.setViewSettings(opts)
-                Ui.showInfoMessage(T("Setting saved successfully!"))
             end,
         }
         UIManager:show(widget)

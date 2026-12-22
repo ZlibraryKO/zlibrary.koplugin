@@ -18,7 +18,7 @@ among all the others.
 
 **The search settings say what you chose.** After you pick languages, formats or an order, the message
 names them, as in "Search languages: Deutsch, English", instead of "2 items selected for Select search
-languages".
+languages". Setting the items per page no longer shows a message: the number stays on the screen.
 
 **Author names without the repeat.** Z-library often writes an author twice, as in "Harry Mulisch
 [Mulisch, Harry]". Lists, file names and author folders now show the name once. If you use author

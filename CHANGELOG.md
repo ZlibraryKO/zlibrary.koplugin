@@ -14,6 +14,9 @@ to `main` — so the top section is the one about to ship.
 address could get an empty request there, so the search failed or found nothing. The search now arrives
 whole, and the plugin goes to the new address directly for the next ten minutes.
 
+**Refresh Dynamic Domains works right away.** New servers only appeared after restarting KOReader, and
+sometimes not at all. They are now in the list as soon as it has been fetched.
+
 ## 1.0.71
 
 ### Added

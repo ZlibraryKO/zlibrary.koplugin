@@ -90,20 +90,21 @@ function Discovery.run(self, is_interactive, retry_callback)
                             table.insert(flat, item.domain)
                         end
                     end
-                    if #flat > 0 then 
-                        domains_cache:insert("domains", flat)
-                        return true 
-                    end
+                    -- Not cached here: this runs in a forked child, and the parent holds its own copy
+                    -- of that cache, which would never see it -- and could write over the file.
+                    if #flat > 0 then return flat end
                 end
             end
             return false -- return false to allow retry
         end
         local on_callback = function(success, res)
             safe_close_loading_msg()
-            if is_interactive and not (success and res) then
+            local fetched = success and type(res) == "table"
+            if fetched then domains_cache:insert("domains", res) end
+            if is_interactive and not fetched then
                 Ui.showErrorMessage(T("Operation failed, please retry."))
             end
-            if callback then callback(success and res == true) end
+            if callback then callback(fetched) end
         end
         task_channel:pushTask(fetch_task, on_callback, {
             max_retries = 3,

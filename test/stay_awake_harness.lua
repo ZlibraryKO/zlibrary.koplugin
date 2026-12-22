@@ -265,7 +265,7 @@ local function download(transfer)
     }
     package.loaded["util"] = {
         trim = function(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end,
-        getSafeFilename = function(s) return s end,
+        getSafeFilename = function(s) return s end, fileExists = function() return false end,
     }
     local Download = assert(loadfile(PLUGIN .. "/zlibrary/download.lua"))()
     local ok, err = pcall(Download.run, { resetDownloadQuotaCache = noop },

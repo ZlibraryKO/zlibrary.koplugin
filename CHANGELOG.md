@@ -20,6 +20,10 @@ sometimes not at all. They are now in the list as soon as it has been fetched.
 **Closing "Set base URL" during a check keeps your server.** If a server had already answered, closing
 the screen switched you to it.
 
+**A download no longer replaces a book you already have.** Another edition with the same title, author
+and format was saved over the first one. It is now saved next to it, as "Title - Author (2).epub", and
+the question before the download shows that name.
+
 ## 1.0.71
 
 ### Added

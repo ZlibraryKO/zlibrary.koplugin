@@ -16,6 +16,9 @@ your session, or your email and password when signing in. It now first checks, w
 of yours, that the new address is a Z-library server. If it is not, you can have the plugin find another one.
 When you sign in, it checks the server itself the same way before your password leaves the device.
 
+**Download servers no longer get your session.** Books come from separate servers that do not need it, so
+the plugin now only sends it to the Z-library server itself.
+
 ### Fixed
 
 **Searches keep working when a Z-library server moves.** A server that sent the search on to a new

@@ -268,6 +268,8 @@ local function _applyRedirectMethod(options, status_code)
     end
 end
 
+-- options.follow = false: do not follow a redirect, but return where it leads as result.redirect_to. For a
+-- caller with a sink of its own, which has the body of the redirect in it by then.
 function Api.makeHttpRequest(options)
     logger.dbg(string.format("Zlibrary:Api.makeHttpRequest - START - URL: %s, Method: %s", _loggableUrl(options.url), options.method or "GET"))
     
@@ -451,7 +453,10 @@ function Api.makeHttpRequest(options)
     local skip_redirect_check = options.redirect and true or false
     local redir_res = _checkAndHandleRedirect(skip_redirect_check, result.status_code, options.url, result.headers)
     if redir_res.has_redirect then
-        if redir_res.real_url then
+        if redir_res.real_url and options.follow == false then
+            result.redirect_to = redir_res.real_url
+            return result
+        elseif redir_res.real_url then
             if redir_res.real_url_base and not options.skipRedirectCache then
                 -- Before anything is stored or sent there: is it a Z-library server? A provider that
                 -- blocks a mirror redirects it to a page of its own, which must not get the session or

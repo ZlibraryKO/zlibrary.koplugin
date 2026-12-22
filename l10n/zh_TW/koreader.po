@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 06:28+0000\n"
+"POT-Creation-Date: 2026-12-21 15:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Chinese <zh@li.org>\n"
@@ -938,11 +938,11 @@ msgstr "Z-library 外掛"
 msgid "(version unknown)"
 msgstr "(版本不明)"
 
-msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
-msgstr "這個外掛是我在業餘時間維護的。Z-library 經常毫無預告地變動：光是今年就有兩次不得不更換登入方式。要讓搜尋、登入和下載持續可用，需要不斷維護。"
+msgid "This plugin is maintained in my spare time."
+msgstr "這個外掛是我在業餘時間維護的。"
 
-msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
-msgstr "如果您喜歡這個外掛並希望它繼續可用，一杯咖啡的支持就很有幫助："
+msgid "If you like the plugin, the price of a coffee helps:"
+msgstr "如果您喜歡這個外掛，一杯咖啡的支持就很有幫助："
 
 msgid "Show QR code"
 msgstr "顯示 QR 碼"
@@ -988,14 +988,6 @@ msgstr "無法完成「%s」：發生暫時性問題。您要重試嗎？"
 
 msgid "Retry"
 msgstr "重試"
-
-#, lua-format
-msgid "%d items selected for %s."
-msgstr "%d個%s選擇的項目。"
-
-#, lua-format
-msgid "Filter cleared for %s."
-msgstr "已清除%s的篩選器。"
 
 msgid "Filter"
 msgstr "篩選"
@@ -1080,6 +1072,24 @@ msgstr "下載目錄設置為: %s"
 
 msgid "No directory selected."
 msgstr "未選擇目錄。"
+
+#, lua-format
+msgid "Search languages: %s"
+msgstr "搜尋語言：%s"
+
+msgid "Search languages: all"
+msgstr "搜尋語言：全部"
+
+#, lua-format
+msgid "Search formats: %s"
+msgstr "搜尋格式：%s"
+
+msgid "Search formats: all"
+msgstr "搜尋格式：全部"
+
+#, lua-format
+msgid "Search order: %s"
+msgstr "搜尋排序：%s"
 
 msgid "Set"
 msgstr "設置"
@@ -1188,6 +1198,14 @@ msgstr "設置並驗證"
 
 msgid "Please fill in all fields"
 msgstr "請填寫所有欄位"
+
+#, lua-format
+#~ msgid "%d items selected for %s."
+#~ msgstr "%d個%s選擇的項目。"
+
+#, lua-format
+#~ msgid "Filter cleared for %s."
+#~ msgstr "已清除%s的篩選器。"
 
 #~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
 #~ msgstr "Z-library 目前拒絕搜尋請求。這是 Z-library 那邊的問題，不是外掛的問題：你的清單、「最熱門」和下載仍可正常使用。"

@@ -2,11 +2,11 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-**Disclaimer:** This plugin is for educational purposes only. Please respect copyright laws and use this plugin responsibly.
+**Disclaimer:** This is an independent, open-source client, not affiliated with Z-library or KOReader. It hosts no books and includes none. You are responsible for making sure you have the right to download what you download.
 
 **Unofficial API:** The plugin uses Z-library's app API, which Z-library does not document or support for other apps. Z-library can change or switch off parts of it at any time. The features that use those parts then stop working until Z-library restores them, and the plugin cannot always work around that.
 
-Access Z-library seamlessly within your KOReader application. This plugin allows you to browse and download content directly to your e-reader.
+A Z-library client for KOReader. It requires your own Z-library account.
 
 If you find this plugin helpful, please consider supporting its development. Your donations help keep the project alive and allow for new features and improvements.
 
@@ -112,7 +112,7 @@ This plugin provides basic multilingual support for more information see  [l10n/
 
 ## If search stops working
 
-Z-library sometimes limits or switches off search in its app API while its website keeps working (see "Unofficial API" above). You can still get books through the plugin then:
+Z-library sometimes limits or switches off search in its app API while its website keeps working (see "Unofficial API" above). The "Favorites" and "Booklists" tabs may still work then:
 
 1.  Search on the Z-library website, signed in with the same account as in the plugin.
 2.  Add the books you want to your favorites, or to one of your booklists.

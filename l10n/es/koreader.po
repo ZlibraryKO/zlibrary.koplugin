@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 06:28+0000\n"
+"POT-Creation-Date: 2026-12-21 15:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -938,11 +938,11 @@ msgstr "Complemento Z-library"
 msgid "(version unknown)"
 msgstr "(versión desconocida)"
 
-msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
-msgstr "Mantengo este complemento en mi tiempo libre. Z-library cambia sin avisar: este año ya ha habido que sustituir el inicio de sesión dos veces. Mantener en funcionamiento la búsqueda, el inicio de sesión y las descargas es un trabajo continuo."
+msgid "This plugin is maintained in my spare time."
+msgstr "Mantengo este complemento en mi tiempo libre."
 
-msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
-msgstr "Si le gusta el complemento y quiere que siga funcionando, el precio de un café ayuda:"
+msgid "If you like the plugin, the price of a coffee helps:"
+msgstr "Si le gusta el complemento, el precio de un café ayuda:"
 
 msgid "Show QR code"
 msgstr "Mostrar código QR"
@@ -988,14 +988,6 @@ msgstr "No se pudo completar «%s»: problema temporal. ¿Desea reintentar?"
 
 msgid "Retry"
 msgstr "Reintentar"
-
-#, lua-format
-msgid "%d items selected for %s."
-msgstr "%d elementos seleccionados para %s."
-
-#, lua-format
-msgid "Filter cleared for %s."
-msgstr "Filtro borrado para %s."
 
 msgid "Filter"
 msgstr "Filtrar"
@@ -1080,6 +1072,24 @@ msgstr "Directorio de descarga establecido en: %s"
 
 msgid "No directory selected."
 msgstr "Ningún directorio seleccionado."
+
+#, lua-format
+msgid "Search languages: %s"
+msgstr "Idiomas de búsqueda: %s"
+
+msgid "Search languages: all"
+msgstr "Idiomas de búsqueda: todos"
+
+#, lua-format
+msgid "Search formats: %s"
+msgstr "Formatos de búsqueda: %s"
+
+msgid "Search formats: all"
+msgstr "Formatos de búsqueda: todos"
+
+#, lua-format
+msgid "Search order: %s"
+msgstr "Orden de búsqueda: %s"
 
 msgid "Set"
 msgstr "Establecer"
@@ -1188,6 +1198,14 @@ msgstr "Guardar y verificar"
 
 msgid "Please fill in all fields"
 msgstr "Por favor, rellene todos los campos"
+
+#, lua-format
+#~ msgid "%d items selected for %s."
+#~ msgstr "%d elementos seleccionados para %s."
+
+#, lua-format
+#~ msgid "Filter cleared for %s."
+#~ msgstr "Filtro borrado para %s."
 
 #~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
 #~ msgstr "Z-library está rechazando las búsquedas en este momento. Es un problema de Z-library, no del complemento: tus listas, Más populares y las descargas siguen funcionando."

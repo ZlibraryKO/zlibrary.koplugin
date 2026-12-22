@@ -176,4 +176,29 @@ do
             "removed: " .. #rig.removed)
 end
 
+-- ---------------------------------------------------------------- items per page: saved without a message
+do
+    local stored, said, spec, shown = { browse_per_page = 9 }, nil, nil, nil
+    local Ui = { showInfoMessage = function(text) said = text end }
+    local body = support.extract_block(PLUGIN .. "/zlibrary/ui_settings.lua",
+        "(\nfunction Ui%.createPerPageSettingCallback%(.-\nend\n)")
+    local chunk = assert(loadstring("local Ui = ...\n" .. body, "=per_page"))
+    setfenv(chunk, {
+        string = string, tonumber = tonumber,
+        Config = { getViewSettings = function() return stored end, setViewSettings = function(opts) stored = opts end },
+        UIManager = { show = function(_, widget) shown = widget end },
+        require = function(name)
+            assert(name == "ui/widget/spinwidget", name)
+            return { new = function(_, s) spec = s return s end }
+        end,
+    })
+    chunk(Ui)
+    Ui.createPerPageSettingCallback("Search items per page", "search_per_page")()
+    r.check("the picker opens", shown ~= nil and shown == spec)
+    spec.callback({ value = 8 })
+    r.check("the chosen number is stored, the other page size stays",
+            stored.search_per_page == 8 and stored.browse_per_page == 9)
+    r.check("without a message, as the picker stays open with the number in it", said == nil and spec.keep_shown_on_apply == true, tostring(said))
+end
+
 r.finish()

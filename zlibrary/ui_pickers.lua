@@ -18,7 +18,12 @@ local Shared = require("zlibrary.ui_shared")
 local _showAndTrackDialog = Shared._showAndTrackDialog
 local _closeAndUntrackDialog = Shared._closeAndUntrackDialog
 
-local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback, is_single)
+-- How many names the message after closing gives, before it counts the rest.
+local MAX_NAMED = 5
+
+-- summary: what to say after closing when there is no ok_callback: { chosen = "Search languages: %s",
+-- none = "Search languages: all" }.
+local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback, is_single, summary)
     local selected_values_table = Config.getSetting(setting_key, {})
     local selected_values_set = {}
     for _, value in ipairs(selected_values_table) do
@@ -47,6 +52,12 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
     -- A long list (the ~190 languages) earns a title-bar search that filters by substring; the
     -- short ones (formats, order) do not, so their title bar stays uncluttered.
     local searchable = #options_list > 30
+    -- Such a list also remembers what was used last: unchecked, a language would go back to its place
+    -- among all the others, and most readers switch between the same few.
+    local recent_place = {}
+    for i, value in ipairs(searchable and not is_single and Config.getRecentOptions(setting_key) or {}) do
+        recent_place[value] = i
+    end
 
     local function _matches(option_info)
         if not filter_query then return true end
@@ -62,7 +73,7 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
         return {
             text = option_info.name,
             mandatory_func = function()
-                return current_selection_state[option_value] and "\u{2714}" or ""
+                return current_selection_state[option_value] and "\u{2714}" or recent_place[option_value] and "\u{F017}" or ""
             end,
             callback = function()
                 current_selection_state[option_value] = not current_selection_state[option_value]
@@ -80,7 +91,7 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
     end
 
     -- The rows to show for the current filter. For a multi-select the selected entries are hoisted
-    -- to the top, so a handful of choices are not lost among ~190 rows; a radio list keeps its
+    -- to the top, with the recently used ones below them, so a handful of choices are not lost among ~190 rows; a radio list keeps its
     -- given order so the options can be compared in place. This runs on open and on a filter
     -- change, never on a toggle, so an entry never jumps out from under the finger that tapped it.
     local function _buildItems()
@@ -92,8 +103,16 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
                 end
             end
         end
+        local recent = {}
         for _, option_info in ipairs(options_list) do
-            if (is_single or not current_selection_state[option_info.value]) and _matches(option_info) then
+            if recent_place[option_info.value] and not current_selection_state[option_info.value] and _matches(option_info) then
+                recent[#recent + 1] = option_info
+            end
+        end
+        table.sort(recent, function(a, b) return recent_place[a.value] < recent_place[b.value] end)
+        for _, option_info in ipairs(recent) do items[#items + 1] = _buildItem(option_info) end
+        for _, option_info in ipairs(options_list) do
+            if (is_single or not current_selection_state[option_info.value]) and not recent_place[option_info.value] and _matches(option_info) then
                 items[#items + 1] = _buildItem(option_info)
             end
         end
@@ -109,6 +128,8 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
         title_bar_fm_style = true,
         title_bar_left_icon = searchable and "appbar.search" or nil,
         onClose = function()
+            local used
+            local names = {}
             local ok, err = pcall(function()
                 local new_selected_values = {}
                 for value, is_selected in pairs(current_selection_state) do
@@ -123,6 +144,19 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
                     for i = #new_selected_values, 1, -1 do
                         if new_selected_values[i] ~= value_to_keep then
                             table.remove(new_selected_values, i)
+                        end
+                    end
+                end
+
+                if searchable and not is_single then
+                    -- Switched on, switched off, and then what stayed on.
+                    used = {}
+                    for _, state in ipairs({ { true, false }, { false, true }, { true, true } }) do
+                        for _, option_info in ipairs(options_list) do
+                            local value = option_info.value
+                            if current_selection_state[value] == state[1] and (selected_values_set[value] or false) == state[2] then
+                                used[#used + 1] = value
+                            end
                         end
                     end
                 end
@@ -144,6 +178,13 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
                     return (name_a or "") < (name_b or "")
                 end)
 
+                for i, value in ipairs(new_selected_values) do
+                    for _, info in ipairs(options_list) do
+                        if info.value == value then names[i] = info.name end
+                    end
+                    names[i] = names[i] or value
+                end
+
                 if #new_selected_values > 0 then
                     Config.saveSetting(setting_key, new_selected_values)
                     return #new_selected_values
@@ -155,19 +196,22 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
                 end
             end)
 
+            -- After the choice itself, which matters more should the device stop in between.
+            if ok and used then Config.addRecentOptions(setting_key, used) end
+
             UIManager:close(selection_menu)
             if ok then
                 local selected_count = err or 0
                 if type(ok_callback) == "function" then
                     ok_callback(selected_count)
-                elseif selected_count > 0 then
-                    Ui.showInfoMessage(string.format(T("%d items selected for %s."), selected_count, title))
-                else
-                    Ui.showInfoMessage(string.format(T("Filter cleared for %s."), title))
+                elseif summary then
+                    local text = table.concat(names, ", ", 1, math.min(#names, MAX_NAMED))
+                    if #names > MAX_NAMED then text = string.format("%s, +%d", text, #names - MAX_NAMED) end
+                    Ui.showInfoMessage(#names > 0 and string.format(summary.chosen, text) or summary.none)
                 end
             else
-                logger.err("Zlibrary:Ui._editConfigOptionsDialog - Error during onClose for %s: %s", title, tostring(err))
-                Ui.showInfoMessage(string.format(T("Filter cleared for %s."), title))
+                logger.err(string.format("Zlibrary:_showMultiSelectionDialog - closing \"%s\": %s", title, tostring(err)))
+                Ui.showErrorMessage(T("Operation failed, please retry."))
             end
         end,
     }
@@ -218,8 +262,8 @@ local function _showMultiSelectionDialog(parent_ui, title, setting_key, options_
     _showAndTrackDialog(selection_menu)
 end
 
-local function  _showRadioSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback)
-    _showMultiSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback, true)
+local function  _showRadioSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback, summary)
+    _showMultiSelectionDialog(parent_ui, title, setting_key, options_list, ok_callback, true, summary)
 end
 
 return {

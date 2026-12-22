@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 06:28+0000\n"
+"POT-Creation-Date: 2026-12-21 15:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -938,11 +938,11 @@ msgstr "Z-library 플러그인"
 msgid "(version unknown)"
 msgstr "(버전 알 수 없음)"
 
-msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
-msgstr "이 플러그인은 여가 시간에 유지·관리하고 있습니다. Z-library는 예고 없이 바뀌며, 올해만 로그인 방식을 두 번 교체해야 했습니다. 검색과 로그인, 다운로드가 계속 작동하게 하려면 지속적인 작업이 필요합니다."
+msgid "This plugin is maintained in my spare time."
+msgstr "이 플러그인은 여가 시간에 유지·관리하고 있습니다."
 
-msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
-msgstr "이 플러그인이 마음에 들고 계속 작동하기를 바라신다면, 커피 한 잔 값이 도움이 됩니다:"
+msgid "If you like the plugin, the price of a coffee helps:"
+msgstr "이 플러그인이 마음에 드신다면, 커피 한 잔 값이 도움이 됩니다:"
 
 msgid "Show QR code"
 msgstr "QR 코드 표시"
@@ -988,14 +988,6 @@ msgstr "일시적인 문제로 “%s” 작업을 완료하지 못했습니다. 
 
 msgid "Retry"
 msgstr "다시 시도"
-
-#, lua-format
-msgid "%d items selected for %s."
-msgstr "%d개 항목이 %s에 선택되었습니다."
-
-#, lua-format
-msgid "Filter cleared for %s."
-msgstr "%s에 대한 필터가 제거되었습니다."
 
 msgid "Filter"
 msgstr "필터"
@@ -1080,6 +1072,24 @@ msgstr "다운로드 디렉토리가 다음으로 설정됨: %s"
 
 msgid "No directory selected."
 msgstr "디렉토리가 선택되지 않았습니다."
+
+#, lua-format
+msgid "Search languages: %s"
+msgstr "검색 언어: %s"
+
+msgid "Search languages: all"
+msgstr "검색 언어: 전체"
+
+#, lua-format
+msgid "Search formats: %s"
+msgstr "검색 형식: %s"
+
+msgid "Search formats: all"
+msgstr "검색 형식: 전체"
+
+#, lua-format
+msgid "Search order: %s"
+msgstr "검색 순서: %s"
 
 msgid "Set"
 msgstr "설정"
@@ -1188,6 +1198,14 @@ msgstr "설정 후 확인"
 
 msgid "Please fill in all fields"
 msgstr "모든 항목을 입력하세요"
+
+#, lua-format
+#~ msgid "%d items selected for %s."
+#~ msgstr "%d개 항목이 %s에 선택되었습니다."
+
+#, lua-format
+#~ msgid "Filter cleared for %s."
+#~ msgstr "%s에 대한 필터가 제거되었습니다."
 
 #~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
 #~ msgstr "현재 Z-library가 검색을 거부하고 있습니다. 플러그인이 아닌 Z-library 측의 문제입니다. 목록, 인기순, 다운로드는 계속 사용할 수 있습니다."

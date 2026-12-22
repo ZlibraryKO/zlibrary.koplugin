@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v1.0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 06:28+0000\n"
+"POT-Creation-Date: 2026-12-21 15:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -938,11 +938,11 @@ msgstr "Wtyczka Z-library"
 msgid "(version unknown)"
 msgstr "(nieznana wersja)"
 
-msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
-msgstr "Utrzymuję tę wtyczkę w wolnym czasie. Z-library zmienia się bez ostrzeżenia: logowanie trzeba było w tym roku wymieniać już dwa razy. Utrzymanie działania wyszukiwania, logowania i pobierania to ciągła praca."
+msgid "This plugin is maintained in my spare time."
+msgstr "Utrzymuję tę wtyczkę w wolnym czasie."
 
-msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
-msgstr "Jeśli lubisz tę wtyczkę i chcesz, aby nadal działała, pomoże cena jednej kawy:"
+msgid "If you like the plugin, the price of a coffee helps:"
+msgstr "Jeśli lubisz tę wtyczkę, pomoże cena jednej kawy:"
 
 msgid "Show QR code"
 msgstr "Pokaż kod QR"
@@ -988,14 +988,6 @@ msgstr "Nie udało się wykonać: „%s”. Wystąpił tymczasowy problem. Czy s
 
 msgid "Retry"
 msgstr "Spróbuj ponownie"
-
-#, lua-format
-msgid "%d items selected for %s."
-msgstr "Wybrano %d elementów dla %s."
-
-#, lua-format
-msgid "Filter cleared for %s."
-msgstr "Filtr dla %s został usunięty."
 
 msgid "Filter"
 msgstr "Filtruj"
@@ -1080,6 +1072,24 @@ msgstr "Ustawiono katalog pobierania: %s"
 
 msgid "No directory selected."
 msgstr "Nie wybrano katalogu."
+
+#, lua-format
+msgid "Search languages: %s"
+msgstr "Języki wyszukiwania: %s"
+
+msgid "Search languages: all"
+msgstr "Języki wyszukiwania: wszystkie"
+
+#, lua-format
+msgid "Search formats: %s"
+msgstr "Formaty wyszukiwania: %s"
+
+msgid "Search formats: all"
+msgstr "Formaty wyszukiwania: wszystkie"
+
+#, lua-format
+msgid "Search order: %s"
+msgstr "Kolejność wyszukiwania: %s"
 
 msgid "Set"
 msgstr "Ustaw"
@@ -1188,6 +1198,14 @@ msgstr "Ustaw i sprawdź"
 
 msgid "Please fill in all fields"
 msgstr "Wypełnij wszystkie pola"
+
+#, lua-format
+#~ msgid "%d items selected for %s."
+#~ msgstr "Wybrano %d elementów dla %s."
+
+#, lua-format
+#~ msgid "Filter cleared for %s."
+#~ msgstr "Filtr dla %s został usunięty."
 
 #~ msgid "Z-library is refusing searches right now. This is on Z-library's side, not the plugin's: your lists, Most popular and downloads still work."
 #~ msgstr "Z-library odrzuca obecnie wyszukiwania. To problem po stronie Z-library, nie wtyczki: Twoje listy, Najpopularniejsze i pobieranie nadal działają."

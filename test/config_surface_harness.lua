@@ -218,6 +218,8 @@ local EXPECTED = {
 -- api_wrappers_harness).
 local ALLOWED_EXTRA = {
     ["SETTINGS_AUTHOR_FOLDERS_KEY:string"] = true,
+    ["getRecentOptions:function"] = true,
+    ["addRecentOptions:function"] = true,
     ["getAuthorFolders:function"] = true,
     ["setAuthorFolders:function"] = true,
     ["SETTINGS_UPDATE_NOTICE_KEY:string"] = true,

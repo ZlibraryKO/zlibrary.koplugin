@@ -6,6 +6,31 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.71
+
+### Added
+
+**Recently used languages.** The list of search languages shows the ones you used last below your
+current choice, marked with a clock, so switching between the same few no longer means looking them up
+among all the others.
+
+### Changed
+
+**The search settings say what you chose.** After you pick languages, formats or an order, the message
+names them, as in "Search languages: Deutsch, English", instead of "2 items selected for Select search
+languages". Setting the items per page no longer shows a message: the number stays on the screen.
+
+**Author names without the repeat.** Z-library often writes an author twice, as in "Harry Mulisch
+[Mulisch, Harry]". Lists, file names and author folders now show the name once. If you use author
+folders, new books by such an author go into a folder with the shorter name; the folder you already
+have stays where it is.
+
+**Clearer wording about what the plugin is.** The README now says it is an independent client that
+hosts no books, and the About screen is shorter.
+
+**One address was removed from the list of Z-library servers:** `proxy.zlibraryproxies.workers.dev`.
+The others are unchanged.
+
 ## 1.0.70
 
 ### Security

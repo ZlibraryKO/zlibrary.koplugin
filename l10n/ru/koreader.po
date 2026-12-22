@@ -938,11 +938,11 @@ msgstr "Плагин Z-library"
 msgid "(version unknown)"
 msgstr "(версия неизвестна)"
 
-msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
-msgstr "Я поддерживаю этот плагин в свободное время. Z-library меняется без предупреждения: вход в аккаунт в этом году уже дважды приходилось переделывать. Чтобы поиск, вход и загрузки продолжали работать, нужна постоянная работа."
+msgid "This plugin is maintained in my spare time."
+msgstr "Я поддерживаю этот плагин в свободное время."
 
-msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
-msgstr "Если вам нравится плагин и вы хотите, чтобы он продолжал работать, поможет цена чашки кофе:"
+msgid "If you like the plugin, the price of a coffee helps:"
+msgstr "Если вам нравится плагин, поможет цена чашки кофе:"
 
 msgid "Show QR code"
 msgstr "Показать QR-код"

@@ -938,11 +938,11 @@ msgstr "Z-library 插件"
 msgid "(version unknown)"
 msgstr "(版本未知)"
 
-msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
-msgstr "这个插件是我在业余时间维护的。Z-library 经常毫无预告地变动：仅今年就有两次不得不更换登录方式。要让搜索、登录和下载持续可用，需要不断维护。"
+msgid "This plugin is maintained in my spare time."
+msgstr "这个插件是我在业余时间维护的。"
 
-msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
-msgstr "如果您喜欢这个插件并希望它继续可用，一杯咖啡的支持就很有帮助："
+msgid "If you like the plugin, the price of a coffee helps:"
+msgstr "如果您喜欢这个插件，一杯咖啡的支持就很有帮助："
 
 msgid "Show QR code"
 msgstr "显示二维码"

@@ -1320,16 +1320,11 @@ msgid "(version unknown)"
 msgstr ""
 
 #: zlibrary/ui_core.lua:175
-msgid ""
-"This plugin is maintained in my spare time. Z-library changes without "
-"warning -- the sign-in it uses has had to be replaced twice this year -- so "
-"keeping search, sign-in and downloads working is ongoing work."
+msgid "This plugin is maintained in my spare time."
 msgstr ""
 
 #: zlibrary/ui_core.lua:177 zlibrary/ui_core.lua:232
-msgid ""
-"If you like the plugin and want it to keep working, the price of a coffee "
-"helps:"
+msgid "If you like the plugin, the price of a coffee helps:"
 msgstr ""
 
 #: zlibrary/ui_core.lua:185 zlibrary/ui_core.lua:193 zlibrary/ui_core.lua:234

@@ -172,9 +172,9 @@ function Ui.showAboutDialog(version)
     local text = table.concat({
         string.format("%s %s", T("Z-library plugin"), version or T("(version unknown)")),
         "",
-        T("This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."),
+        T("This plugin is maintained in my spare time."),
         "",
-        T("If you like the plugin and want it to keep working, the price of a coffee helps:"),
+        T("If you like the plugin, the price of a coffee helps:"),
         DONATION_URL,
     }, "\n")
 
@@ -229,7 +229,7 @@ function Ui.showUpdateInstalledDialog(opts)
     end
     if opts.just_installed then
         lines[#lines + 1] = ""
-        lines[#lines + 1] = T("If you like the plugin and want it to keep working, the price of a coffee helps:")
+        lines[#lines + 1] = T("If you like the plugin, the price of a coffee helps:")
         lines[#lines + 1] = DONATION_URL
         rows[#rows + 1] = { { text = T("Show QR code"), callback = function() Ui.showDonationQrCode() end } }
     end

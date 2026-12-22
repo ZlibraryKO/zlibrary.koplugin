@@ -7,4 +7,4 @@ contact_links:
     about: Setup help and anything that starts with "how do I" — ask here rather than opening an issue.
   - name: Sign-in is refused, or a server will not answer
     url: https://github.com/ZlibraryKO/zlibrary.koplugin/blob/main/README.md
-    about: Try a different server first (Settings → base URL, or Auto-discover). Mirrors block clients differently by country, and switching fixes most of these.
+    about: Some servers refuse automated clients. Try another one in Settings (base URL, or Auto-discover).

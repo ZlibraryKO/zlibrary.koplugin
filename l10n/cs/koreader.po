@@ -939,11 +939,11 @@ msgstr "Plugin Z-library"
 msgid "(version unknown)"
 msgstr "(neznámá verze)"
 
-msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
-msgstr "Tomuto pluginu se věnuji ve svém volném čase. Z-library se mění bez upozornění -- přihlašování, které plugin používá, bylo letos nutné již dvakrát nahradit -- proto je průběžná údržba vyhledávání, přihlašování a stahování neustálou prací."
+msgid "This plugin is maintained in my spare time."
+msgstr "Tomuto pluginu se věnuji ve svém volném čase."
 
-msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
-msgstr "Pokud se vám plugin líbí a chcete, aby fungoval i nadále, pomůže příspěvek v ceně kávy:"
+msgid "If you like the plugin, the price of a coffee helps:"
+msgstr "Pokud se vám plugin líbí, pomůže příspěvek v ceně kávy:"
 
 msgid "Show QR code"
 msgstr "Zobrazit QR kód"

@@ -6,6 +6,16 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.71
+
+### Changed
+
+**Clearer wording about what the plugin is.** The README now says it is an independent client that
+hosts no books, and the About screen is shorter.
+
+**One address was removed from the list of Z-library servers:** `proxy.zlibraryproxies.workers.dev`.
+The others are unchanged.
+
 ## 1.0.70
 
 ### Security

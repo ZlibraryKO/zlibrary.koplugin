@@ -944,11 +944,11 @@ msgstr "Приставка Z-library"
 msgid "(version unknown)"
 msgstr "(неизвестна версия)"
 
-msgid "This plugin is maintained in my spare time. Z-library changes without warning -- the sign-in it uses has had to be replaced twice this year -- so keeping search, sign-in and downloads working is ongoing work."
-msgstr "Поддържам тази приставка в свободното си време. Z-library се променя без предупреждение: тази година входът вече беше подменян два пъти. Поддържането на търсенето, входа и изтеглянията работещи е постоянна работа."
+msgid "This plugin is maintained in my spare time."
+msgstr "Поддържам тази приставка в свободното си време."
 
-msgid "If you like the plugin and want it to keep working, the price of a coffee helps:"
-msgstr "Ако харесвате приставката и искате да продължи да работи, цената на едно кафе помага:"
+msgid "If you like the plugin, the price of a coffee helps:"
+msgstr "Ако харесвате приставката, цената на едно кафе помага:"
 
 msgid "Show QR code"
 msgstr "Показване на QR код"

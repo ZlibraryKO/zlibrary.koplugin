@@ -28,6 +28,8 @@ the question before the download shows that name.
 box and closing it, the next page of the results on screen used the new choice. It now keeps to the one
 you searched with.
 
+**Comments no longer appear twice.** This happened with books whose comments are all replies.
+
 ## 1.0.71
 
 ### Added

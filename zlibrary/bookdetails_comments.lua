@@ -33,10 +33,6 @@ function BookDetailsDialog:_renderComments(book_comments)
             end
         end
 
-        -- Flatten if parent_id exists but root node not found
-        local flattened = #roots == 0 and #comments > 0
-        if flattened then roots = comments end
-
         local function renderComment(comment, depth)
             local user = comment.user or {}
             local user_name = user.name or "Anonymous"
@@ -73,20 +69,17 @@ function BookDetailsDialog:_renderComments(book_comments)
 
         -- Replies whose parent_id points at a comment missing from this page never render: they
         -- wait in `children` for a parent that is not there. Append them at the end as top-level
-        -- comments rather than dropping them silently. (Not needed after the flatten fallback
-        -- above, which already renders every comment.)
-        if not flattened then
-            local known_ids = {}
-            for _, comment in ipairs(comments) do
-                if comment.id ~= nil then known_ids[comment.id] = true end
-            end
-            -- Newest first, the same order the roots were collected in.
-            for i = #comments, 1, -1 do
-                local comment = comments[i]
-                local pid = comment.parent_id
-                if pid and pid ~= "" and pid ~= 0 and not known_ids[pid] then
-                    renderComment(comment, 0)
-                end
+        -- comments rather than dropping them silently. Their own replies come with them.
+        local known_ids = {}
+        for _, comment in ipairs(comments) do
+            if comment.id ~= nil then known_ids[comment.id] = true end
+        end
+        -- Newest first, the same order the roots were collected in.
+        for i = #comments, 1, -1 do
+            local comment = comments[i]
+            local pid = comment.parent_id
+            if pid and pid ~= "" and pid ~= 0 and not known_ids[pid] then
+                renderComment(comment, 0)
             end
         end
         return table.concat(html_parts, "\n")

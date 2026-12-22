@@ -185,8 +185,10 @@ local function _applyCookies(options)
         return
     end
     local parsed = socket_url.parse(options.url or "")
-    local cookies = parsed and parsed.host and jar[parsed.host]
-    if not cookies or not next(cookies) then
+    local cookies = parsed and parsed.host and jar[parsed.host] or {}
+    -- Nothing to add. But once a cookie has been added (there is a base then), the header still holds it,
+    -- and has to be rebuilt for a host it is not for.
+    if not next(cookies) and options._cookie_header_base == nil then
         return
     end
 
@@ -209,7 +211,7 @@ local function _applyCookies(options)
             headers[k] = v
         end
     end
-    headers["Cookie"] = table.concat(parts, "; ")
+    headers["Cookie"] = #parts > 0 and table.concat(parts, "; ") or nil
     options.headers = headers
 end
 

@@ -30,6 +30,9 @@ you searched with.
 
 **Comments no longer appear twice.** This happened with books whose comments are all replies.
 
+**Cookies stay with the server that set them.** After two redirects in a row, a server's own cookie
+could go along to the next server.
+
 ## 1.0.71
 
 ### Added

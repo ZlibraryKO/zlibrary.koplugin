@@ -5,6 +5,7 @@
 local logger = require("zlibrary.log")
 local LuaSettings = require("luasettings")
 local SearchHistory = require("zlibrary.search_history")
+local BooklistCacheKeys = require("zlibrary.booklist_cache_keys")
 local Config = require("zlibrary.config_core")
 
 function Config.loadCredentialsFromFile(plugin_path)
@@ -143,10 +144,10 @@ function Config.clearPersonalCaches()
     runtime:remove("favorite_book_ids")
 
     local multi_search = Config.getMultiSearchCache()
-    for _, key in ipairs({ "recommended", "favorites", "downloaded", "booklists" }) do
+    for _, key in ipairs({ "recommended", "favorites", "downloaded", BooklistCacheKeys.LISTS }) do
         multi_search:remove(key)
     end
-    multi_search:removePrefix("booklist_")
+    multi_search:removePrefix(BooklistCacheKeys.BOOKS_PREFIX)
 
     Config.clearSearchHistory()
 end

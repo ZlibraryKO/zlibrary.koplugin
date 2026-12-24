@@ -136,6 +136,14 @@ function Zlibrary:_requestDispatcher(options, ...)
                 return
             end
             
+            -- A write may have gone through although its answer never came, so its caller decides
+            -- what to do instead of offering Retry.
+            if options.on_failure then
+                Ui.closeMessage(loading_msg)
+                options.on_failure(err_msg)
+                return
+            end
+
             -- Use retry dialog for timeout and network errors
             Ui.showRetryErrorDialog(err_msg, options.operation_name or T("Operation"), function()
                 -- Retry callback
@@ -146,7 +154,7 @@ function Zlibrary:_requestDispatcher(options, ...)
         end
 
         if options.cancellable then
-            AsyncHelper.runCancellable(task, on_success, on_error_handler, loading_msg)
+            AsyncHelper.runCancellable(task, on_success, on_error_handler, loading_msg, options.on_cancel)
         else
             AsyncHelper.run(task, on_success, on_error_handler, loading_msg)
         end

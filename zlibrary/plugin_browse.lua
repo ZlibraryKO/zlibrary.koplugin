@@ -12,6 +12,7 @@ local Config = require("zlibrary.config")
 local Api = require("zlibrary.api")
 local Ui = require("zlibrary.ui")
 local MultiSearchDialog = require("zlibrary.multisearch_dialog")
+local BooklistCacheKeys = require("zlibrary.booklist_cache_keys")
 
 local Zlibrary = {}
 
@@ -272,7 +273,7 @@ function Zlibrary:showMyBooksDialog(def_position, def_search_input)
                      }, page)
                  end}, {
                     text = T("Booklists"),
-                    cache_key = "booklists",
+                    cache_key = BooklistCacheKeys.LISTS,
                     cache_expiry = 86400,
                     enable_pagination = false,
                     rows = {
@@ -287,17 +288,9 @@ function Zlibrary:showMyBooksDialog(def_position, def_search_input)
                     },
                     callback = function(widget, _, is_refresh, fetch_generation)
                         -- Each list's cached books carry its old count, so they go with the lists.
-                        if is_refresh then Config.getMultiSearchCache():removePrefix("booklist_") end
-                        self:_requestDispatcher({
-                            api_method = Api.getBooklists,
-                            loading_text_key = T("Getting your booklists..."),
-                            error_prefix_key = T("Failed to fetch booklists"),
-                            operation_name = T("Booklists"),
+                        if is_refresh then Config.getMultiSearchCache():removePrefix(BooklistCacheKeys.BOOKS_PREFIX) end
+                        self:_requestBooklists({
                             log_context = "onShowBooklists",
-                            hasValidApiResult = function(api_result)
-                                local ok = type(api_result) == "table" and type(api_result.booklists) == "table"
-                                return ok, not ok and T("API returned an error, please try again")
-                            end,
                             resolve_result = function(_, api_result)
                                 widget:setPaginationState(false, 1, fetch_generation)
                                 widget:reloadFromBookData(api_result.booklists, nil, nil, nil, fetch_generation)
@@ -305,7 +298,6 @@ function Zlibrary:showMyBooksDialog(def_position, def_search_input)
                                     Ui.showInfoMessage(T("You have no booklists yet"))
                                 end
                             end,
-                            requires_auth = true,
                         })
                     end,
                 },
@@ -338,7 +330,7 @@ function Zlibrary:showBooklistDialog(booklist)
         end,
         toggle_items = { {
             text = booklist.name,
-            cache_key = "booklist_" .. booklist.id,
+            cache_key = BooklistCacheKeys.books(booklist.id),
             cache_expiry = 86400,
             enable_pagination = true,
             callback = function(widget, page, _, fetch_generation)

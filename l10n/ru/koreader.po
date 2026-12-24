@@ -652,6 +652,37 @@ msgstr "Книги из списка"
 msgid "This booklist is empty"
 msgstr "Этот список книг пуст"
 
+msgid "Add To Booklist"
+msgstr "Добавить в список книг"
+
+msgid "New booklist…"
+msgstr "Новый список книг…"
+
+msgid "New booklist"
+msgstr "Новый список книг"
+
+msgid "Adding book to booklist…"
+msgstr "Добавление книги в список…"
+
+msgid "Failed to add book to booklist"
+msgstr "Не удалось добавить книгу в список"
+
+msgid "Creating booklist…"
+msgstr "Создание списка книг…"
+
+msgid "Failed to create booklist"
+msgstr "Не удалось создать список книг"
+
+msgid "A booklist with that name already exists."
+msgstr "Список книг с таким именем уже существует."
+
+#, lua-format
+msgid "This book is already in \"%s\"."
+msgstr "Эта книга уже есть в списке «%s»."
+
+msgid "Could not confirm the change. Check your booklists before trying again."
+msgstr "Не удалось подтвердить изменение. Проверьте свои списки книг, прежде чем повторить попытку."
+
 msgid "Settings"
 msgstr "Настройки"
 

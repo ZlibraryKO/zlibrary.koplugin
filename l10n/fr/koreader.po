@@ -652,6 +652,37 @@ msgstr "Livres de la liste"
 msgid "This booklist is empty"
 msgstr "Cette liste de livres est vide"
 
+msgid "Add To Booklist"
+msgstr "Ajouter à une liste de livres"
+
+msgid "New booklist…"
+msgstr "Nouvelle liste de livres…"
+
+msgid "New booklist"
+msgstr "Nouvelle liste de livres"
+
+msgid "Adding book to booklist…"
+msgstr "Ajout du livre à la liste…"
+
+msgid "Failed to add book to booklist"
+msgstr "Échec de l'ajout du livre à la liste"
+
+msgid "Creating booklist…"
+msgstr "Création de la liste de livres…"
+
+msgid "Failed to create booklist"
+msgstr "Échec de la création de la liste de livres"
+
+msgid "A booklist with that name already exists."
+msgstr "Une liste de livres portant ce nom existe déjà."
+
+#, lua-format
+msgid "This book is already in \"%s\"."
+msgstr "Ce livre est déjà dans « %s »."
+
+msgid "Could not confirm the change. Check your booklists before trying again."
+msgstr "Impossible de confirmer la modification. Vérifiez vos listes de livres avant de réessayer."
+
 msgid "Settings"
 msgstr "Paramètres"
 

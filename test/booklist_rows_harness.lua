@@ -126,6 +126,7 @@ local env = setmetatable({
     T = function(s) return s end,
     Api = Api,
     Config = Config,
+    BooklistCacheKeys = dofile(PLUGIN .. "/zlibrary/booklist_cache_keys.lua"),
     Ui = { showInfoMessage = noop, showSearchDialog = noop, confirmRemoveDownloaded = noop },
     MultiSearchDialog = { new = function(_, spec)
         local dialog = SearchDialog:new(spec)
@@ -137,7 +138,7 @@ local env = setmetatable({
         return require(name)
     end,
 }, { __index = _G })
-for _, name in ipairs({ "showMyBooksDialog", "showBooklistDialog" }) do
+for _, name in ipairs({ "showMyBooksDialog", "showBooklistDialog", "_requestBooklists" }) do
     local block = support.extract_block(support.plugin_class_files(PLUGIN),
         "(\nfunction Zlibrary:" .. name .. "%(.-\nend\n)")
     local chunk = assert(loadstring(block, "=" .. name))
@@ -256,6 +257,29 @@ dialog:forceFetchAndReloadMenu()
 r.check("refreshing Booklists forgets each list's cached books", cache_store["booklist_1001"] == nil)
 r.check("and leaves the other tabs' caches alone", cache_store["favorites"] ~= nil)
 r.check("and fetches the lists again", last_request().api == Api.getBooklists)
+
+-- ---------------------------------------------------------------- a book added elsewhere
+-- "Add To Booklist" names the caches it dropped; only a screen showing one of them reloads.
+local CHANGED = { booklists = true, booklist_1001 = true }
+for position, reloads in ipairs({ false, false, true }) do
+    reset()
+    dialog = open_my_books(position)
+    resolve(last_request(), position == 3 and { booklists = { LIST } } or books({ BOOK }))
+    local before = #requests
+    local consumed = dialog:onZlibraryBooklistsChanged(CHANGED)
+    r.check(dialog.toggle_items[position].text .. (reloads and " reloads" or " stays") .. " after a booklist change",
+            #requests - before == (reloads and 1 or 0), (#requests - before) .. " requests")
+    r.check("and lets the event reach the next screen", not consumed)
+end
+for id, reloads in pairs({ [1001] = true, [1002] = false }) do
+    reset()
+    plugin:showBooklistDialog({ id = id, name = "Test" })
+    resolve(last_request(), books({ BOOK }))
+    local before = #requests
+    dialogs[#dialogs]:onZlibraryBooklistsChanged(CHANGED)
+    r.check("an open booklist " .. (reloads and "that changed reloads" or "that did not change stays"),
+            #requests - before == (reloads and 1 or 0), (#requests - before) .. " requests")
+end
 
 -- ---------------------------------------------------------------- slow responses
 -- Every tab here starts on page 1, so a response must be matched to its fetch by generation.

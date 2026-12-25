@@ -652,6 +652,40 @@ msgstr "书单中的书籍"
 msgid "This booklist is empty"
 msgstr "此书单为空"
 
+msgid "Add To Booklist"
+msgstr "添加到书单"
+
+msgid "New booklist…"
+msgstr "新建书单…"
+
+msgid "New booklist"
+msgstr "新建书单"
+
+msgid "New booklists are public. You can make them private on the website."
+msgstr "新建的书单是公开的。你可以在网站上将其设为私密。"
+
+msgid "Adding book to booklist…"
+msgstr "正在添加书籍到书单…"
+
+msgid "Failed to add book to booklist"
+msgstr "添加书籍到书单失败"
+
+msgid "Creating booklist…"
+msgstr "正在创建书单…"
+
+msgid "Failed to create booklist"
+msgstr "创建书单失败"
+
+msgid "A booklist with that name already exists."
+msgstr "已存在同名书单。"
+
+#, lua-format
+msgid "This book is already in \"%s\"."
+msgstr "此书已在“%s”中。"
+
+msgid "Could not confirm the change. Check your booklists before trying again."
+msgstr "无法确认更改。请先检查你的书单，再重试。"
+
 msgid "Settings"
 msgstr "设置"
 

@@ -967,7 +967,8 @@ end
 do
     -- Which caches belong to the reader, and which belong to everybody.
     local removed = { runtime = {}, multi_search = {}, prefixes = {} }
-    local env = { ipairs = ipairs, Config = {} }
+    local env = { ipairs = ipairs, Config = {},
+        BooklistCacheKeys = dofile(PLUGIN .. "/zlibrary/booklist_cache_keys.lua") }
     env.Config.getConfigRuntimeCache = function()
         return { remove = function(_, k) removed.runtime[k] = true end }
     end

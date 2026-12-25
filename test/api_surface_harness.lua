@@ -44,6 +44,8 @@ local EXPECTED = {
     "getBookDetails:function",
     "getBooklistBooks:function",
     "getBooklists:function",
+    "addToBooklist:function",
+    "createBooklist:function",
     "getDownloadLink:function",
     "getDownloadQuotaStatus:function",
     "getDownloadTempPath:function",

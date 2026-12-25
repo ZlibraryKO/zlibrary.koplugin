@@ -1,10 +1,10 @@
 -- Does the plugin class still have every method it had before main.lua was split?
 --
--- main.lua was one 1,579-line file. Its methods now live in main.lua and six parts --
--- plugin_menu, plugin_requests, plugin_browse, plugin_books, plugin_signin, plugin_search -- which
--- main.lua copies onto the class at load. Other modules call these methods on the plugin instance
--- (ui.lua, the bookdetails_* parts, download.lua, discovery.lua), so a method left behind is a nil
--- call on a device, and one defined twice is a silent overwrite.
+-- main.lua was one 1,579-line file. Its methods now live in main.lua and seven parts --
+-- plugin_menu, plugin_requests, plugin_browse, plugin_books, plugin_booklists, plugin_signin,
+-- plugin_search -- which main.lua copies onto the class at load. Other modules call these methods on
+-- the plugin instance (ui.lua, the bookdetails_* parts, download.lua, discovery.lua), so a method
+-- left behind is a nil call on a device, and one defined twice is a silent overwrite.
 --
 -- Read from the sources rather than by loading the class, which needs KOReader's widget stack. The
 -- list was recorded from the unsplit main.lua on 2026-11-10 (32 methods).
@@ -43,10 +43,12 @@ local EXPECTED = {
     "onZlibrarySearch",
     "performSearch",
     "_promptForCredentials",
+    "_requestBooklists",
     "_requestDispatcher",
     "resetDownloadQuotaCache",
     "resetFavoritesCache",
     "searchSimilarBooks",
+    "showAddToBooklist",
     "showBooklistDialog",
     "showMultiSearchDialog",
     "showMyBooksDialog",

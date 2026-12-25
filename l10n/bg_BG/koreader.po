@@ -658,6 +658,40 @@ msgstr "Книги от списъка"
 msgid "This booklist is empty"
 msgstr "Този списък с книги е празен"
 
+msgid "Add To Booklist"
+msgstr "Добавяне към списък с книги"
+
+msgid "New booklist…"
+msgstr "Нов списък с книги…"
+
+msgid "New booklist"
+msgstr "Нов списък с книги"
+
+msgid "New booklists are public. You can make them private on the website."
+msgstr "Новите списъци с книги са публични. Можете да ги направите частни от уебсайта."
+
+msgid "Adding book to booklist…"
+msgstr "Добавяне на книгата към списъка…"
+
+msgid "Failed to add book to booklist"
+msgstr "Неуспешно добавяне на книгата към списъка"
+
+msgid "Creating booklist…"
+msgstr "Създаване на списък с книги…"
+
+msgid "Failed to create booklist"
+msgstr "Неуспешно създаване на списък с книги"
+
+msgid "A booklist with that name already exists."
+msgstr "Вече съществува списък с книги с това име."
+
+#, lua-format
+msgid "This book is already in \"%s\"."
+msgstr "Тази книга вече е в „%s“."
+
+msgid "Could not confirm the change. Check your booklists before trying again."
+msgstr "Промяната не можа да бъде потвърдена. Проверете списъците си с книги, преди да опитате отново."
+
 msgid "Settings"
 msgstr "Настройки"
 

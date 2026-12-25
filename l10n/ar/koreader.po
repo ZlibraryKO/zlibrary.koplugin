@@ -652,6 +652,40 @@ msgstr "كتب القائمة"
 msgid "This booklist is empty"
 msgstr "قائمة الكتب هذه فارغة"
 
+msgid "Add To Booklist"
+msgstr "إضافة إلى قائمة كتب"
+
+msgid "New booklist…"
+msgstr "قائمة كتب جديدة…"
+
+msgid "New booklist"
+msgstr "قائمة كتب جديدة"
+
+msgid "New booklists are public. You can make them private on the website."
+msgstr "قوائم الكتب الجديدة عامة. يمكنك جعلها خاصة من موقع الويب."
+
+msgid "Adding book to booklist…"
+msgstr "جارٍ إضافة الكتاب إلى قائمة الكتب…"
+
+msgid "Failed to add book to booklist"
+msgstr "فشلت إضافة الكتاب إلى قائمة الكتب"
+
+msgid "Creating booklist…"
+msgstr "جارٍ إنشاء قائمة الكتب…"
+
+msgid "Failed to create booklist"
+msgstr "فشل إنشاء قائمة الكتب"
+
+msgid "A booklist with that name already exists."
+msgstr "توجد قائمة كتب بهذا الاسم بالفعل."
+
+#, lua-format
+msgid "This book is already in \"%s\"."
+msgstr "هذا الكتاب موجود بالفعل في «%s»."
+
+msgid "Could not confirm the change. Check your booklists before trying again."
+msgstr "تعذر تأكيد التغيير. تحقق من قوائم الكتب قبل المحاولة مرة أخرى."
+
 msgid "Settings"
 msgstr "الإعدادات"
 

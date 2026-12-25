@@ -53,13 +53,14 @@ local function _sortedNames(list)
     return copy
 end
 
--- A small name-entry dialog for a category or sub-category. on_accept(text) does the work and
+-- A small name-entry dialog, for categories and booklists. on_accept(text) does the work and
 -- returns true to accept (the dialog closes) or false to keep it open with what was typed, so a
 -- rejected name (empty, duplicate) can be corrected without retyping.
-function Ui.showCategoryNameDialog(title, initial, on_accept)
+function Ui.showNameDialog(title, initial, on_accept, description)
     local dialog
     dialog = InputDialog:new{
         title = title,
+        description = description,
         input = initial or "",
         buttons = {{
             {
@@ -95,7 +96,7 @@ local function _showSubcategoryActions(parent_name, sub_name, refresh)
                 text = T("Rename"),
                 callback = function()
                     _closeAndUntrackDialog(dialog)
-                    Ui.showCategoryNameDialog(T("Rename sub-category"), sub_name, function(text)
+                    Ui.showNameDialog(T("Rename sub-category"), sub_name, function(text)
                         local ok, reason = Config.renameSubcategory(parent_name, sub_name, text)
                         if not ok then Ui.showInfoMessage(_categoryError(reason)) return false end
                         refresh()
@@ -138,7 +139,7 @@ function Ui.buildOneCategoryMenuItems(cat_name)
         text = T("Add sub-category…"),
         keep_menu_open = true,
         callback = function(touchmenu_instance)
-            Ui.showCategoryNameDialog(T("New sub-category"), "", function(text)
+            Ui.showNameDialog(T("New sub-category"), "", function(text)
                 local ok, reason = Config.addSubcategory(cat_name, text)
                 if not ok then Ui.showInfoMessage(_categoryError(reason)) return false end
                 if touchmenu_instance then
@@ -154,7 +155,7 @@ function Ui.buildOneCategoryMenuItems(cat_name)
         text = T("Rename category…"),
         keep_menu_open = true,
         callback = function(touchmenu_instance)
-            Ui.showCategoryNameDialog(T("Rename category"), cat_name, function(text)
+            Ui.showNameDialog(T("Rename category"), cat_name, function(text)
                 local ok, reason = Config.renameCategory(cat_name, text)
                 if not ok then Ui.showInfoMessage(_categoryError(reason)) return false end
                 if touchmenu_instance then touchmenu_instance:backToUpperMenu() end
@@ -213,7 +214,7 @@ function Ui.buildCategoriesMenuItems()
         separator = true,
         keep_menu_open = true,
         callback = function(touchmenu_instance)
-            Ui.showCategoryNameDialog(T("New category"), "", function(text)
+            Ui.showNameDialog(T("New category"), "", function(text)
                 local ok, reason = Config.addCategory(text)
                 if not ok then Ui.showInfoMessage(_categoryError(reason)) return false end
                 if touchmenu_instance then

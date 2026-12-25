@@ -661,6 +661,9 @@ msgstr "새 도서 목록…"
 msgid "New booklist"
 msgstr "새 도서 목록"
 
+msgid "New booklists are public. You can make them private on the website."
+msgstr "새 도서 목록은 공개됩니다. 웹사이트에서 비공개로 바꿀 수 있습니다."
+
 msgid "Adding book to booklist…"
 msgstr "도서 목록에 추가하는 중…"
 

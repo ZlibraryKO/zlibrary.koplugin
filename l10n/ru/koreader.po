@@ -661,6 +661,9 @@ msgstr "Новый список книг…"
 msgid "New booklist"
 msgstr "Новый список книг"
 
+msgid "New booklists are public. You can make them private on the website."
+msgstr "Новые списки книг общедоступны. Сделать их приватными можно на сайте."
+
 msgid "Adding book to booklist…"
 msgstr "Добавление книги в список…"
 

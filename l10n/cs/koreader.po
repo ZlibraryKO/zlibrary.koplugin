@@ -662,6 +662,9 @@ msgstr "Nový seznam knih…"
 msgid "New booklist"
 msgstr "Nový seznam knih"
 
+msgid "New booklists are public. You can make them private on the website."
+msgstr "Nové seznamy knih jsou veřejné. Na webu je můžete nastavit jako soukromé."
+
 msgid "Adding book to booklist…"
 msgstr "Přidávání knihy do seznamu…"
 

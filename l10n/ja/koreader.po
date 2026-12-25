@@ -661,6 +661,9 @@ msgstr "新しいブックリスト…"
 msgid "New booklist"
 msgstr "新しいブックリスト"
 
+msgid "New booklists are public. You can make them private on the website."
+msgstr "新しいブックリストは公開されます。ウェブサイトで非公開に変更できます。"
+
 msgid "Adding book to booklist…"
 msgstr "ブックリストに追加中…"
 

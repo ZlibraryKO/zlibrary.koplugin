@@ -661,6 +661,9 @@ msgstr "新增書單…"
 msgid "New booklist"
 msgstr "新增書單"
 
+msgid "New booklists are public. You can make them private on the website."
+msgstr "新增的書單是公開的。你可以在網站上將其設為私人。"
+
 msgid "Adding book to booklist…"
 msgstr "正在加入書單…"
 

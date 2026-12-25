@@ -144,7 +144,7 @@ function Zlibrary:showAddToBooklist(book)
             end
             create(name)
             return true
-        end)
+        end, T("New booklists are public. You can make them private on the website."))
     end
 
     load_booklists(function(lists)

@@ -661,6 +661,9 @@ msgstr "Nieuwe boekenlijst…"
 msgid "New booklist"
 msgstr "Nieuwe boekenlijst"
 
+msgid "New booklists are public. You can make them private on the website."
+msgstr "Nieuwe boekenlijsten zijn openbaar. Je kunt ze op de website privé maken."
+
 msgid "Adding book to booklist…"
 msgstr "Boek toevoegen aan boekenlijst…"
 

@@ -123,8 +123,8 @@ package.preload["zlibrary.ui_core"] = function()
         showCancellableLoadingMessage = function(text) loading[#loading + 1] = text return {} end,
         closeMessage = noop,
         showRetryErrorDialog = function(text) retries[#retries + 1] = text end,
-        showNameDialog = function(_, _, on_accept)
-            name_dialog = { open = true }
+        showNameDialog = function(_, _, on_accept, description)
+            name_dialog = { open = true, description = description }
             name_dialog.accept = function(text) name_dialog.open = not on_accept(text) end
         end,
     }
@@ -189,6 +189,19 @@ r.check("and hear about it once it closes", #events == 1 and events[1].name == "
 -- ---------------------------------------------------------------- creating
 open()
 menu.item_table[1].callback()
+r.check("the reader is told that a new list is public", (name_dialog.description or ""):find("are public", 1, true) ~= nil,
+        tostring(name_dialog.description))
+do
+    local src = support.extract_block(support.ui_files(PLUGIN), "(\nfunction Ui%.showNameDialog%(.-\nend\n)")
+    local shown
+    local env = { Ui = {}, T = function(text) return text end, _showAndTrackDialog = noop,
+        InputDialog = { new = function(_, spec) shown = spec spec.onShowKeyboard = noop return spec end } }
+    setfenv(assert(loadstring(src)), env)()
+    env.Ui.showNameDialog("New booklist", "", noop, "note")
+    r.check("the name dialog shows the note it is given", shown.description == "note", tostring(shown.description))
+    env.Ui.showNameDialog("New category", "", noop)
+    r.check("and none for a category", shown.description == nil, tostring(shown.description))
+end
 name_dialog.accept("   ")
 r.check("a blank name is refused and the dialog stays open", name_dialog.open and said("Please enter a name.") and log() == "load", log())
 for _, typed in ipairs({ " čITANJE ", "ČITANJE" }) do

@@ -662,6 +662,9 @@ msgstr "Danh sách sách mới…"
 msgid "New booklist"
 msgstr "Danh sách sách mới"
 
+msgid "New booklists are public. You can make them private on the website."
+msgstr "Danh sách sách mới được đặt ở chế độ công khai. Bạn có thể chuyển sang riêng tư trên trang web."
+
 msgid "Adding book to booklist…"
 msgstr "Đang thêm sách vào danh sách…"
 

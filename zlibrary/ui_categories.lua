@@ -56,10 +56,11 @@ end
 -- A small name-entry dialog, for categories and booklists. on_accept(text) does the work and
 -- returns true to accept (the dialog closes) or false to keep it open with what was typed, so a
 -- rejected name (empty, duplicate) can be corrected without retyping.
-function Ui.showNameDialog(title, initial, on_accept)
+function Ui.showNameDialog(title, initial, on_accept, description)
     local dialog
     dialog = InputDialog:new{
         title = title,
+        description = description,
         input = initial or "",
         buttons = {{
             {

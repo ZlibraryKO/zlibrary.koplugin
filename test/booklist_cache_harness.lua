@@ -64,7 +64,9 @@ local multi_search = new_kv({
     favorites = {}, popular = {},
 })
 local search_history_cleared = false
-local config_env = { ipairs = ipairs, Config = {
+local config_env = { ipairs = ipairs,
+    BooklistCacheKeys = dofile(PLUGIN .. "/zlibrary/booklist_cache_keys.lua"),
+    Config = {
     getConfigRuntimeCache = function() return { remove = function() end } end,
     getMultiSearchCache = function() return multi_search end,
     clearSearchHistory = function() search_history_cleared = true end,

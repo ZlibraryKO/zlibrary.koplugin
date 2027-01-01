@@ -64,6 +64,14 @@ local BODIES = {
         { id = 1002, user_id = 1, title = "", books_count = 0, public = true },
         { id = "not-a-number", title = "Broken", books_count = 1 },
     } },
+    booklists_for_book = { success = 1, list = {
+        { id = 1001, title = "Has it", books_count = 22, readlistBookId = 301 },
+        { id = 1002, title = "Does not", books_count = 0 },
+    } },
+    booklist_book_added = { success = 1, book = { id = 301, readlist_id = 1001, book_id = "101" } },
+    booklist_created = { success = 1, readlist = { id = 1003, title = "New", public = true },
+                         readlistBook = { id = 302, readlist_id = 1003, book_id = 101 } },
+    booklist_write_denied = { success = 0, error = "Access denied" },
     booklist_books_p1 = { success = 1, books = {
         { book = { id = 101, hash = "abc123", title = "Amerika", author = "Franc Kafka",
                    extension = "epub", dl = "/dl/fakeToken1", href = "/book/fakeHref1/amerika.html",
@@ -88,6 +96,7 @@ local function unpaged_booklist_books(n)
 end
 BODIES.booklist_books_full_unpaged = unpaged_booklist_books(20)
 BODIES.booklist_books_short_unpaged = unpaged_booklist_books(3)
+local sent_json
 package.preload["json"] = function()
     return {
         decode = setmetatable({ simple = {} }, { __call = function(_, s)
@@ -95,6 +104,7 @@ package.preload["json"] = function()
             if not v then error("parse error: " .. tostring(s)) end
             return v
         end }),
+        encode = function(t) sent_json = t return "encoded-Č" end,
     }
 end
 
@@ -239,6 +249,7 @@ local AUTHED = {
     { "favoriteBook", { UID, UKEY, { id = "1", hash = "h" } } },
     { "getBooklists", { UID, UKEY } },
     { "getBooklistBooks", { UID, UKEY, 1001, 1 } },
+    { "addToBooklist", { UID, UKEY, 1001, 101 } },
 }
 for _, w in ipairs(AUTHED) do
     local name, args = w[1], w[2]
@@ -302,6 +313,15 @@ do
             lists[2] and lists[2].name == "Untitled" and lists[2].count == 0,
             "name=" .. tostring(lists[2] and lists[2].name))
 
+    r.check("getBooklists: without a book, no list claims to hold one",
+            lists[1] and lists[1].has_book == false, tostring(lists[1] and lists[1].has_book))
+
+    res = call("getBooklists", { UID, UKEY, 101 }, { body = "booklists_for_book" })
+    lists = res.booklists or {}
+    r.check("getBooklists: says which lists hold the book",
+            lists[1] and lists[1].has_book == true and lists[2] and lists[2].has_book == false,
+            string.format("%s, %s", tostring(lists[1] and lists[1].has_book), tostring(lists[2] and lists[2].has_book)))
+
     res = call("getBooklists", { UID, UKEY }, { body = "booklists_missing" })
     r.check("getBooklists: a response with no list is an error", res.error ~= nil, "accepted it")
 
@@ -312,6 +332,45 @@ do
     res = call("getBooklists", { UID, UKEY }, { body = "api_failed_error" })
     r.check("getBooklists: surfaces the server's own error text", res.error == "Booklist not found",
             "error = " .. tostring(res.error))
+end
+
+-- Adding to a booklist and creating one.
+do
+    local res, req = call("addToBooklist", { UID, UKEY, 1001, 101 }, { body = "booklist_book_added" })
+    r.check("addToBooklist: is a GET that succeeds", res.success == true and req and req.method == "GET",
+            "error=" .. tostring(res.error))
+
+    res, req = call("createBooklist", { UID, UKEY, "New", "101" }, { body = "booklist_created" })
+    r.check("createBooklist: succeeds", res.success == true, "error=" .. tostring(res.error))
+    r.check("createBooklist: posts the name and the book as a number",
+            req and req.method == "POST" and req.body == "encoded-Č"
+                and sent_json.title == "New" and sent_json.bookId == 101, "method=" .. tostring(req and req.method))
+    r.check("createBooklist: sends no private flag, so the list is public like the website's",
+            sent_json.private == nil, "private=" .. tostring(sent_json.private))
+    r.check("createBooklist: sends text/plain, the cookie and the length in bytes",
+            req and req.headers["Content-Type"] == "text/plain;charset=UTF-8"
+                and req.headers["Cookie"] == COOKIE and req.headers["Content-Length"] == "10",
+            "length=" .. tostring(req and req.headers["Content-Length"]))
+    local reissue = req and req.onRedirect()
+    r.check("createBooklist: a mirror move re-issues the call instead of handing back a URL",
+            type(reissue) == "function", type(reissue))
+    if type(reissue) == "function" then
+        local raw = { body = "booklist_created" }
+        reply = raw
+        local back = reissue()
+        r.check("createBooklist: the re-issued call is the same POST, with no further redirect hook",
+                back == raw and sent.method == "POST" and sent.body == "encoded-Č" and not sent.onRedirect)
+    end
+
+    for name, args in pairs({ addToBooklist = { UID, UKEY, 1001, 101 }, createBooklist = { UID, UKEY, "New", 101 } }) do
+        local _, request = call(name, args, { body = "ok" })
+        r.check(name .. ": is never sent twice after a stall", request and not request.retry_on_stall)
+        r.check(name .. ": surfaces the server's own error text",
+                call(name, args, { body = "booklist_write_denied" }).error == "Access denied")
+        r.check(name .. ": passes a transport error through", call(name, args, { error = "boom" }).error == "boom")
+        r.check(name .. ": an answer that is not JSON is an error",
+                call(name, args, { body = "unparseable" }).error ~= nil and call(name, args, { body = "" }).error ~= nil)
+    end
 end
 
 do

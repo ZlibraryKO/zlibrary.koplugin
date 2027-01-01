@@ -1,5 +1,6 @@
 -- The signed-in reader's lists and actions: downloaded, favourites, booklists, the download quota,
--- and adding/removing favourites and downloaded entries. Part of the Api facade; see api_core.lua.
+-- adding to and creating booklists, and adding/removing favourites and downloaded entries.
+-- Part of the Api facade; see api_core.lua.
 
 local Config = require("zlibrary.config")
 local logger = require("zlibrary.log")
@@ -117,8 +118,8 @@ function Api.getFavoriteBooks(user_id, user_key, page, order)
     return { has_more_results = has_more_results, books = transformed_books }
 end
 
-function Api.getBooklists(user_id, user_key)
-    local url = Config.getBooklistsUrl()
+function Api.getBooklists(user_id, user_key, book_id)
+    local url = Config.getBooklistsUrl(book_id)
     if not url then
         logger.warn("Api.getBooklists - Base URL not configured")
         return { error = T("Z-library server URL not configured.") }
@@ -130,7 +131,7 @@ function Api.getBooklists(user_id, user_key)
         headers = _authedHeaders(user_id, user_key),
         timeout = Config.getPopularTimeout(),
         onRedirect = function()
-            return Config.getBooklistsUrl()
+            return Config.getBooklistsUrl(book_id)
         end,
     }
 
@@ -164,6 +165,7 @@ function Api.getBooklists(user_id, user_key)
                 id = id,
                 name = _safeTrim(entry.title, T("Untitled")),
                 count = tonumber(entry.books_count),
+                has_book = tonumber(entry.readlistBookId) ~= nil,
             })
         end
     end
@@ -231,6 +233,67 @@ function Api.getBooklistBooks(user_id, user_key, booklist_id, page, is_redir_cal
     end
 
     return { books = _transformApiBookData(books), has_more_results = has_more }
+end
+
+local function _booklistWriteResult(caller, http_result)
+    if http_result.error then
+        logger.warn(caller .. " - HTTP request error: ", http_result.error)
+        return { error = http_result.error }
+    end
+
+    local ok, data = pcall(json.decode, http_result.body or "", json.decode.simple)
+    if ok and type(data) == "table" and data.success == 1 then
+        return { success = true }
+    end
+    logger.warn(caller .. " - API error: ", http_result.body)
+    return { error = _extractErrorFromJsonBody(http_result.body) or T("API returned an error, please try again") }
+end
+
+function Api.addToBooklist(user_id, user_key, booklist_id, book_id)
+    local url = Config.getAddToBooklistUrl(booklist_id, book_id)
+    if not url then
+        logger.warn("Api.addToBooklist - Base URL, booklist id or book id missing")
+        return { error = T("Z-library server URL not configured.") }
+    end
+
+    return _booklistWriteResult("Api.addToBooklist", Api.makeHttpRequest{
+        url = url,
+        method = "GET",
+        headers = _authedHeaders(user_id, user_key),
+        timeout = Config.getPopularTimeout(),
+        onRedirect = function()
+            return Config.getAddToBooklistUrl(booklist_id, book_id)
+        end,
+    })
+end
+
+-- Creates a booklist holding the book. Without a `private` field the list is public, as on the website.
+function Api.createBooklist(user_id, user_key, name, book_id, is_redir_callback)
+    local url = Config.getCreateBooklistUrl()
+    if not url then
+        logger.warn("Api.createBooklist - Base URL not configured")
+        return { error = T("Z-library server URL not configured.") }
+    end
+
+    local body = json.encode({ title = name, description = "", bookId = tonumber(book_id) })
+    local headers = _authedHeaders(user_id, user_key)
+    headers["Content-Type"] = "text/plain;charset=UTF-8"
+    headers["Content-Length"] = tostring(#body)
+
+    -- A function, not a URL: a 301/302/303 turns the POST into a GET (_applyRedirectMethod).
+    local http_result = Api.makeHttpRequest{
+        url = url,
+        method = "POST",
+        headers = headers,
+        body = body,
+        timeout = Config.getPopularTimeout(),
+        onRedirect = (not is_redir_callback) and function()
+            return function() return Api.createBooklist(user_id, user_key, name, book_id, true) end
+        end,
+    }
+
+    if is_redir_callback then return http_result end
+    return _booklistWriteResult("Api.createBooklist", http_result)
 end
 
 -- Removes the book from the account's download history on the server. The list under My Books is that

@@ -1,5 +1,5 @@
 -- The details dialog's buttons: Download, More Similar Books, Description, Comments, the
--- favourites toggle, Refresh and Back. Part of the details dialog; see bookdetails_dialog.lua.
+-- favourites toggle, Add To Booklist, Refresh and Back. Part of the details dialog; see bookdetails_dialog.lua.
 
 local UIManager = require("ui/uimanager")
 local T = require("zlibrary.gettext")
@@ -100,6 +100,11 @@ function BookDetailsDialog:_buildButtons()
         favorite_button.align = nil
         table.insert(secondary_buttons, favorite_button)
     end
+
+    table.insert(secondary_buttons, {
+        text = "\u{F02E}  " .. T("Add To Booklist"),
+        callback = function() self.parent_zlibrary:showAddToBooklist(self.book) end
+    })
 
     if self.is_cache then
         table.insert(secondary_buttons, {

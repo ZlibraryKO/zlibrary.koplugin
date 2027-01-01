@@ -653,6 +653,40 @@ msgstr "Knihy v seznamu"
 msgid "This booklist is empty"
 msgstr "Tento seznam knih je prázdný"
 
+msgid "Add To Booklist"
+msgstr "Přidat do seznamu knih"
+
+msgid "New booklist…"
+msgstr "Nový seznam knih…"
+
+msgid "New booklist"
+msgstr "Nový seznam knih"
+
+msgid "New booklists are public. You can make them private on the website."
+msgstr "Nové seznamy knih jsou veřejné. Na webu je můžete nastavit jako soukromé."
+
+msgid "Adding book to booklist…"
+msgstr "Přidávání knihy do seznamu…"
+
+msgid "Failed to add book to booklist"
+msgstr "Nepodařilo se přidat knihu do seznamu"
+
+msgid "Creating booklist…"
+msgstr "Vytváření seznamu knih…"
+
+msgid "Failed to create booklist"
+msgstr "Nepodařilo se vytvořit seznam knih"
+
+msgid "A booklist with that name already exists."
+msgstr "Seznam knih s tímto názvem již existuje."
+
+#, lua-format
+msgid "This book is already in \"%s\"."
+msgstr "Tato kniha už je v seznamu „%s“."
+
+msgid "Could not confirm the change. Check your booklists before trying again."
+msgstr "Změnu se nepodařilo potvrdit. Než to zkusíte znovu, zkontrolujte své seznamy knih."
+
 msgid "Settings"
 msgstr "Nastavení"
 

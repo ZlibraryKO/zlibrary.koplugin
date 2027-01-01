@@ -26,7 +26,7 @@ If you find this plugin helpful, please consider supporting its development. You
 *   Search Z-library for books, or for scientific articles.
 *   Filter search results by language and file extension.
 *   Browse most popular and recommended books.
-*   Open your Z-library booklists and download the books in them.
+*   Open your Z-library booklists and download the books in them, or add a book you found to a booklist.
 *   Download content directly to your device.
 *   Optionally sort downloads into category and author folders.
 

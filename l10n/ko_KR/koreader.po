@@ -652,6 +652,40 @@ msgstr "목록의 도서"
 msgid "This booklist is empty"
 msgstr "이 도서 목록은 비어 있습니다"
 
+msgid "Add To Booklist"
+msgstr "도서 목록에 추가"
+
+msgid "New booklist…"
+msgstr "새 도서 목록…"
+
+msgid "New booklist"
+msgstr "새 도서 목록"
+
+msgid "New booklists are public. You can make them private on the website."
+msgstr "새 도서 목록은 공개됩니다. 웹사이트에서 비공개로 바꿀 수 있습니다."
+
+msgid "Adding book to booklist…"
+msgstr "도서 목록에 추가하는 중…"
+
+msgid "Failed to add book to booklist"
+msgstr "도서 목록에 추가하지 못했습니다"
+
+msgid "Creating booklist…"
+msgstr "도서 목록을 만드는 중…"
+
+msgid "Failed to create booklist"
+msgstr "도서 목록을 만들지 못했습니다"
+
+msgid "A booklist with that name already exists."
+msgstr "같은 이름의 도서 목록이 이미 있습니다."
+
+#, lua-format
+msgid "This book is already in \"%s\"."
+msgstr "이 책은 이미 \"%s\"에 있습니다."
+
+msgid "Could not confirm the change. Check your booklists before trying again."
+msgstr "변경 사항을 확인하지 못했습니다. 다시 시도하기 전에 도서 목록을 확인하세요."
+
 msgid "Settings"
 msgstr "설정"
 

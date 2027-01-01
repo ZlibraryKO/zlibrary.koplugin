@@ -153,4 +153,20 @@ r.check("rebuild after unfavorite keeps Add To Favorites",
     says(rebuilt_favorite_def(dlg), "Add To Favorites"),
     tostring(rebuilt_favorite_def(dlg).text))
 
+-- 7. Add To Booklist does not wait for the favourites cache.
+for _, cached in ipairs({ true, false }) do
+    dlg = make_dialog(make_plugin(cached and {} or nil), 7)
+    dlg.has_favorite_ids_cache = cached
+    local opened_with, booklist_def
+    dlg.parent_zlibrary.showAddToBooklist = function(_, book) opened_with = book end
+    for _, row in ipairs(dlg:_buildButtons()) do
+        for _, candidate in ipairs(row) do
+            if says(candidate, "Add To Booklist") then booklist_def = candidate end
+        end
+    end
+    if booklist_def then booklist_def.callback() end
+    r.check("Add To Booklist opens for this book " .. (cached and "with" or "without") .. " the favourites cache",
+        opened_with == dlg.book, "not offered")
+end
+
 r.finish()

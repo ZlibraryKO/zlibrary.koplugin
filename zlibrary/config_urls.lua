@@ -104,10 +104,23 @@ function Config.getFavoriteBooksUrl(page, order)
     return string.format("%s/eapi/user/book/saved?page=%d&limit=%d%s",base, page, limit, order_str)
 end
 
-function Config.getBooklistsUrl()
+-- With a book id, each list in the answer also says whether it holds that book. 0 asks for the lists alone.
+function Config.getBooklistsUrl(book_id)
     local base = Config.getBaseUrl()
     if not base then return nil end
-    return base .. "/papi/booklist/current-user/0"
+    return string.format("%s/papi/booklist/current-user/%d", base, tonumber(book_id) or 0)
+end
+
+function Config.getAddToBooklistUrl(booklist_id, book_id)
+    local base = Config.getBaseUrl()
+    local list, book = tonumber(booklist_id), tonumber(book_id)
+    if not (base and list and book) then return nil end
+    return string.format("%s/papi/booklist/%d/add-book/%d", base, list, book)
+end
+
+function Config.getCreateBooklistUrl()
+    local base = Config.getBaseUrl()
+    return base and (base .. "/papi/booklist/create")
 end
 
 function Config.getBooklistBooksUrl(booklist_id, page)

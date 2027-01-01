@@ -653,6 +653,40 @@ msgstr "Sách trong danh sách"
 msgid "This booklist is empty"
 msgstr "Danh sách sách này trống"
 
+msgid "Add To Booklist"
+msgstr "Thêm vào danh sách sách"
+
+msgid "New booklist…"
+msgstr "Danh sách sách mới…"
+
+msgid "New booklist"
+msgstr "Danh sách sách mới"
+
+msgid "New booklists are public. You can make them private on the website."
+msgstr "Danh sách sách mới được đặt ở chế độ công khai. Bạn có thể chuyển sang riêng tư trên trang web."
+
+msgid "Adding book to booklist…"
+msgstr "Đang thêm sách vào danh sách…"
+
+msgid "Failed to add book to booklist"
+msgstr "Thêm sách vào danh sách thất bại"
+
+msgid "Creating booklist…"
+msgstr "Đang tạo danh sách sách…"
+
+msgid "Failed to create booklist"
+msgstr "Tạo danh sách sách thất bại"
+
+msgid "A booklist with that name already exists."
+msgstr "Đã tồn tại danh sách sách có tên này."
+
+#, lua-format
+msgid "This book is already in \"%s\"."
+msgstr "Sách này đã có trong \"%s\"."
+
+msgid "Could not confirm the change. Check your booklists before trying again."
+msgstr "Không thể xác nhận thay đổi. Hãy kiểm tra danh sách sách của bạn trước khi thử lại."
+
 msgid "Settings"
 msgstr "Cài đặt"
 

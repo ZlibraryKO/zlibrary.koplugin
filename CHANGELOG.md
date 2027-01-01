@@ -6,6 +6,14 @@ is summarised rather than listed; the commit history has the detail.
 The version number is set by the release workflow, which bumps the patch version on every push
 to `main` — so the top section is the one about to ship.
 
+## 1.0.73
+
+### Added
+
+**Add a book to a booklist from its details.** "Add To Booklist" shows your Z-library booklists, with a
+tick on the ones that already hold the book. Tap one to add the book, or "New booklist…" to create a list
+with the book in it. As on the website, a new list is public; you can make it private there. (#286)
+
 ## 1.0.72
 
 ### Security

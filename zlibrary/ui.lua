@@ -12,6 +12,7 @@
 --   ui_search.lua      recent searches, the search box, result rows and the results list
 --   ui_books.lua       book details, download/remove confirmations, the open-after-download prompt,
 --                      the similar-books menu
+--   ui_booklists.lua   the list of booklists a book can be added to
 --
 -- Two private modules hold what several parts share and are deliberately not on Ui: ui_shared
 -- (dialog tracking, the plugin instance every part reads as `_plugin_instance`) and ui_pickers (the
@@ -24,5 +25,6 @@ require("zlibrary.ui_settings")
 require("zlibrary.ui_categories")
 require("zlibrary.ui_search")
 require("zlibrary.ui_books")
+require("zlibrary.ui_booklists")
 
 return Ui

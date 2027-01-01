@@ -652,6 +652,40 @@ msgstr "Boeken in de lijst"
 msgid "This booklist is empty"
 msgstr "Deze boekenlijst is leeg"
 
+msgid "Add To Booklist"
+msgstr "Aan boekenlijst toevoegen"
+
+msgid "New booklist…"
+msgstr "Nieuwe boekenlijst…"
+
+msgid "New booklist"
+msgstr "Nieuwe boekenlijst"
+
+msgid "New booklists are public. You can make them private on the website."
+msgstr "Nieuwe boekenlijsten zijn openbaar. Je kunt ze op de website privé maken."
+
+msgid "Adding book to booklist…"
+msgstr "Boek toevoegen aan boekenlijst…"
+
+msgid "Failed to add book to booklist"
+msgstr "Kan boek niet aan boekenlijst toevoegen"
+
+msgid "Creating booklist…"
+msgstr "Boekenlijst maken…"
+
+msgid "Failed to create booklist"
+msgstr "Kan boekenlijst niet maken"
+
+msgid "A booklist with that name already exists."
+msgstr "Er bestaat al een boekenlijst met die naam."
+
+#, lua-format
+msgid "This book is already in \"%s\"."
+msgstr "Dit boek staat al in ‘%s’."
+
+msgid "Could not confirm the change. Check your booklists before trying again."
+msgstr "Kan de wijziging niet bevestigen. Controleer je boekenlijsten voordat je het opnieuw probeert."
+
 msgid "Settings"
 msgstr "Instellingen"
 

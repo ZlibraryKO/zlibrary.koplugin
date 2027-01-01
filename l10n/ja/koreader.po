@@ -652,6 +652,40 @@ msgstr "ブックリストの書籍"
 msgid "This booklist is empty"
 msgstr "このブックリストは空です"
 
+msgid "Add To Booklist"
+msgstr "ブックリストに追加"
+
+msgid "New booklist…"
+msgstr "新しいブックリスト…"
+
+msgid "New booklist"
+msgstr "新しいブックリスト"
+
+msgid "New booklists are public. You can make them private on the website."
+msgstr "新しいブックリストは公開されます。ウェブサイトで非公開に変更できます。"
+
+msgid "Adding book to booklist…"
+msgstr "ブックリストに追加中…"
+
+msgid "Failed to add book to booklist"
+msgstr "ブックリストへの追加に失敗しました"
+
+msgid "Creating booklist…"
+msgstr "ブックリストを作成中…"
+
+msgid "Failed to create booklist"
+msgstr "ブックリストの作成に失敗しました"
+
+msgid "A booklist with that name already exists."
+msgstr "その名前のブックリストは既に存在します。"
+
+#, lua-format
+msgid "This book is already in \"%s\"."
+msgstr "この本は既に「%s」に入っています。"
+
+msgid "Could not confirm the change. Check your booklists before trying again."
+msgstr "変更を確認できませんでした。もう一度試す前にブックリストを確認してください。"
+
 msgid "Settings"
 msgstr "設定"
 

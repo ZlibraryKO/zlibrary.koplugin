@@ -1,10 +1,10 @@
 -- Does the Ui table still have every function it had before ui.lua was split?
 --
 -- ui.lua was one 1,950-line module. It is now a facade over ui_core, ui_settings, ui_categories,
--- ui_search and ui_books, which all fill the one Ui table, with private helpers in ui_shared and
--- ui_pickers that deliberately stay off it. Ten modules call Ui.<name> and none of them changed, so
--- every name has to still be defined -- and exactly once, since a second definition in another part
--- would silently replace the first.
+-- ui_search, ui_books and ui_booklists, which all fill the one Ui table, with private helpers in
+-- ui_shared and ui_pickers that deliberately stay off it. Ten modules call Ui.<name> and none of
+-- them changed, so every name has to still be defined -- and exactly once, since a second definition
+-- in another part would silently replace the first.
 --
 -- Read from the sources rather than by loading the module, which needs KOReader's widget stack. The
 -- list was recorded from the unsplit ui.lua on 2026-11-10 (44 functions).
@@ -32,10 +32,10 @@ local EXPECTED = {
     "showAboutDialog",
     "showAllTimeoutConfigDialog",
     "showBookDetails",
+    "showBooklistChooser",
     "showBookDownloadProgress",
     "showCancellableLoadingMessage",
     "_showCategoryChooser",
-    "showCategoryNameDialog",
     "showCoverDialog",
     "_showCreateCategoryDialog",
     "showCredentialsDialog",
@@ -48,6 +48,7 @@ local EXPECTED = {
     "showInfoMessage",
     "showLanguageSelectionDialog",
     "showLoadingMessage",
+    "showNameDialog",
     "showOrdersSelectionDialog",
     "showRetryErrorDialog",
     "showSearchDialog",

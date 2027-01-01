@@ -466,6 +466,13 @@ function SearchDialog:forceFetchAndReloadMenu()
    self:_fetchAndProcessData(nil, true)
 end
 
+-- Sent after a book went into a booklist, with the cache keys of the lists it changed. Returns
+-- nothing, so the event still reaches every other screen on the window stack.
+function SearchDialog:onZlibraryBooklistsChanged(cache_keys)
+    local cache_key = self:getActiveItemCacheKey()
+    if cache_key and cache_keys[cache_key] then self:forceFetchAndReloadMenu() end
+end
+
 function SearchDialog:onMenuSelect(item)
     if item and item.callback then
         item.callback()

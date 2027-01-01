@@ -116,7 +116,7 @@ end
 -- by two parts, or by a part and this file -- stops the plugin from loading rather than letting one
 -- silently replace the other. test/plugin_surface_harness.lua checks the full list.
 for _, part in ipairs({ "plugin_menu", "plugin_requests", "plugin_browse",
-                        "plugin_books", "plugin_signin", "plugin_search" }) do
+                        "plugin_books", "plugin_booklists", "plugin_signin", "plugin_search" }) do
     for name, method in pairs(require("zlibrary." .. part)) do
         assert(Zlibrary[name] == nil, "zlibrary." .. part .. " redefines Zlibrary:" .. name)
         Zlibrary[name] = method
